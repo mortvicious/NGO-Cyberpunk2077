@@ -6,7 +6,7 @@
 // the nearest "fighter" is sent first on a breach, so a crawler next to V took a place and nothing moved; a
 // rescuer was told to rush; a squad of two men and two crawlers counted as four and did not fall back.
 //
-// With this file (switch: Settings -> Mods -> Enemy Tactics -> Breach -> "Leave the maimed and rescuers out"):
+// With this file (switch: Settings -> Mods -> NGO - Enemy Tactics -> Breach -> "Leave the maimed and rescuers out"):
 //   maimed    (a limb gone, still alive): not counted as a fighter, never sent on a breach or a punish push, keeps
 //             walking pace in the gait mix. The moment it happens counts as "one went down here" for the kill-zone
 //             memory, and a maimed officer counts as "officer down" - the later bleeding-out is not counted again.

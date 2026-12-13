@@ -618,7 +618,7 @@ local function buildShroud(K, cfg, m, nv)
     -- (the log says once, and again whenever it changes, whether the shroud is there: R.update writes it)
     local function note(s) if R.shroudNote ~= s then R.shroudNote, R.shroudSay = s, s end end
     if cfg.reaperShroud == false then
-        note("switched off (Settings > Mods > Combat Awareness > System Reaper: optical camo (Shroud))")
+        note("switched off (Settings > Mods > NGO - System Reaper HUD > System Reaper: optical camo (Shroud))")
         return
     end
     local BRc = inkEAnchor.BottomRight

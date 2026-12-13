@@ -13,7 +13,7 @@
 // Much Better AI's own positioning is not held by the marker: an enemy may still shift for a firing line.
 //
 // Not here: running away. Cyberbane does that (its morale), and it stands down while Much Better AI is installed.
-// Switches and numbers: Settings -> Mods -> Enemy Tactics -> Commit or fall back.
+// Switches and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Commit or fall back.
 
 public abstract class LFResolve {
     public static func Hooked() -> Bool {

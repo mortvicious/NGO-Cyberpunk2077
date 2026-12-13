@@ -1,4 +1,4 @@
--- StrafeTuning - in-game sliders for enemy strafing and dodging (Settings -> Mods -> Strafe Tuning)
+-- StrafeTuning - in-game sliders for enemy strafing and dodging (Settings -> Mods -> NGO - Enemy Tactics MBAI bridge)
 -- Tunes the strafe values Combat Revolution sets (r6\tweaks\Combat\EnemyAI\Strafe\Strafe.yaml) and the game's dodge data.
 -- Defaults: the strafe cooldowns and the evade angle are Combat Revolution's values; the dodge half is a middle ground
 -- of our own, NOT Combat Revolution's (see the comment in DEFAULTS).
@@ -284,7 +284,7 @@ local function buildMenu()
         return
     end
     menuNs = ns
-    if not ns.pathExists(TAB) then ns.addTab(TAB, "Strafe Tuning") end
+    if not ns.pathExists(TAB) then ns.addTab(TAB, "NGO - Enemy Tactics MBAI bridge") end
     local dsub = TAB .. "/dodge"
     if not ns.pathExists(dsub) then ns.addSubcategory(dsub, "Enemy dodging (lower cooldown = harder to hit)") end
     mainMenu(ns, dsub)

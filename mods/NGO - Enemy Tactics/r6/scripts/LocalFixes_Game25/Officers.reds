@@ -17,7 +17,7 @@
 // Fits with Cyberbane's morale: its shock for a dead officer or boss makes some of the squad break and run
 // (when its morale is running - it stands down while Much Better AI is installed); whoever is in the game's fear
 // state is never sent here, and the ones who stay are the slower, leaderless squad described above.
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Officers.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Officers.
 
 public abstract class LFOfficers {
     public static func Hooked() -> Bool {

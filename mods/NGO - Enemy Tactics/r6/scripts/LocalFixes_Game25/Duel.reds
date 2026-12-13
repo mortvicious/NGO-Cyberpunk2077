@@ -32,7 +32,7 @@
 // Ends: V out of its sight 3 s, regular cover 1.5 s, behind-V took it, dead / defeated / gone.
 // The duel absorbs "out of her line" (Discipline.reds), "dash and fire" (Weave.reds) and the crosshair sidestep
 // (Evade.reds) for its enemies: they ask LFOrders.Busy, which counts duellists.
-// Log: the gait line - "duel: ...". Switch and numbers: Settings -> Mods -> Enemy Tactics -> Duel.
+// Log: the gait line - "duel: ...". Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Duel.
 //
 // Second build (2026-12-05 23:00, the player: "harder to kill is not more bullets, but harder to catch ... 0 pointless /
 // defenceless positions"):

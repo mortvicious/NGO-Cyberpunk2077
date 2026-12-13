@@ -6,7 +6,7 @@
 //   hold 0.5 s, only past a Fluctuation Point - the branch's edge: melee = Hundred Steps, gun = Thousand Angles
 //   Zero (Descent's edge)                  - hold the Sandevistan key itself past a point (if the game lets us read it
 //                                            while it runs - the log below finds out), else Technique hold while crouched
-// The key: r6\input\SandevistanProtocol.xml (Input Loader; default T, the phone key - kept from the phone while the Sandevistan runs, CorePhoneBlock.reds), rebound in Settings -> Mods -> Sandevistan
+// The key: r6\input\SandevistanProtocol.xml (Input Loader; default T, the phone key - kept from the phone while the Sandevistan runs, CorePhoneBlock.reds), rebound in Settings -> Mods -> NGO - Sandevistan
 // Protocol -> Controls. The perks themselves come in phases 6-8; until then each press says on screen and in the log
 // what it WOULD do, so the key and the reading of the weapon / target / depth are proven first.
 module SandevistanProtocol

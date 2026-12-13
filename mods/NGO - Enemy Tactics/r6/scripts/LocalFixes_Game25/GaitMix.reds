@@ -15,7 +15,7 @@
 // How: a wrap of AIActionMovePolicy.Add, the one place every AI move gets its movement settings (Much Better AI
 // wraps the same method; the two wraps work in either order: since 2026-12-02 21:40 a walk move is only touched while
 // the policy still says walk, so a sprint MBAI kept is never lowered).
-// Settings -> Mods -> Enemy Tactics -> Gait mix: the switch, how far "near V" reaches, and a multiplier each for
+// Settings -> Mods -> NGO - Enemy Tactics -> Gait mix: the switch, how far "near V" reaches, and a multiplier each for
 // the share that walks and the share that sprints. The shares per temperament are the functions of LFGaitMix
 // (a change there needs dev_tools\deploy_reds_checked.py and a game restart).
 // Counted in EnemyTactics\tactics_log.txt ("gait: walk / run / sprint").

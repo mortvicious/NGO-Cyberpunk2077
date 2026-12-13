@@ -16,7 +16,7 @@
 // off the moment the reload starts (the wrap below), or by itself after 2.5 s.
 // What it does not do: stop two enemies that are both under half from reloading together - an enemy with an empty
 // gun that is not allowed to reload just stands there, which is worse.
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Reload discipline.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Reload discipline.
 
 public abstract class LFReload {
     // true = this file is compiled and loaded (read by MBAIBridge\init.lua, which only then wires the marker in)

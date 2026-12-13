@@ -46,7 +46,7 @@ end
 
 function M.now(cfg) pushT = PUSH_EVERY; M.push(cfg) end     -- a setting changed: hand it over at once
 
--- Settings -> Mods -> System Reaper HUD (init.lua's menu hands each part its subcategory path):
+-- Settings -> Mods -> NGO - System Reaper HUD (init.lua's menu hands each part its subcategory path):
 -- main page (Pieces), Advanced - Enemy sight on the minimap, Debug (the calibration)
 local function setter(cfg, save, key) return function(v) cfg[key] = v; save(); M.now(cfg) end end
 function M.menuMain(ns, sub, cfg, defaults, save)

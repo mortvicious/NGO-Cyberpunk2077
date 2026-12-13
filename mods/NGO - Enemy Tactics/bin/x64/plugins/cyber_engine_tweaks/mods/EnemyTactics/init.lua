@@ -8,7 +8,7 @@
 --   Playstyle.reds    the squad reads how V fights              Wounded.reds    the maimed and their rescuers are left out
 --   Grenade.reds      a breach is led by a grenade              Flank.reds      every second breacher comes from the side
 --   Reload.reds       top-ups out of V's sight, one at a time   CheckIn.reds    a guard taken down quietly is missed
--- Settings -> Mods -> Enemy Tactics: a main page with each module's switch, and behind "Show advanced settings" every
+-- Settings -> Mods -> NGO - Enemy Tactics: a main page with each module's switch, and behind "Show advanced settings" every
 -- number of every module plus Debug (2026-12-13); a change applies at once (no restart). Saved to config.json in this folder. The scripts forget their settings with every loaded save and
 -- start from the same defaults as below, so they are handed over every 2 seconds.
 -- tactics_log.txt in this folder: one line per event (breach, punish, kill zone, officer down) with the running
@@ -461,8 +461,8 @@ end
 
 local function main_evade(W, p)
     W.switch(p, "evadeHop", "Sidestep under the crosshair", "An enemy that is running at V in the open, 6 to 45 m away, dives to the side when she has her crosshair on it (about 2 m; Kerenzikov users do it quicker). The same enemy again only after the rest below. Off: runners are left to the game and Much Better AI.")
-    W.switch(p, "evadeAim", "Standing enemies dodge too", "An enemy standing or strafing 4 to 45 m away dives to the side once V's crosshair has rested on it for the reaction time below - so V misses because it moved. Never an enemy in cover (it ducks) or one on an order (flank, grenade). The game's own in-place Kerenzikov dodge is separate (Strafe Tuning). Off: only runners sidestep.")
-    W.switch(p, "avoidSandy", "Sandevistan users avoid bullets", "While an enemy's Sandevistan is running (not before it switches it on), it can make a shot miss without moving - the crosshair is on it, the bullet goes past - at most once per the rest below. Enemies with a Kerenzikov do this by the game's own rule (its rest is in Strafe Tuning). Off: only Kerenzikov users avoid.")
+    W.switch(p, "evadeAim", "Standing enemies dodge too", "An enemy standing or strafing 4 to 45 m away dives to the side once V's crosshair has rested on it for the reaction time below - so V misses because it moved. Never an enemy in cover (it ducks) or one on an order (flank, grenade). The game's own in-place Kerenzikov dodge is separate (tab NGO - Enemy Tactics MBAI bridge). Off: only runners sidestep.")
+    W.switch(p, "avoidSandy", "Sandevistan users avoid bullets", "While an enemy's Sandevistan is running (not before it switches it on), it can make a shot miss without moving - the crosshair is on it, the bullet goes past - at most once per the rest below. Enemies with a Kerenzikov do this by the game's own rule (its rest is in the tab NGO - Enemy Tactics MBAI bridge). Off: only Kerenzikov users avoid.")
 end
 
 local function main_technique(W, p)
@@ -607,7 +607,7 @@ end
 
 local function adv_advmbai(W, p)
     W.float(p, "hopScale", "Much Better AI's hops: timing x", "Multiplies the rest between Much Better AI's threat hops (by rank: trash 14 s ... MaxTac 2 s, already halved by its own setting). 0.3 = 3x as often. They need V to aim down sights and the enemy to stand and strafe. 1 = Much Better AI's own.", 0.1, 1.0, 0.05, "%.2f")
-    W.float(p, "strafeScale", "Much Better AI's strafes: timing x", "Multiplies the rest between strafes, which Much Better AI times for every enemy fighting V (it replaces the game's and Combat Revolution's - Strafe Tuning's strafe sliders only reach the others). 0.6 = 40 % sooner. 1 = Much Better AI's own.", 0.1, 1.0, 0.05, "%.2f")
+    W.float(p, "strafeScale", "Much Better AI's strafes: timing x", "Multiplies the rest between strafes, which Much Better AI times for every enemy fighting V (it replaces the game's and Combat Revolution's - the strafe sliders in NGO - Enemy Tactics MBAI bridge only reach the others). 0.6 = 40 % sooner. 1 = Much Better AI's own.", 0.1, 1.0, 0.05, "%.2f")
     W.float(p, "duelStrafeScale", "Strafe timers for duellists x", "The game's and Much Better AI's own strafes (they move with the gun up and keep firing) come this much sooner for an enemy in a duel. 1 = as the mods set them.", 0.1, 1, 0.05, "%.2f")
     W.float(p, "duelMbaiHold", "Much Better AI's own hops held for duellists (s)", "An enemy in a duel dodges on the duel's timing: Much Better AI's hop timer starts at least this long for it, so its own hops do not cut into the duel's runs and shots. Its strafes are not held (see the strafe timers below). 0 = Much Better AI keeps its own timing. Needs Much Better AI.", 0, 15, 0.5, "%.1f")
 end
@@ -886,7 +886,7 @@ local function buildMenu()
         return
     end
     local tab = "/enemytactics"
-    if not ns.pathExists(tab) then ns.addTab(tab, "Enemy Tactics") end
+    if not ns.pathExists(tab) then ns.addTab(tab, "NGO - Enemy Tactics") end
     local W = { ns = ns }
     function W.section(key, title)
         local path = tab .. "/" .. key

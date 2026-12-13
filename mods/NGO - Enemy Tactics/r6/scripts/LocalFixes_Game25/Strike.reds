@@ -14,7 +14,7 @@
 // One at a time in the squad, one start every strikeGap seconds, the same enemy again after strikeRest. No spot with
 // a line to V (or no short way to it): no strike - counted. A step that takes too long is cut short: back home.
 // Log: the gait line - "hit and run: started N (Sandevistan N, Kerenzikov N), out N, back N, cut short N, no spot N".
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Techniques.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Techniques.
 
 public class LFStrikeTick extends DelayCallback {
     public let sys: wref<LFBreach>;

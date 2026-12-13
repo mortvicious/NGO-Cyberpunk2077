@@ -10,7 +10,7 @@
 //   hit T %, now at L % | max health P points, armour A, evasion E, the game's per-hit cap C % | god mode, defeated-
 //   invulnerable, Cyberbane's Rival / apex / crew / bounty tags, Streets of Night City, Reinforcements copy, our small boss
 // The biggest hit says whether a cap held it (Cyberbane's 20 %: every hit near 20; Enemies of NC's boss cap: 3-5).
-// Switch: Settings -> Mods -> Enemy Tactics -> Debug -> "Log enemies that will not go down" (ConfigureQuiet).
+// Switch: Settings -> Mods -> NGO - Enemy Tactics -> Debug -> "Log enemies that will not go down" (ConfigureQuiet).
 
 @addField(NPCPuppet) public let m_lfToughHits: Int32;
 @addField(NPCPuppet) public let m_lfToughHeads: Int32;

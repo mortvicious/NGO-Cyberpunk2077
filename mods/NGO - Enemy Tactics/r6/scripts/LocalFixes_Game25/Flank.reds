@@ -19,7 +19,7 @@
 // fastest one goes straight in). Until 2026-12-01 no Sandevistan user was sent around at all - which, in squads
 // where nearly everyone has one, meant nobody ever was.
 // Log: the breach line says how many were sent around.
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Different doors.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Different doors.
 
 public abstract class LFFlank {
     // true = this file is compiled and loaded

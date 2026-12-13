@@ -7,7 +7,7 @@
 -- The burst is Chrome Stride's (built on Running Man's double sprint). Neither mod is edited: SprintFx.reds reads the
 -- sprint from V's state machine and the burst from Running Man's "DoubleSprint" status effect, and hands back a number.
 --
--- Five pieces, each with its own switch and numbers (Settings -> Mods -> Sprint FX):
+-- Five pieces, each with its own switch and numbers (Settings -> Mods -> NGO - Sprint FX):
 --   sprint blur   one of the game's own screen effects held while V sprints, a second one pulsed every N seconds, and
 --                 speed streaks drawn at the edges of the screen (moving outward; the middle stays clear for aiming)
 --   burst blur    a further screen effect held for the burst, the pulse comes faster, the streaks thicken and warm
@@ -511,7 +511,7 @@ local function buildMenu()
         return
     end
     menu.ns, menu.burst = ns, burstExists()
-    if not ns.pathExists(TAB) then ns.addTab(TAB, "Sprint FX") end
+    if not ns.pathExists(TAB) then ns.addTab(TAB, "NGO - Sprint FX") end
     local main = TAB .. "/main"
     if not ns.pathExists(main) then ns.addSubcategory(main, "Sprint: blur, streaks and shake") end
     mainMenu(ns, main)

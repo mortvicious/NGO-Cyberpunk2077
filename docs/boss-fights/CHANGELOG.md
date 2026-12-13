@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 0.5.1 - 2026-12-13
+
+- Small bosses: quest copies of generic soldiers count as small bosses now (the rule lives in NGO - Enemy Tactics' SmallBoss.reds), so only real bosses keep the per-hit cap. Not yet proven in play.
+- Settings tab renamed to *NGO - Boss Fights*, the same name as the mod in Vortex. Saved settings are kept.
+
 ## 0.5.0 - 2026-12-13 - first public source
 
 - First version under the NGO name, in its own source folder (`mods/NGO - Boss Fights/`).

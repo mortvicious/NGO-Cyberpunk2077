@@ -2,6 +2,10 @@
 
 Newest first. Versions follow semver; 0.x means under development.
 
+## 0.9.1 - 2026-12-13
+
+- Settings tab renamed to *NGO - System Reaper HUD*, the same name as the mod in Vortex. Saved settings are kept.
+
 ## 0.9.0 - 2026-12-13 - first public source
 
 The state at the start of public source: System Reaper (new generation) as the default bodycam design, compass,

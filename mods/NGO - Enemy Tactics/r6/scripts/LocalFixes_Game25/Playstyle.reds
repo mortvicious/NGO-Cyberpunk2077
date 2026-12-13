@@ -14,7 +14,7 @@
 //                   sent, half as many again walk, half as many sprint.
 //   standard        anything else.
 // The first that applies, top to bottom. A change of posture is written to the log.
-// Switches (the module, and one per posture): Settings -> Mods -> Enemy Tactics -> Playstyle.
+// Switches (the module, and one per posture): Settings -> Mods -> NGO - Enemy Tactics -> Playstyle.
 
 public struct LFPosture {
     public let name: String;

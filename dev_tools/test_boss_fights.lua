@@ -114,7 +114,7 @@ check("small bosses: the scripts' lines reach boss_log.txt, one per line", logTe
 -- the menu
 local labels = {}
 for _, m in ipairs(menu) do labels[m.label or ""] = m end
-check("menu: tab and Oda page", labels["Boss Fights"] ~= nil and labels["Sandayu Oda (Play It Safe)"] ~= nil)
+check("menu: tab and Oda page", labels["NGO - Boss Fights"] ~= nil and labels["Sandayu Oda (Play It Safe)"] ~= nil)
 check("menu: the main page - switch, two sliders, small bosses, the advanced switch", handlers["Sharper Oda"] and handlers["Dodges and escapes x"] and handlers["Dash, charge and leap attacks x"]
     and handlers["Small bosses: soldiers at boss rank"] and handlers["Their health"] and handlers["Show advanced settings"])
 check("menu: Advanced and Debug hidden by default", handlers["Health x"] == nil and handlers["Kerenzikov bursts x"] == nil and handlers["Camo vanish x"] == nil

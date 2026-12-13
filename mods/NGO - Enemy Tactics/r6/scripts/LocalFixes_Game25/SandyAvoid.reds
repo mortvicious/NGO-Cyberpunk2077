@@ -13,7 +13,7 @@
 // 3 m or behind it, not while it is down.
 // The game's Kerenzikov version keeps its own rest (StrafeTuning: "Kerenzikov stand-still dodge rest", 0.6 s).
 // There is no dodge animation for it (the Kerenzikov one needs the Kerenzikov ability); a Sandevistan that is running
-// shows its own effect. Switch and numbers: Settings -> Mods -> Enemy Tactics -> Evasive approach.
+// shows its own effect. Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Evasive approach.
 // Counted on the gait line: "Sandevistan avoids N".
 // (2026-12-04, the player: "wasn't that much in-place avoiding too much?") Every such avoid - the game's Kerenzikov one
 // too - now passes one gate first: at most once per avoidActiveRest per enemy (1.5 s; was 0.5 for the Sandevistan,

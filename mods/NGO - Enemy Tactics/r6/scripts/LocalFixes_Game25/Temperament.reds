@@ -19,7 +19,7 @@
 // crash of 01:20 and the freeze of 01:42 on 2026-12-01 and switched off. The crash turned out to be another mod
 // - NightCorp's Eye of Ra scanner, see r6\scripts\NightCorp\EyeOfRaScanner.reds in this package; the freeze was
 // never explained. This version does not touch the package system at all.)
-// Tuning: ForFaction(). Switch: Settings -> Mods -> Enemy Tactics -> Faction temperaments (the restore in the
+// Tuning: ForFaction(). Switch: Settings -> Mods -> NGO - Enemy Tactics -> Faction temperaments (the restore in the
 // bridge stays either way; an enemy already settled keeps its type until it is gone).
 
 public abstract class LFTemperament {

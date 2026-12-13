@@ -20,7 +20,7 @@
 // A flash that lands blinds V, and a blinded V is what every doctrine breaches on at once.
 // Never ordered: bosses, the maimed and rescuers (Wounded.reds), anyone in fear.
 // Log lines: "grenade: flash ordered ...", "grenade: thrown after N s", "grenade: not thrown in N s - they go in without".
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Breach grenade.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Breach grenade.
 
 public abstract class LFGrenade {
     // true = this file is compiled and loaded

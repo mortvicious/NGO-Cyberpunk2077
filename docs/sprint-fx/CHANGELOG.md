@@ -2,6 +2,10 @@
 
 Newest first. Versions follow semver; 0.x means under development.
 
+## 0.5.1 - 2026-12-13
+
+- Settings tab renamed to *NGO - Sprint FX*, the same name as the mod in Vortex. Saved settings are kept.
+
 ## 0.5.0 - 2026-12-13 - first public source
 
 The state at the start of public source: sprint blur (held and pulsed game effects), speed streaks, camera shake, and

@@ -19,7 +19,7 @@
 // Cyber Enemies' Flash Step (a teleport next to V) is held off for an enemy while it runs (its own rest effect).
 // Much Better AI leaves an enemy alone while it carries an outside order.
 // Log: the gait line - "behind V: started N (Sandevistan N, Kerenzikov N, dash N), arrived N, cut short N".
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Behind V.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Behind V.
 
 public abstract class LFBlind {
     public static func Hooked() -> Bool {

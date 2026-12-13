@@ -9,7 +9,7 @@
 // How it knows: the game's own reload state (ReloadEvents.OnEnter), the status effect every healing item and
 // healing cyberware applies (tag UsedHealingItemOrCyberwareStatusEffect, the one Much Better AI reads), and the
 // start of a quickhack upload by V (ScriptableDeviceAction.StartUpload).
-// Switches and numbers: Settings -> Mods -> Enemy Tactics -> Punish pushes.
+// Switches and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Punish pushes.
 
 public abstract class LFPunish {
     public static func Hooked() -> Bool {

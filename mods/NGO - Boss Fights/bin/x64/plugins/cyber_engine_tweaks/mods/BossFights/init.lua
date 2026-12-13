@@ -8,7 +8,7 @@
 -- 40 / 60 s). 0.5 = twice as often. 1 = as the mods set it. The values found at the first frame (after every mod's
 -- load) are kept in timers_original.json, so a reload of the CET mods does not take our own values for the originals.
 --
--- Settings -> Mods -> Boss Fights. Saved to config.json here. A change applies at once.
+-- Settings -> Mods -> NGO - Boss Fights. Saved to config.json here. A change applies at once.
 -- Small bosses (2026-12-04, SmallBoss.reds): ordinary faction soldiers some mod put at rank Boss get the boss health
 -- and (with Enemies of NC) the boss per-hit cap. They get this health instead and no cap; every real boss (not a
 -- person, a boss in the game's data, a cyberpsycho, a named or quest character) is left as it is.
@@ -322,7 +322,7 @@ local function buildMenu()
         return
     end
     menuNs = ns
-    if not ns.pathExists(TAB) then ns.addTab(TAB, "Boss Fights") end
+    if not ns.pathExists(TAB) then ns.addTab(TAB, "NGO - Boss Fights") end
     local oda = TAB .. "/oda"
     if not ns.pathExists(oda) then ns.addSubcategory(oda, "Sandayu Oda (Play It Safe)") end
     odaMenu(ns, oda)

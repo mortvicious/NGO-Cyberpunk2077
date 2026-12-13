@@ -14,7 +14,7 @@
 // and when the time is up it finishes the way there. With none, it weaves where it is.
 // Limits: weaveMax at once, the same enemy again after weaveRest. Not an enemy with another order.
 // Log: the gait line - "dash and fire: started N, dashes N, ended at shelter N, ended in the open N".
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Techniques.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Techniques.
 
 public abstract class LFWeave {
     public static func Hooked() -> Bool {

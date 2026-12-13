@@ -18,7 +18,7 @@
 // its movement settings. A move is recognised by what it is (towards the combat target, no ring, no circling, not
 // avoiding her sight), not by a list of record names: Much Better AI swaps records before this code sees them.
 // Counted in EnemyTactics\tactics_log.txt ("melee sprints N").
-// Switch and distance: Settings -> Mods -> Enemy Tactics -> Gait mix.
+// Switch and distance: Settings -> Mods -> NGO - Enemy Tactics -> Gait mix.
 
 public abstract class LFMeleeRush {
     // true = this file is compiled and loaded (read by MBAIBridge\init.lua for its report)

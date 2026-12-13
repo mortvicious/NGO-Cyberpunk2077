@@ -16,7 +16,7 @@
 //     seconds after it is in the air (or after 4 s without it). Never while the breach grenade is ordered.
 // Log: the gait line - "peeks: feints N (at a new spot N), crossed to another cover N (none found N), pairs N, flash
 // first: ordered N, thrown N, late N, not thrown N".
-// Switches and numbers: Settings -> Mods -> Enemy Tactics -> Techniques.
+// Switches and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Techniques.
 
 public abstract class LFPeek {
     public static func Hooked() -> Bool {

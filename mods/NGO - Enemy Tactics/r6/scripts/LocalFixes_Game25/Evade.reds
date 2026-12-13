@@ -4,7 +4,7 @@
 // is standing and strafing, the game's own "dodge out of her aim" is for melee enemies and its trigger is not
 // part of an approach, and the game zeroes its route-bending for every approach move.
 //
-// Two pieces, each with its own switch (Settings -> Mods -> Enemy Tactics -> Evasive approach):
+// Two pieces, each with its own switch (Settings -> Mods -> NGO - Enemy Tactics -> Evasive approach):
 //
 // 1. Sidestep under the crosshair. Three times a second, the enemy V has her crosshair on is looked at. If it is
 //    one of the squad, in the open, running at her from 6-45 m away - or (since 2026-12-01 21:30, "they hold still

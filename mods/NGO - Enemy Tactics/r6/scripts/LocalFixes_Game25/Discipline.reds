@@ -14,7 +14,7 @@
 // the grenade thrower, reckless enemies, melee enemies within 12 m, the maimed.
 // Limits: exposeMax at once, the same enemy again after exposeRest.
 // Log: the gait line - "out of her line: ordered N, reached N, no cover near N; exposed under fire N enemy-seconds".
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Techniques.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Techniques.
 
 public abstract class LFDiscipline {
     public static func Hooked() -> Bool {

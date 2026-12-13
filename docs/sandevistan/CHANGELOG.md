@@ -2,6 +2,10 @@
 
 Newest first. Versions follow semver; 0.x means under development.
 
+## 0.3.1 - 2026-12-13
+
+- Settings tab renamed to *NGO - Sandevistan*, the same name as the mod in Vortex. Saved settings are kept.
+
 ## 0.3.0 - 2026-12-13 - first public source
 
 The state at the start of public source: Overdrive, Fluctuation Points with overclock, Phase and Distortion, Insight,

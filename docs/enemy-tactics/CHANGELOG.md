@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 0.9.1 - 2026-12-13
+
+- Small bosses: a quest copy of a generic soldier (Play It Safe's Arasaka flashlight officer) is now judged like that soldier, so it no longer keeps the boss per-hit cap and boss health when a mod raises it to rank Boss. Real bosses (Oda, Smasher, the game's bosses, cyberpsychos) are kept as before. Not yet proven in play.
+- Settings tab renamed to *NGO - Enemy Tactics*, the same name as the mod in Vortex. Saved settings are kept.
+
 ## 0.9.0 - 2026-12-13 - first public source
 
 - First version under the NGO name, in its own source folder (`mods/NGO - Enemy Tactics/`).

@@ -22,7 +22,7 @@
 //   Resolve.reds    V badly hurt: everyone commits; squad nearly wiped: the last ones hold
 //   Playstyle.reds  the squad reads how V fights (marksman, close-quarters, netrunner, cloaked, time slowed)
 //   GaitMix.reds    walk / run / sprint;  Temperament.reds  faction temperaments
-// Settings: the CET mod EnemyTactics (Settings -> Mods -> Enemy Tactics) calls the Configure... methods below
+// Settings: the CET mod EnemyTactics (Settings -> Mods -> NGO - Enemy Tactics) calls the Configure... methods below
 // every couple of seconds; without it the values of Defaults() apply. Everything that happens is counted in
 // Events() / LastEvent(), which EnemyTactics writes to EnemyTactics\tactics_log.txt.
 

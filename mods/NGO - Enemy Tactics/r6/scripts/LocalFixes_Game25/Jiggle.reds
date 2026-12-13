@@ -12,7 +12,7 @@
 // jigglePauseMax seconds - it fires on its own in the pauses - for 5-9 s; then a rest of 3 s before it may start
 // again. Ends at once when the enemy moves off on its own, takes cover, or another technique or order takes it.
 // Log: the gait line - "micro-strafing: started N, steps N".
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Techniques.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Techniques.
 //
 // OFF BY DEFAULT since 2026-12-05 (both profiles). The player: enemies that "stood still or scouted around a bit"
 // were slow to start shooting; "don't give them dumb commands" while they cannot see V, leave room for other orders,

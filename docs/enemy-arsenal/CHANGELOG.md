@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 0.6.1 - 2026-12-13
+
+- Settings tab renamed to *NGO - Enemy Arsenal*, the same name as the mod in Vortex. Saved settings are kept.
+
 ## 0.6.0 - 2026-12-13 - first public source
 
 - First version under the NGO name, in its own source folder (`mods/NGO - Enemy Arsenal/`).

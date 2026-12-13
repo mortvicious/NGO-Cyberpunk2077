@@ -5,7 +5,7 @@
 --   * Attention indicator: orange arcs around the crosshair pointing at NPCs whose attention on V is
 --     growing - like the damage-direction indicator, before combat starts.
 -- Game-side helpers: r6\scripts\LocalFixes_Game25\CombatAwareness.reds (LFCombatAwareness).
--- Settings: Settings -> Mods -> System Reaper HUD (saved to config.json in this folder; Advanced, Debug and Archived behind
+-- Settings: Settings -> Mods -> NGO - System Reaper HUD (saved to config.json in this folder; Advanced, Debug and Archived behind
 -- "Show advanced settings" in General).
 
 local GameUI = require("GameUI")
@@ -812,7 +812,7 @@ local function buildMenu()
     local ns = GetMod("nativeSettings")
     if not ns then return end
     local tab = "/combatawareness"
-    if not ns.pathExists(tab) then ns.addTab(tab, "System Reaper HUD") end
+    if not ns.pathExists(tab) then ns.addTab(tab, "NGO - System Reaper HUD") end
     local H = { ns = ns }
     function H.section(key, title)
         local path = tab .. "/" .. key
@@ -1061,7 +1061,7 @@ local function updateHudPieces(dt)
     -- A design that stays off the screen for 5 seconds while a save is loaded says why in the log, once,
     -- and says when it is back: "there was no HUD" can then be read from the log instead of guessed.
     if skin and player then
-        local why = ((cfg.hudMode or 1) ~= 1 and "the HUD is switched off (Settings -> Mods -> System Reaper HUD -> General)")
+        local why = ((cfg.hudMode or 1) ~= 1 and "the HUD is switched off (Settings -> Mods -> NGO - System Reaper HUD -> General)")
             or (hidden and ("the game is in a state our pieces hide in: " .. hiddenWhy())) or (not pbActive and pbWhy) or nil
         if why then
             downT = downT + (dt or 0)

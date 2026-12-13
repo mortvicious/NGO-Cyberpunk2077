@@ -1,7 +1,7 @@
 // Sandevistan Protocol - phase 1: Overdrive drives V's Sandevistan (2026-12-09).
 // The game's own state machine (SandevistanDecisions / SandevistanEvents) still starts, runs and ends it - every mod
 // that reads that state keeps working. We only set its numbers: on enter, every frame and on exit. Numbers and rules
-// are in Core\System.reds (SPSystem), settings in UI\Settings.reds (Settings -> Mods -> Sandevistan Protocol).
+// are in Core\System.reds (SPSystem), settings in UI\Settings.reds (Settings -> Mods -> NGO - Sandevistan).
 module SandevistanProtocol
 
 // no new start during a come-down

@@ -30,7 +30,7 @@
 -- "Muliplier" so the game ignores it. Each fix swaps a record of ours (weapon_balance.yaml) in for HARDCORE22's in the
 -- owner's list, only when HARDCORE22's write is there; off puts HARDCORE22's back.
 --
--- Settings -> Mods -> Weapon Balance. A gun takes new numbers when it is made: load a save after a change.
+-- Settings -> Mods -> NGO - Weapon Balance. A gun takes new numbers when it is made: load a save after a change.
 -- (2026-12-13, settings declutter) A short main page; "Show advanced settings" adds Advanced, Debug and Archived. The
 -- machine-gun and "anything else" class sliders are archived (still settings, still applied): balance.json lists no gun
 -- of either class.
@@ -421,7 +421,7 @@ local function buildMenu()
         return
     end
     menuNs = ns
-    if not ns.pathExists(TAB) then ns.addTab(TAB, "Weapon Balance") end
+    if not ns.pathExists(TAB) then ns.addTab(TAB, "NGO - Weapon Balance") end
     local guns = TAB .. "/guns"
     if not ns.pathExists(guns) then ns.addSubcategory(guns, "Modded guns (load a save after a change)") end
     gunsMenu(ns, guns)

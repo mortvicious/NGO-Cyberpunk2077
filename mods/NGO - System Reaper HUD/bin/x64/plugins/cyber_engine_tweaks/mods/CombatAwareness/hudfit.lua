@@ -31,7 +31,7 @@
 -- the HUD's controllers after a CET reload); mod widgets by name on the HUD layer, looked for every 2 s.
 -- Placement is re-checked 4 times a second, one read per part.
 --
--- Per part, Settings -> Mods -> System Reaper HUD -> "Advanced - Other HUD parts": Auto / Leave / Hide.
+-- Per part, Settings -> Mods -> NGO - System Reaper HUD -> "Advanced - Other HUD parts": Auto / Leave / Hide.
 
 local U = require("inkutil")
 local fit = { comms = { kind = nil, w = 0, h = 0 } }

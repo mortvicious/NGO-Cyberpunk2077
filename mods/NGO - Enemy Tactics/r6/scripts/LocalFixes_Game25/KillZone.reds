@@ -11,7 +11,7 @@
 // blocks whoever stands behind that doorway, which is the case this is for.
 // How deaths are seen: once a second the fighters of the last look are compared with this one; whoever is
 // missing and is dead, defeated or unconscious went down where it lies.
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Kill-zone memory.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Kill-zone memory.
 
 public abstract class LFKillZone {
     public static func Hooked() -> Bool {

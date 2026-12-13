@@ -22,7 +22,7 @@
 // when it has not seen her for 1.5 s or she cloaks: the order follows V herself, so without this a rusher knew where
 // an invisible V was (the main-profile Animals fight: 25 rushes, most while V was cloaked and nobody saw her). An
 // unarmed Animal counts as a brawler only when it carries no gun at all.
-// Log: the gait line - "brawler rush: ...". Switch and numbers: Settings -> Mods -> Enemy Tactics -> Brawler rush.
+// Log: the gait line - "brawler rush: ...". Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Brawler rush.
 
 public abstract class LFRush {
     public static func Hooked() -> Bool {

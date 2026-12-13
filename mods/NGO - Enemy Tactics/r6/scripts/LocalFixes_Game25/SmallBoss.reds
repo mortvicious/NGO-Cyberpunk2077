@@ -12,11 +12,14 @@
 // once:
 //   - not a person (archetype other than "humanoid": Smasher, Oda, mechs)            -> a real boss, left alone
 //   - a boss in the game's own data, or a cyberpsycho (SmallBossList.reds, generated) -> left alone
-//   - its record is not a generic faction soldier's (a named or quest character)     -> left alone
+//   - its record is not a generic faction soldier's (a named or quest character)     -> left alone,
+//     unless it is a quest copy of a generic soldier (SmallBossList Copies(), 2026-12-13: Play It Safe's
+//     q112_arasaka_agent_rifle_flashlight_officer kept the boss cap and boss health; the player: the cap is for the
+//     real bosses - Oda, Smasher, the big ones - not for generated enemies)
 //   - otherwise: a small boss. Its health is set to the setting (one Multiplier on its own stats, so the pool keeps
 //     its share: a fresh one stays at 100 %), and the per-hit cap is taken off (the game applies it only while the
 //     stat is above 0: one Additive of minus its value). Each decision is logged with the record's name.
-// Settings: Settings -> Mods -> Boss Fights -> Small bosses (BossFights\init.lua hands them over every 2 s). Off, or a
+// Settings: Settings -> Mods -> NGO - Boss Fights -> Small bosses (BossFights\init.lua hands them over every 2 s). Off, or a
 // new number: our modifiers are taken back / redone on the enemies already touched.
 // Left alone on purpose: Cyberbane's apex squads and Rivals (their own hit cap, cbHitCap, and their own health), Night
 // City Nemesis' named nemeses - neither is at rank Boss by that mod; if one is, it is judged like any other enemy.
@@ -38,6 +41,7 @@ public class LFSmallBoss extends ScriptableSystem {
     private let health: Float;
     private let capOff: Bool;
     private let known: array<String>;
+    private let copies: array<String>;
     private let touched: array<wref<NPCPuppet>>;
     private let lines: array<String>;
     private let made: Int32;
@@ -56,6 +60,7 @@ public class LFSmallBoss extends ScriptableSystem {
             this.health = 450.0;
             this.capOff = true;
             this.known = LFSmallBossList.Names();
+            this.copies = LFSmallBossList.Copies();
         }
     }
 
@@ -140,7 +145,7 @@ public class LFSmallBoss extends ScriptableSystem {
             why = "a boss with its own fight";
         } else if ArrayContains(this.known, short) {
             why = "a boss in the game's data or a cyberpsycho";
-        } else if !LFSmallBoss.Generic(short) {
+        } else if !LFSmallBoss.Generic(short) && !ArrayContains(this.copies, short) {
             why = "a named or quest character";
         }
         if StrLen(why) > 0 {

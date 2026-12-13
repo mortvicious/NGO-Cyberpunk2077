@@ -6,7 +6,7 @@
 //                  Sounds are the game's own placeholders until the player's picks (design\sounds\sound_picker.html).
 //  * SPPointOne  - past Point I (only with the perk Let Go): while V sprints her own time runs faster and the screen
 //                  blurs; while she moves fast a share of the hits on her miss (the game's own Evasion roll on V).
-// Numbers: Settings -> Mods -> Sandevistan Protocol -> The body (Phase) / Point I (Let Go).
+// Numbers: Settings -> Mods -> NGO - Sandevistan -> The body (Phase) / Point I (Let Go).
 module SandevistanProtocol
 
 public class SPBody {

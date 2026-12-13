@@ -1,5 +1,5 @@
 -- SYSTEM REAPER, new generation (CombatAwareness, 2026-12-02). A variant of reaper.lua (now "legacy"), chosen in
--- Settings -> Mods -> Combat Awareness -> Custom bodycam design -> "System Reaper: generation".
+-- Settings -> Mods -> NGO - System Reaper HUD -> Custom bodycam design -> "System Reaper: generation".
 --
 -- The player: "less cluttered, more space, more concise; keep the icons, animations and colours with the theme,
 -- only change the shape; more modern, more sci-fi, smoother - the current one has 80s vibes".

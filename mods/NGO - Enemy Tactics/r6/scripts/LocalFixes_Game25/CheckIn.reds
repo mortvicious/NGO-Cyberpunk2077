@@ -22,7 +22,7 @@
 //     where he went down.
 // Much Better AI has no check-in logic of its own; Stealth Runner counts a found body against its ghost objective,
 // which is what should happen here too.
-// Switch and numbers: Settings -> Mods -> Enemy Tactics -> Missing check-ins.
+// Switch and numbers: Settings -> Mods -> NGO - Enemy Tactics -> Missing check-ins.
 
 @if(ModuleExists("MuchBetterAI.Stealth"))
 import MuchBetterAI.Stealth.*

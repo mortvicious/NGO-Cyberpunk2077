@@ -18,7 +18,7 @@
 -- It never removes or replaces anything of the game's or of another mod's: its entries are additions, and they are
 -- named LFArsenal.* so they can be taken back out (switch off, or lower the share).
 --
--- Settings -> Mods -> Enemy Arsenal. Saved to config.json here. arsenal_log.txt here says what was found, what was
+-- Settings -> Mods -> NGO - Enemy Arsenal. Saved to config.json here. arsenal_log.txt here says what was found, what was
 -- touched and what was skipped. exclude.txt (one weapon record per line) keeps a weapon out of enemy hands.
 --
 -- TweakDB writes are never made inside pcall (CET 1.38.1 drops them silently), so apply() is called straight from
@@ -621,7 +621,7 @@ local function buildMenu()
         return
     end
     menuNs = ns
-    if not ns.pathExists(TAB) then ns.addTab(TAB, "Enemy Arsenal") end
+    if not ns.pathExists(TAB) then ns.addTab(TAB, "NGO - Enemy Arsenal") end
     local main = TAB .. "/main"
     if not ns.pathExists(main) then ns.addSubcategory(main, "Modded weapons in enemy hands") end
     mainMenu(ns, main)

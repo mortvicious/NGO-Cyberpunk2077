@@ -1,4 +1,4 @@
-// Sandevistan Protocol - settings (Settings -> Mods -> Sandevistan Protocol), 2026-12-09.
+// Sandevistan Protocol - settings (Settings -> Mods -> NGO - Sandevistan), 2026-12-09.
 // (2026-12-13, settings declutter) A short main page; every number behind "Show advanced settings" (ModSettings.dependency on
 // each Advanced and Debug row; the Advanced categories come last by category.order either way). The tree's debug switches
 // and the technique test mode are off by default (a public install must not unlock every perk). Settings that no longer
@@ -7,14 +7,14 @@
 module SandevistanProtocol
 
 public class SPSettings extends ScriptableService {
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Sandevistan")
     @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Overdrive drives the Sandevistan")
     @runtimeProperty("ModSettings.description", "On: no charge and no cooldown; the slow deepens the longer it runs. Off: the game's own Sandevistan.")
     public let odOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Sandevistan")
     @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "V's own time")
@@ -24,21 +24,21 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let vBase: Float = 1.2;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Sandevistan")
     @runtimeProperty("ModSettings.category.order", "1")
     @runtimeProperty("ModSettings.displayName", "Show advanced settings")
     @runtimeProperty("ModSettings.description", "Shows the Advanced categories (every number of every part: Overdrive, speed, the perks' tuning, Phase and Distortion, Insight, the body, HUD position) and Debug (the tree's debug switches, logs) at the end of this page. Off hides them; the values stay as they are.")
     public let showAdvanced: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Dash")
     @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Longer dash")
     @runtimeProperty("ModSettings.description", "V's standard dodge and dash go farther and leave the Sandevistan trail, whenever a Sandevistan is installed.")
     public let dashOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Dash")
     @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Dash push")
@@ -48,28 +48,28 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "4.0")
     public let dashPush: Float = 1.35;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Dash")
     @runtimeProperty("ModSettings.category.order", "2")
     @runtimeProperty("ModSettings.displayName", "Endless dashes (lifts Gemini III's count)")
     @runtimeProperty("ModSettings.description", "No limit on dashes on the ground or in the air (the one-air-dash rule, Gemini III's count and stamina are lifted), only the short gap below. Each dash still costs Overdrive. Air dashes still need the game's air-dash perk.")
     public let dashEndless: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Wear")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Phase builds up")
     @runtimeProperty("ModSettings.description", "On: time deep in the Sandevistan wears V (Phase) and the dives past Fluctuation Points leave Distortion. Off: neither changes.")
     public let phOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Wear")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "The body pays")
     @runtimeProperty("ModSettings.description", "Phase I: tremor and coughing. Phase II: the Sandevistan glitches, sometimes fails to start, stray slow pulses.")
     public let bodyOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Wear")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Health floor")
@@ -79,42 +79,42 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "90.0")
     public let healthFloor: Float = 25.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Wear")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Stutters")
     @runtimeProperty("ModSettings.description", "Under strain the implant stutters: for a moment (0.1-0.3 s) time snaps back to normal, then the slow catches again. More often and longer the deeper you are; Phase II and worse adds stray ones at any depth. Grit makes them 30 % rarer.")
     public let stOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Wear")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Control at depth")
     @runtimeProperty("ModSettings.description", "Deep in the Sandevistan the hands lose their hold: your gun's aim sway (seen while aiming down sights) grows and quickens, and fast turns smear the screen. Input is never delayed. Steady Hands halves the sway.")
     public let csOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Wear")
     @runtimeProperty("ModSettings.category.order", "3")
     @runtimeProperty("ModSettings.displayName", "Point I opens")
     @runtimeProperty("ModSettings.description", "Past Point I (with the perk Let Go): V's sprint becomes a blur and enemies' aim slips while she moves fast.")
     public let p1On: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Kerenzikov")
     @runtimeProperty("ModSettings.category.order", "4")
     @runtimeProperty("ModSettings.displayName", "Kerenzikov as a short Sandevistan")
     @runtimeProperty("ModSettings.description", "V's Kerenzikov is a flick of the same craft: it lasts at most the time below, has no cooldown, and every use adds Overdrive and Distortion.")
     public let krOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Camera and screen feel")
     @runtimeProperty("ModSettings.description", "How V feels the implant: the camera sways and shakes, the screen swims when she is unwell. Off: none of it (the meters and rules stay).")
     public let feelOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Unwell: sway strength")
@@ -124,49 +124,49 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let feelSway: Float = 1.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Unwell: drunk screen")
     @runtimeProperty("ModSettings.description", "The game's drunk screen in three steps as V gets more unwell (from 0.3, 0.65 and 1.05 on the unwell scale).")
     public let feelScreen: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Short circuit")
     @runtimeProperty("ModSettings.description", "A tiny electrical zap, a spark on screen and a small jolt each time the Sandevistan refuses to start, cuts out by itself, or a dash has no room.")
     public let scOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Glitch on a stutter")
     @runtimeProperty("ModSettings.description", "A glitch on the screen and a small jolt of the camera with each stutter.")
     public let stFx: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Smear on fast turns")
     @runtimeProperty("ModSettings.description", "A fast turn of the camera smears the screen for a moment; at depth smaller turns are enough.")
     public let smOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Feel (camera and screen)")
     @runtimeProperty("ModSettings.category.order", "5")
     @runtimeProperty("ModSettings.displayName", "Blur on screen")
     @runtimeProperty("ModSettings.description", "A blur over the screen while V sprints past Point I.")
     public let p1Blur: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Screens and HUD")
     @runtimeProperty("ModSettings.category.order", "6")
     @runtimeProperty("ModSettings.displayName", "Meters on the HUD")
     @runtimeProperty("ModSettings.description", "Overdrive, Phase and Distortion as three bars on the HUD, while any of them is above zero.")
     public let hudOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Screens and HUD")
     @runtimeProperty("ModSettings.category.order", "6")
     @runtimeProperty("ModSettings.displayName", "Background opacity")
@@ -176,21 +176,21 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.00")
     public let screenOpacity: Float = 0.72;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Controls")
     @runtimeProperty("ModSettings.category.order", "7")
     @runtimeProperty("ModSettings.displayName", "Technique key")
     @runtimeProperty("ModSettings.description", "Inside the Sandevistan: tap = the technique of the weapon in hand (blade / fists: Shadow Step tags, gun: Angle Lock); hold 0.5 s past a Fluctuation Point = that branch's edge technique. Default T: the phone key, kept from the phone while the Sandevistan runs (switch below). Outside the Sandevistan the key does nothing of ours.")
     public let spTechKeyT: EInputKey = EInputKey.IK_T;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Controls")
     @runtimeProperty("ModSettings.category.order", "7")
     @runtimeProperty("ModSettings.displayName", "No phone while it runs")
     @runtimeProperty("ModSettings.description", "While the Sandevistan runs, the phone key (T) does not open the phone or answer a call - so T can be the Technique key. Outside the Sandevistan the phone works as always.")
     public let phoneBlock: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Overdrive")
     @runtimeProperty("ModSettings.category.order", "10")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -201,7 +201,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let odRise: Float = 4.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Overdrive")
     @runtimeProperty("ModSettings.category.order", "10")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -212,7 +212,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "600.0")
     public let odRiseGrowth: Float = 150.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Overdrive")
     @runtimeProperty("ModSettings.category.order", "10")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -223,7 +223,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.60")
     public let odFallShare: Float = 0.08;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Overdrive")
     @runtimeProperty("ModSettings.category.order", "10")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -234,7 +234,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let odFallMin: Float = 2.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Speed")
     @runtimeProperty("ModSettings.category.order", "11")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -245,7 +245,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let ocWorld: Float = 0.85;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Speed")
     @runtimeProperty("ModSettings.category.order", "11")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -256,7 +256,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.5")
     public let ocV: Float = 1.1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Speed")
     @runtimeProperty("ModSettings.category.order", "11")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -267,7 +267,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let spdEase: Float = 0.4;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Dash")
     @runtimeProperty("ModSettings.category.order", "12")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -278,7 +278,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let dashHold: Float = 0.35;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Dash")
     @runtimeProperty("ModSettings.category.order", "12")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -286,7 +286,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Plays the game's dash effect on every dodge, not only with the Dash perk.")
     public let dashFx: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Dash")
     @runtimeProperty("ModSettings.category.order", "12")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -297,7 +297,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let dashOverdrive: Float = 8.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Dash")
     @runtimeProperty("ModSettings.category.order", "12")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -305,7 +305,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "A dash costs Overdrive. With no room left under the cap it comes out short and the implant sparks; with part of the room, part of the way.")
     public let dashRoomOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Dash")
     @runtimeProperty("ModSettings.category.order", "12")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -316,7 +316,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let dashNoRoom: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Dash")
     @runtimeProperty("ModSettings.category.order", "12")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -327,7 +327,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.4")
     public let dashGap: Float = 0.1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -338,7 +338,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "200.0")
     public let stAbove: Float = 80.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -349,7 +349,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let stRate: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -360,7 +360,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let stMin: Float = 0.1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -371,7 +371,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let stMax: Float = 0.3;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -382,7 +382,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let stPhase: Float = 0.05;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -393,7 +393,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "200.0")
     public let csAbove: Float = 60.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -404,7 +404,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "10.0")
     public let swAmp: Float = 3.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -415,7 +415,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.9")
     public let swFast: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -426,7 +426,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "900.0")
     public let smTurn: Float = 240.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Stutters and control")
     @runtimeProperty("ModSettings.category.order", "13")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -437,7 +437,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.5")
     public let smHold: Float = 0.25;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -445,7 +445,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "With the perk: starting the Sandevistan with a gun out turns your aim onto the nearest head (a quick eased turn). Level 2: every kill inside it turns onto the next.")
     public let paOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -456,7 +456,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "45.0")
     public let paAngle: Float = 10.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -467,7 +467,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "90.0")
     public let paNext: Float = 30.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -478,7 +478,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.6")
     public let paSecs: Float = 0.15;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -489,7 +489,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "150.0")
     public let paRange: Float = 50.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -500,7 +500,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let paOverdrive: Float = 4.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -508,7 +508,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "With the perk: quick melee lunges to the enemy under the crosshair from far away (the game's own lunge, longer), facing it on the way. Works outside the Sandevistan too, for more Overdrive.")
     public let clOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -519,7 +519,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "40.0")
     public let clRange: Float = 12.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -530,7 +530,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "60.0")
     public let clRange2: Float = 20.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -541,7 +541,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "150.0")
     public let clSpeed: Float = 45.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -552,7 +552,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "30.0")
     public let clOverdrive: Float = 8.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -563,7 +563,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "40.0")
     public let clOutside: Float = 16.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -571,7 +571,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "With the perk: a slide started inside the Sandevistan holds the implant steady (no stutter, no aim sway) and slows less.")
     public let sbOn: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -582,7 +582,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let sbSteady: Float = 1.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -593,7 +593,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let sbDecel: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -604,7 +604,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let sbOverdrive: Float = 6.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -615,7 +615,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let asPush: Float = 0.25;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -626,7 +626,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let asHold2: Float = 1.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -637,7 +637,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "90.0")
     public let slMax: Float = 40.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -648,7 +648,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "15.0")
     public let slFrom: Float = 3.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Perk tuning")
     @runtimeProperty("ModSettings.category.order", "14")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -659,7 +659,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "30.0")
     public let slFull: Float = 10.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -670,7 +670,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.2")
     public let phAbove: Float = 0.02;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -681,7 +681,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.5")
     public let phPast: Float = 0.05;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -692,7 +692,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let phComedown: Float = 0.10;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -703,7 +703,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let phHealOut: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -714,7 +714,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let phHealIn: Float = 0.1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -725,7 +725,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let phFeed: Float = 0.15;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -736,7 +736,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.3")
     public let dsPast: Float = 0.03;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -747,7 +747,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let dsSlow: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -758,7 +758,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.05")
     public let dsDilation: Float = 0.005;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -766,7 +766,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "The scanner's slowed time also adds Distortion.")
     public let dsScanner: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Phase and Distortion")
     @runtimeProperty("ModSettings.category.order", "15")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -777,7 +777,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "60.0")
     public let dsCureDays: Float = 10.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Insight")
     @runtimeProperty("ModSettings.category.order", "16")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -788,7 +788,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "10")
     public let inDepth: Int32 = 1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Insight")
     @runtimeProperty("ModSettings.category.order", "16")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -799,7 +799,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20")
     public let inPoint: Int32 = 3;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Insight")
     @runtimeProperty("ModSettings.category.order", "16")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -810,7 +810,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "120.0")
     public let inPastSecs: Float = 20.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Insight")
     @runtimeProperty("ModSettings.category.order", "16")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -821,7 +821,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "10")
     public let inComedown: Int32 = 1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Insight")
     @runtimeProperty("ModSettings.category.order", "16")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -832,7 +832,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "4")
     public let inComedownDegree: Int32 = 2;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Come-down")
     @runtimeProperty("ModSettings.category.order", "17")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -843,7 +843,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "200.0")
     public let cdAbove: Float = 80.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Come-down")
     @runtimeProperty("ModSettings.category.order", "17")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -854,7 +854,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "10.0")
     public let cdBase: Float = 1.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Come-down")
     @runtimeProperty("ModSettings.category.order", "17")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -865,7 +865,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "5.0")
     public let cdPer10: Float = 0.6;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Come-down")
     @runtimeProperty("ModSettings.category.order", "17")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -876,7 +876,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let cdMax: Float = 6.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Come-down")
     @runtimeProperty("ModSettings.category.order", "17")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -887,7 +887,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.00")
     public let cdSpeed: Float = 0.75;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Come-down")
     @runtimeProperty("ModSettings.category.order", "17")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -898,7 +898,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "20.0")
     public let cdHealth: Float = 4.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Point I")
     @runtimeProperty("ModSettings.category.order", "18")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -909,7 +909,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "90.0")
     public let p1Evasion: Float = 35.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Point I")
     @runtimeProperty("ModSettings.category.order", "18")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -920,7 +920,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "15.0")
     public let p1Speed: Float = 5.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Point I")
     @runtimeProperty("ModSettings.category.order", "18")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -931,7 +931,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let p1Sprint: Float = 0.25;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -942,7 +942,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "60.0")
     public let trGap: Float = 9.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -953,7 +953,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "300.0")
     public let coughGap: Float = 60.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -964,7 +964,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "300.0")
     public let glGap: Float = 40.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -975,7 +975,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "90.0")
     public let glFail: Float = 25.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -986,7 +986,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "600.0")
     public let pulseGap: Float = 75.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -997,7 +997,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.9")
     public let pulseWorld: Float = 0.45;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - The body")
     @runtimeProperty("ModSettings.category.order", "19")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1008,7 +1008,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let pulseSecs: Float = 0.4;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1019,7 +1019,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let feelFade: Float = 0.12;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1030,7 +1030,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.5")
     public let feelBase: Float = 0.15;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1041,7 +1041,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let trWeight: Float = 0.8;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1052,7 +1052,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.5")
     public let coughFeel: Float = 0.6;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1063,7 +1063,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.5")
     public let cdFeel: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1074,7 +1074,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let csCam: Float = 0.8;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1085,7 +1085,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3")
     public let scSound: Int32 = 1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1096,7 +1096,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3")
     public let scScreen: Int32 = 1;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Feel")
     @runtimeProperty("ModSettings.category.order", "20")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1107,7 +1107,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.0")
     public let scSecs: Float = 0.3;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - HUD")
     @runtimeProperty("ModSettings.category.order", "21")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1115,7 +1115,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Show the bars also when all three are at zero.")
     public let hudAlways: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - HUD")
     @runtimeProperty("ModSettings.category.order", "21")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1123,7 +1123,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "When NGO - System Reaper HUD draws the three meters itself, these bars are hidden.")
     public let hudReaperHides: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - HUD")
     @runtimeProperty("ModSettings.category.order", "21")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1134,7 +1134,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3600.0")
     public let hudX: Float = 90.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - HUD")
     @runtimeProperty("ModSettings.category.order", "21")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1145,7 +1145,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2100.0")
     public let hudY: Float = 1560.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - HUD")
     @runtimeProperty("ModSettings.category.order", "21")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1156,7 +1156,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "2.0")
     public let hudScale: Float = 1.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Kerenzikov")
     @runtimeProperty("ModSettings.category.order", "22")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1167,7 +1167,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "3.0")
     public let krSecs: Float = 0.5;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Kerenzikov")
     @runtimeProperty("ModSettings.category.order", "22")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1175,7 +1175,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "The Kerenzikov can start again at once.")
     public let krNoCooldown: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Kerenzikov")
     @runtimeProperty("ModSettings.category.order", "22")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1186,7 +1186,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "30.0")
     public let krOverdrive: Float = 4.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Advanced - Kerenzikov")
     @runtimeProperty("ModSettings.category.order", "22")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1197,7 +1197,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.2")
     public let krDistortion: Float = 0.01;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Debug")
     @runtimeProperty("ModSettings.category.order", "30")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1205,7 +1205,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Show every perk in the tree, also the ones that stay unread until V has been deep enough. Off by default.")
     public let debugReveal: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Debug")
     @runtimeProperty("ModSettings.category.order", "30")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1213,7 +1213,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Learn any perk without Reflexes, Fluctuation Points, the perks before it or Insight. Off by default.")
     public let debugUnlock: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Debug")
     @runtimeProperty("ModSettings.category.order", "30")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1221,7 +1221,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Buttons in the tree screen: reveal / unlock all, +5 Insight, forget all, and the meters set by hand to see how the screen answers them.")
     public let debugStrip: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Debug")
     @runtimeProperty("ModSettings.category.order", "30")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1229,7 +1229,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Test mode while the techniques are not built: each press of the Technique key (and a hold of the Sandevistan key) says on screen what it would do - weapon, target, depth.")
     public let techTest: Bool = false;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Debug")
     @runtimeProperty("ModSettings.category.order", "30")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1237,7 +1237,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "Writes each dash's length into the log (also with the longer dash off, to compare).")
     public let dashLog: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Debug")
     @runtimeProperty("ModSettings.category.order", "30")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1248,7 +1248,7 @@ public class SPSettings extends ScriptableService {
     // (2026-12-13) Archived (the player: archive, never remove): the old speed curve. On by default the implant's fixed
     // speed is the rule; switch "Speed is the implant's" off to fall back to the curve the four numbers below shape.
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Archived - old speed curve")
     @runtimeProperty("ModSettings.category.order", "40")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1256,7 +1256,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.description", "On: the world's slow is your Sandevistan's own, the same from the first second to the last; Overdrive does not change it. Only past a Fluctuation Point does the implant overclock beyond it. Off: the old curve (world and V speed grow with Overdrive, the four Overdrive settings below).")
     public let spdFixed: Bool = true;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Archived - old speed curve")
     @runtimeProperty("ModSettings.category.order", "40")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1267,7 +1267,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "1.00")
     public let worldStart: Float = 0.80;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Archived - old speed curve")
     @runtimeProperty("ModSettings.category.order", "40")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1278,7 +1278,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "0.50")
     public let worldDeep: Float = 0.04;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Archived - old speed curve")
     @runtimeProperty("ModSettings.category.order", "40")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")
@@ -1289,7 +1289,7 @@ public class SPSettings extends ScriptableService {
     @runtimeProperty("ModSettings.max", "300.0")
     public let depthScale: Float = 60.0;
 
-    @runtimeProperty("ModSettings.mod", "Sandevistan")
+    @runtimeProperty("ModSettings.mod", "NGO - Sandevistan")
     @runtimeProperty("ModSettings.category", "Archived - old speed curve")
     @runtimeProperty("ModSettings.category.order", "40")
     @runtimeProperty("ModSettings.dependency", "showAdvanced")

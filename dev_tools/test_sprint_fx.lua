@@ -137,7 +137,7 @@ local M = boot()
 local st, cfg = M.state, M.config
 check("loads, settings at their defaults", cfg.on == true and cfg.sprintHeld == "falling" and cfg.burstHeld == "lf_sfx_anesthesia_light")
 local kinds, tab = {}, false
-for _, e in ipairs(menu) do kinds[e.kind] = (kinds[e.kind] or 0) + 1; if e.kind == "addTab" and e.label == "Sprint FX" then tab = true end end
+for _, e in ipairs(menu) do kinds[e.kind] = (kinds[e.kind] or 0) + 1; if e.kind == "addTab" and e.label == "NGO - Sprint FX" then tab = true end end
 check("own settings tab \"Sprint FX\"", tab)
 -- (2026-12-13) the main page: sprint and the burst page; Advanced and Debug behind "Show advanced settings"
 check("main page: master, sprint blur, held effect, streaks, shake and the advanced switch", handlers["/sprintfx/main|Sprint FX"] and handlers["/sprintfx/main|Sprint blur"]

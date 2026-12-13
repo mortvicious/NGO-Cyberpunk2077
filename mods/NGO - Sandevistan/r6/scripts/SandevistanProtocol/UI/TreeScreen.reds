@@ -6,7 +6,7 @@
 // Sandevistan Protocol - design\tree_mockup.html. Positions are 4K ink units on a 3840 x 2160 canvas.
 //
 // Learn: left click (or the game's buy-perk key). Forget: right click (or sell-perk). Esc closes.
-// Debug (Settings -> Mods -> Sandevistan Protocol -> Debug, and the strip under the perk panel): reveal all, unlock
+// Debug (Settings -> Mods -> NGO - Sandevistan -> Debug, and the strip under the perk panel): reveal all, unlock
 // all, +5 Insight, forget all, and the meters set by hand to see how the screen answers them.
 module SandevistanProtocol
 
