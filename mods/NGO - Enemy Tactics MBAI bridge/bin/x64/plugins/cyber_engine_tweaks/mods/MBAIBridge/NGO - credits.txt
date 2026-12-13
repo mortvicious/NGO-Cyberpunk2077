@@ -1,0 +1,4 @@
+NGO - Enemy Tactics MBAI bridge
+===============================
+
+Data glue between Much Better AI, Enemies of Night City and Combat Revolution, plus Strafe Tuning. Part of the NGO route (Enemies of NC + Combat Revolution + Much Better AI). Needs NGO - Enemy Tactics.

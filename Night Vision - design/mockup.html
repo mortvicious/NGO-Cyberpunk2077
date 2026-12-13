@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NGO - Night Vision - overlay mockup</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #07070a; color: #c9c9d1; font-family: "Rajdhani", "Bahnschrift", "Segoe UI", "Arial Narrow", sans-serif; }
+  header { padding: 22px 28px 6px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #e1e1e8; }
+  h1 span { color: #cc1f2e; }
+  .lede { max-width: 1100px; font-size: 14px; line-height: 1.5; color: #9a9aa6; margin: 8px 0 0; }
+  .lede b { color: #d6d6de; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 10px 14px; padding: 18px 28px 30px; align-items: center; }
+  .colhead { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #6f6f80; padding-left: 2px; }
+  .rowhead { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #8d8d9a; line-height: 1.35; }
+  .rowhead b { display: block; color: #d6d6de; font-weight: 600; font-size: 15px; }
+  .panel { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; container-type: size; cursor: zoom-in;
+           border: 1px solid #1b1b22; background: #000; }
+  .panel:hover { border-color: #3a3a46; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
+  .zoom.on { display: flex; }
+  .zoom .panel { width: min(100vw, calc(100vh * 16 / 9)); border: 0; cursor: zoom-out; }
+  .note { padding: 0 28px 34px; font-size: 13px; color: #7c7c8a; max-width: 1100px; line-height: 1.5; }
+
+  /* ---------------- the street (placeholder for the engine's picture) ---------------- */
+  .scene { position: absolute; inset: 0; }
+  .sky { position: absolute; inset: 0 0 45% 0; background: linear-gradient(#000 0%, var(--sky2) 100%); }
+  .ground { position: absolute; left: 0; right: 0; top: 55%; bottom: 0;
+            background: linear-gradient(var(--gnd1), var(--gnd2)); }
+  .road { position: absolute; left: 50%; top: 55%; bottom: 0; width: 0; }
+  .road::before { content: ""; position: absolute; left: -60cqw; right: -60cqw; top: 0; bottom: 0;
+                  background: linear-gradient(90deg, transparent 0 20%, var(--road) 34% 66%, transparent 80% 100%);
+                  clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%); }
+  .lane { position: absolute; left: 49.85%; top: 58%; width: .3cqw; height: 40cqh; background: repeating-linear-gradient(var(--lane) 0 4cqh, transparent 4cqh 9cqh);
+          transform: perspective(40cqh) rotateX(55deg); transform-origin: top; opacity: .6; }
+  .bld { position: absolute; bottom: 45%; background: var(--bld); }
+  .bld i { position: absolute; width: 1.1cqw; height: 1.4cqh; background: var(--win); opacity: .55; }
+  .sign { position: absolute; background: var(--sign); filter: blur(.25cqh); opacity: .85; }
+  .car { position: absolute; left: 73%; top: 57%; width: 17cqw; height: 7cqh; background: var(--car); border-radius: 2cqh 3cqh .6cqh .6cqh; }
+  .car::after { content: ""; position: absolute; left: 18%; top: -45%; width: 52%; height: 60%; background: var(--car); border-radius: 2cqh 2cqh 0 0; }
+  .lamp { position: absolute; width: .45cqw; background: var(--bld); bottom: 40%; }
+  .lamp::after { content: ""; position: absolute; left: -2cqw; top: -1cqh; width: 4.5cqw; height: 4.5cqw; border-radius: 50%;
+                 background: radial-gradient(var(--glow) 0%, transparent 65%); }
+  .fig { position: absolute; transform: translate(-50%, -38%); }
+  .fig .h { position: absolute; left: 35%; top: 0; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--body); }
+  .fig .b { position: absolute; left: 18%; top: 17%; width: 64%; height: 40%; border-radius: 30% 30% 12% 12%; background: var(--body); }
+  .fig .l { position: absolute; left: 26%; top: 55%; width: 48%; height: 45%; background:
+            linear-gradient(90deg, var(--body) 0 42%, transparent 42% 58%, var(--body) 58%); }
+  .fig.hot .h, .fig.hot .b, .fig.hot .l { background: var(--hot); }
+  .fig.hot { filter: drop-shadow(0 0 .9cqh var(--hotglow)); }
+  .fig.camo { opacity: .07; filter: blur(.15cqh); }
+  .thermal .fig.camo { opacity: 1; filter: drop-shadow(0 0 .7cqh var(--hotglow)); }
+  .gun { position: absolute; left: 70%; top: 30%; width: 36%; height: 7%; background: var(--hot); filter: drop-shadow(0 0 .6cqh var(--hotglow)); }
+  .tube { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+
+  /* ---------------- the overlay ---------------- */
+  .ov { position: absolute; inset: 0; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .ov * { position: absolute; }
+  .t { white-space: nowrap; text-shadow: .12cqh .12cqh 0 rgba(0,0,0,.7); line-height: 1; }
+  .cap { font-size: 1.32cqh; } .sm { font-size: 1.74cqh; } .big { font-size: 2.36cqh; }
+  .rect { background: currentColor; }
+  .scan { inset: 0; background: repeating-linear-gradient(transparent 0 .19cqh, rgba(0,0,0,.13) .19cqh .26cqh); }
+  .speck { width: .2cqh; height: .2cqh; background: var(--main); opacity: .5; }
+  /* Reaper pieces */
+  .dia { transform: translate(-50%, -50%) rotate(45deg); background: currentColor; }
+  .frame { transform: translate(-50%, -50%) rotate(45deg); border: .14cqh solid currentColor; }
+  .frame.turn { transform: translate(-50%, -50%) rotate(62deg); }
+  .ctr { transform: translateX(-50%); }
+  .rgt { transform: translateX(-100%); }
+  .vmid { transform: translateY(-50%); }
+  /* Classic pieces */
+  .cor { border-color: currentColor; border-style: solid; width: 0; height: 0; }
+  .sq { transform: translate(-50%, -50%); border: .14cqh solid currentColor; }
+  .sqf { transform: translate(-50%, -50%); background: currentColor; }
+  .section { grid-column: 1 / -1; margin-top: 18px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #cc1f2e;
+             border-top: 1px solid #1b1b22; padding-top: 12px; }
+  .section small { display: block; margin-top: 4px; letter-spacing: .04em; text-transform: none; color: #7c7c8a; font-size: 13px; }
+  /* the engine's picture per mode (stand-ins) */
+  .scene.dim1 { filter: brightness(.62) saturate(.4); }
+  .scene.dim2 { filter: brightness(.45) saturate(.25); }
+  .scene.glare::after { content: ""; position: absolute; left: 52%; top: 8%; width: 60cqh; height: 60cqh; border-radius: 50%;
+                        background: radial-gradient(rgba(255,255,250,.55), transparent 62%); }
+</style>
+</head>
+<body>
+<header>
+  <h1>NGO <span>&middot;</span> Night Vision &mdash; overlay mockup</h1>
+  <p class="lede">Two designs &times; two palettes, each in <b>night</b> and <b>thermal</b>. The street picture is a stand-in for the engine's
+  amplification / thermal grade; only the overlay is the design. One scene throughout: an enemy you aim at who has a <b>line on you</b>
+  (and in thermal just fired, Sandevistan in his spine), one <b>aware</b> enemy, one who has <b>not noticed</b> you, one <b>cloaked</b> enemy
+  (invisible in night, a heat ghost in thermal), a civilian with a Kerenzikov, someone <b>behind you</b> with a line, a shot heard from the
+  right and a hit from behind-left. Click a panel to see it at screen size (true proportions, text as at 1440p). Below the first
+  grid: the <b>states</b> (light guard, custom colours, the mode switch, the charge) and the <b>modes 3&ndash;7</b> in both designs &mdash;
+  each mode has its own colour, its own marks and its own motion (described under each row; a still cannot move).</p>
+</header>
+<div class="grid" id="grid"></div>
+<div class="zoom" id="zoom"></div>
+<p class="note">Boot and shutdown are shown in the last row: Reaper draws a hairline out from the centre and lights three steps
+(night: photocathode, gain, lock; thermal: sensor cool, shutter &middot; NUC with the sensor's flash, lock); Classic slides its brackets out to
+the corners under KIROSHI OPTICS and a calibration bar. Shutdown runs them backwards. Glitches (not shown): a hit jolts the overlay and
+flicks the alert colour; while a Sandevistan runs the marks lag behind the bodies and the picture tears now and then.</p>
+
+<script>
+// ---------------------------------------------------------------- palettes, by role (same numbers as nv_palette.lua)
+const PAL = {
+  reaper: {
+    night:   { main: "#d6d6de", dim: "#8f8f9e", faint: "#6b6980", label: "#6b6980", alert: "#cc1f2e", alertText: "#ed5c4d", warn: "#ebcc94", heat: "#ed5c4d", cold: "#b8c9e0" },
+    thermal: { main: "#b8c9e0", dim: "#808fa8", faint: "#57617a", label: "#66708f", alert: "#f72933", alertText: "#f74d4d", warn: "#ebcc94", heat: "#ed804d", cold: "#739ef2" },
+  },
+  nc: {
+    night:   { main: "#5ef6ff", dim: "#4db0a5", faint: "#349197", label: "#ff6159", alert: "#ff3e34", alertText: "#ff7167", warn: "#ffd741", heat: "#f86a32", cold: "#c0c8cf" },
+    thermal: { main: "#c0c8cf", dim: "#4db0a5", faint: "#349197", label: "#ff6159", alert: "#ff3e34", alertText: "#ff7167", warn: "#ffd741", heat: "#f86a32", cold: "#5ef6ff" },
+  },
+};
+// every mode's own colour (nv_palette.lua ACCENT): Reaper's muted inks, Night City's HUD family
+const ACCENT = {
+  reaper: { fusion: "#66dbad", chrome: "#b880ff", net: "#94f252", echo: "#8fd6ff", deep: "#facc6b" },
+  nc:     { fusion: "#4dffc7", chrome: "#ff52e6", net: "#66ff75", echo: "#6bebff", deep: "#ffeb52" },
+};
+// the picture (stand-in): night = phosphor monochrome per palette (bone for Reaper, the HUD's cyan for Night City); thermal = white-hot
+const PIC = {
+  "reaper-night":   { sky2: "#2a2b2e", gnd1: "#232427", gnd2: "#121214", road: "#1a1b1d", lane: "#6d6e72", bld: "#141416", win: "#9fa1a6", sign: "#c9cbd0", car: "#0d0d0f", glow: "rgba(220,222,228,.55)", body: "#4a4c51", hot: "#4a4c51", hotglow: "transparent" },
+  "nc-night":       { sky2: "#0d2a2d", gnd1: "#0b2427", gnd2: "#041012", road: "#08191b", lane: "#3f8c90", bld: "#061416", win: "#5fd5dc", sign: "#7ff3f8", car: "#030b0c", glow: "rgba(110,240,248,.5)", body: "#1d5559", hot: "#1d5559", hotglow: "transparent" },
+  "reaper-thermal": { sky2: "#1b1b1d", gnd1: "#2b2b2d", gnd2: "#1f1f21", road: "#262628", lane: "#3a3a3c", bld: "#111113", win: "#2e2e30", sign: "#3a3a3c", car: "#18181a", glow: "rgba(90,90,92,.25)", body: "#d9d9d9", hot: "#ffffff", hotglow: "rgba(255,255,255,.7)" },
+  "nc-thermal":     { sky2: "#141a20", gnd1: "#262a2e", gnd2: "#1b1e22", road: "#212428", lane: "#353a3e", bld: "#0e1114", win: "#2a2f33", sign: "#353a3e", car: "#15181b", glow: "rgba(90,100,110,.25)", body: "#d9dde0", hot: "#ffffff", hotglow: "rgba(255,255,255,.7)" },
+};
+
+// ---------------------------------------------------------------- the scene: targets as the script half would send them
+const T = [
+  { id: 1, x: .50, y: .47, d: 23, kind: "H", flags: "L", tflags: "LSW", name: "Tyger Claw", heat: .95 },
+  { id: 2, x: .31, y: .48, d: 30, kind: "H", flags: "A", tflags: "A", heat: .55 },
+  { id: 3, x: .70, y: .47, d: 40, kind: "H", flags: "", tflags: "", heat: .5 },
+  { id: 4, x: .615, y: .56, d: 12, kind: "H", flags: "O", tflags: "O", heat: .6 },
+  { id: 5, x: .17, y: .55, d: 9, kind: "C", flags: "", tflags: "K", heat: .75 },
+];
+const BEHIND = { bearing: 205, d: 18 };
+const SHOTS = [{ ang: 70, hit: false, fade: .9 }, { ang: 205, hit: true, fade: .7 }];
+
+const DOT = " &middot; ", TIMES = "&times;";
+const figH = d => Math.min(.3, 1.93 / d);   // a person is about 1.9 / range of the screen height
+const metres = d => d < 10 ? d.toFixed(1) : String(Math.round(d));
+const W = 9 / 16;                           // a height fraction as a width fraction
+
+function scene(pal, mode, opts) {
+  const thermal = mode === "thermal";
+  const look = { chrome: "dim2", net: "dim2", echo: "dim2", deep: "dim1" }[mode] || "";
+  let h = `<div class="sky"></div><div class="ground"></div><div class="road"></div><div class="lane"></div>`;
+  const blds = [[0, 9, 34], [8, 12, 26], [19, 8, 18], [78, 10, 22], [86, 14, 33]];
+  for (const [l, w, ht] of blds) {
+    let win = "";
+    for (let r = 0; r < Math.floor(ht / 4); r++) for (let c = 0; c < Math.floor(w / 3); c++)
+      if ((r * 7 + c * 3 + l) % 5 !== 0) win += `<i style="left:${c * 3 + .9}cqw;top:${r * 4 + 2}cqh"></i>`;
+    h += `<div class="bld" style="left:${l}%;width:${w}%;height:${ht}%">${win}</div>`;
+  }
+  h += `<div class="sign" style="left:22%;top:34%;width:6cqw;height:1.2cqh"></div><div class="sign" style="left:81%;top:28%;width:1cqw;height:9cqh"></div>`;
+  h += `<div class="lamp" style="left:27%;height:24%"></div><div class="lamp" style="left:66%;height:20%"></div><div class="car"></div>`;
+  for (const t of T) {
+    const fh = figH(t.d) * 100;
+    const fl = thermal ? t.tflags : t.flags;
+    const cls = ["fig"];
+    if (t.flags.includes("O")) cls.push("camo");
+    if (thermal && (fl.includes("S") || fl.includes("K") || fl.includes("W"))) cls.push("hot");
+    h += `<div class="${cls.join(" ")}" style="left:${t.x * 100}%;top:${t.y * 100}%;height:${fh}cqh;width:${fh * .32}cqh">` +
+         `<div class="h"></div><div class="b"></div><div class="l"></div>${thermal && fl.includes("W") ? '<div class="gun"></div>' : ""}</div>`;
+  }
+  return `<div class="scene ${thermal ? "thermal" : ""} ${look} ${opts.glare ? "glare" : ""}">${h}<div class="tube"></div></div>`;
+}
+
+// ---------------------------------------------------------------- overlay helpers (positions in % of the panel; sizes in cqh)
+const P = (x, y) => `left:${x * 100}%;top:${y * 100}%;`;
+const txt = (cls, x, y, color, s, extra = "") => `<div class="t ${cls}" style="${P(x, y)}color:${color};${extra}">${s}</div>`;
+const rect = (x, y, w, h, color, a = 1, extra = "") => `<div style="${P(x, y)}width:${w};height:${h};background:${color};opacity:${a};${extra}"></div>`;
+// a bar between two points (fractions), th in cqh
+function line(x1, y1, x2, y2, col, a, th = .14) {
+  const dx = (x2 - x1) * 100 / W, dy = (y2 - y1) * 100, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+  return `<div style="${P((x1 + x2) / 2, (y1 + y2) / 2)}width:${len}cqh;height:${th}cqh;background:${col};opacity:${a};transform:translate(-50%,-50%) rotate(${ang}deg)"></div>`;
+}
+// an outline in the design's hand: Reaper diamond, Classic square
+const outline = (design, x, y, d, col, a) => `<div class="${design === "reaper" ? "frame" : "sq"}" style="${P(x, y)}width:${d}cqh;height:${d}cqh;color:${col};opacity:${a}"></div>`;
+const pip = (design, x, y, d, col, a = 1) => `<div class="${design === "reaper" ? "dia" : "sqf"}" style="${P(x, y)}width:${d}cqh;height:${d}cqh;color:${col};opacity:${a}"></div>`;
+function grain(C, amount) {
+  let h = "", seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < Math.round(36 * amount); i++) h += `<div class="speck" style="${P(rnd(), rnd())}opacity:${.25 + .5 * rnd()}"></div>`;
+  return h;
+}
+function tagsOf(t, thermal, aimed) {
+  const f = thermal ? t.tflags : t.flags, out = [];
+  for (const [k, w] of [["O", "CAMO"], ["W", "FIRED"], ["S", "SANDY"], ["K", "KRZ"], ["X", "NET"], ["M", "BLEED"], ["B", "BOSS"]])
+    if (f.includes(k) && (thermal || k === "B")) out.push(w);
+  return out.slice(0, aimed ? 3 : 2);
+}
+function keep(t, thermal) {
+  const f = thermal ? t.tflags : t.flags;
+  if (!thermal) return t.kind !== "C" && !f.includes("O");
+  return t.kind !== "C" || /[SKXOW]/.test(f);
+}
+function counts(thermal) {
+  const n = { line: 0, aware: 0, camo: 0, hot: 0, chrome: 0, sig: 0 };
+  for (const t of T) {
+    const f = thermal ? t.tflags : t.flags;
+    if (t.kind === "H" && (thermal || !f.includes("O"))) { if (f.includes("L")) n.line++; else if (f.includes("A")) n.aware++; }
+    if (thermal) { n.sig++; if (f.includes("O")) n.camo++; if (f.includes("W")) n.hot++; if (/[SK]/.test(f)) n.chrome++; }
+  }
+  n.line++;   // the one behind V
+  return n;
+}
+const word = e => e < .15 ? "UNSEEN" : e < .4 ? "DIM" : e < .7 ? "LIT" : "EXPOSED";
+function mix(a, b, k) {
+  const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16));
+  return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * k).toString(16).padStart(2, "0")).join("");
+}
+
+// ---------------------------------------------------------------- the modes 3-7: their data and their layers
+const CHROME_T = [
+  { x: .50, y: .47, d: 23, kind: "H", imp: [["SAN", 2], ["KRZ", 1]] },
+  { x: .31, y: .48, d: 30, kind: "H", imp: [["MNT", 1]] },
+  { x: .17, y: .55, d: 9, kind: "C", imp: [["KRZ", 0]] },
+  { x: .90, y: .40, d: 34, kind: "H", imp: [["OPT", 2], ["GOR", 0]], wall: true },
+  { x: .07, y: .40, d: 28, kind: "N", imp: [["NET", 1]], wall: true },
+];
+const NET_T = [
+  { id: "ap", x: .245, y: .345, d: 24, dev: "AP", net: "SUB2" },
+  { id: "tur", x: .20, y: .43, d: 25, dev: "TUR", net: "SUB2", link: "ap" },
+  { id: "cam", x: .815, y: .305, d: 30, dev: "CAM", net: "SUB2", link: "ap" },
+  { id: "nr", x: .70, y: .47, d: 40, dev: "NET", flags: "XT", trace: .45, link: "ap" },
+  { id: "drn", x: .60, y: .24, d: 22, dev: "DRN", link: "nr" },
+];
+const ECHO_T = [
+  { x: .50, y: .47, d: 23, snd: "GUNFIRE", lvl: 1 },
+  { x: .31, y: .48, d: 30, snd: "STEPS", lvl: .5 },
+  { x: .88, y: .34, d: 34, snd: "VOICE", lvl: .4, wall: true },
+  { x: .06, y: .41, d: 20, snd: "DOOR", lvl: .3, wall: true },
+];
+const HEARD = [[90, .9], [200, 1], [300, .35]];
+const DETAILS = {
+  1: [["FACTION", "TYGER CLAWS"], ["THREAT", "HIGH"], ["HEALTH", "100%"], ["WEAPON", "KENSHIN"], ["CYBERWARE", "SANDEVISTAN"], ["BOUNTY", "4 500"]],
+};
+const KIND_WORD = { H: "HOSTILE", N: "NEUTRAL", C: "CIVILIAN", V: "VEHICLE", D: "DRONE", T: "DEVICE" };
+
+function fusionLayer(C, design) {
+  let h = "";
+  for (const t of T) {
+    if (!keep(t, true)) continue;
+    const reg = t.id === 3 ? 0 : 1;                     // the unaware one was just seen: its edge is still registering
+    const d = Math.max(2, Math.min(30, 190 / t.d)) * (design === "reaper" ? .75 : 1);
+    const off = (1 - reg) * 1.2;
+    h += outline(design, t.x + off / 100 * W, t.y - off / 100, d, mix(C.accent, C.heat, t.heat), reg ? .9 : .55);
+  }
+  return h;
+}
+function chromeLayer(C, design) {
+  let h = "";
+  for (const t of CHROME_T) {
+    const top = Math.max(...t.imp.map(i => i[1]));
+    const col = top === 2 ? C.warn : C.accent, a = t.wall ? .75 : 1;
+    const base = 1.4 * Math.max(.7, Math.min(1.6, Math.sqrt(15 / t.d)));
+    for (let r = 1; r <= 3; r++) {
+      const ph = top === 2 ? r / 3 - .15 : r / 4;
+      const ra = top === 2 ? 1 - ph : top === 1 ? .85 : .3;
+      h += outline(design, t.x, t.y, base * (1.6 + ph * 3.2), col, a * ra * (top === 0 ? .5 : 1));
+    }
+    h += pip(design, t.x, t.y, .7, col, a);
+    const words = t.imp.slice(0, 2).map(([c, s]) => c + ["", " RDY", " RUN"][s]).join("&nbsp;&nbsp;");
+    h += txt("cap", t.x + base * 3.6 / 100 * W, t.y, col, words, `transform:translateY(-50%);opacity:${a}`);
+  }
+  return h;
+}
+function netLayer(C, design) {
+  let h = "";
+  const by = Object.fromEntries(NET_T.map(t => [t.id, t]));
+  for (const t of NET_T) if (t.link) h += line(by[t.link].x, by[t.link].y, t.x, t.y, C.accent, .7);
+  for (const t of NET_T) {
+    const tracing = (t.flags || "").includes("T");
+    const col = tracing ? C.alert : (t.flags || "").includes("X") ? C.warn : C.accent;
+    h += outline(design, t.x, t.y, t.dev === "TUR" || t.dev === "CAM" ? 2.2 : 1.8, col, 1);
+    const s = t.dev + (t.net ? "&nbsp;&nbsp;" + t.net : "") + (tracing ? `&nbsp;&nbsp;TRACE ${Math.round(t.trace * 100)}%` : "");
+    h += txt("cap", t.x + 2 / 100 * W, t.y, tracing ? C.alertText : col, s, "transform:translateY(-50%)");
+    if (tracing) {
+      const lit = Math.round(t.trace * 12);
+      for (let k = 0; k < 12; k++) {
+        const ang = k / 12 * 2 * Math.PI;
+        h += pip("classic", t.x + Math.sin(ang) * 2.9 / 100 * W, t.y - Math.cos(ang) * 2.9 / 100, .4, C.alert, k < lit ? 1 : .18);
+      }
+      h += line(t.x, t.y, .5, .5, C.alert, .45, .2);
+    }
+  }
+  return h;
+}
+function echoLayer(C, design) {
+  let h = "";
+  for (const t of ECHO_T) {
+    const col = t.lvl >= .8 ? C.warn : C.accent, base = 1.2;
+    for (let r = 1; r <= 3; r++) {
+      const ph = r / 3 - .12;
+      h += outline(design, t.x, t.y, base * (1 + ph * (3 + t.lvl * 6)), col, (1 - ph) * (.4 + .6 * t.lvl) * (t.wall ? .8 : 1));
+    }
+    h += txt("cap", t.x, t.y + base * 2.2 / 100, col, `${t.snd}&nbsp;&nbsp;${metres(t.d)}M`, "transform:translateX(-50%)");
+  }
+  // the compass: 24 segments round the crosshair, lit where sounds came from
+  const R = .16;
+  for (let k = 0; k < 24; k++) {
+    const ang = (k + .5) / 24 * 360;
+    let lit = 0;
+    for (const [b, v] of HEARD) {
+      const dk = Math.abs(((Math.floor(b / 15) - k) % 24 + 24 + 12) % 24 - 12);
+      if (dk === 0) lit = Math.max(lit, v); else if (dk === 1) lit = Math.max(lit, v * .4 * v);
+    }
+    const x = .5 + Math.sin(ang * Math.PI / 180) * R * W, y = .5 - Math.cos(ang * Math.PI / 180) * R;
+    h += rect(x, y, `${2 * Math.PI * R * 100 / 24 * .7}cqh`, ".22cqh", lit > .8 ? C.warn : C.accent, .12 + .88 * lit, `transform:translate(-50%,-50%) rotate(${ang}deg)`);
+  }
+  return h;
+}
+// Deep scan: three windows (looked-at, most dangerous / nearest, then by priority), the rest as tags; placed as nv_m_deep.lua would
+function deepWindow(C, design, t, x0, y0, rows, fold) {
+  const title = t.title || t.name || KIND_WORD[t.kind];
+  // as wide as its longest line needs (nv_m_deep.lua's estimate), 16-30 % of the height
+  let need = title.length * 1.74 * .62;
+  if (!fold) for (const [k, v] of rows) need = Math.max(need, (k.length + v.length) * 1.32 * .62 + 1.7);
+  const ww = Math.max(16, Math.min(30, need + 1.5)) / 100 * W;
+  const wh = (1.74 * 1.35 + (fold ? 0 : 1.32 * 1.4) + (fold ? 0 : rows.length) * 1.72 + .7) / 100;
+  const hostile = t.kind === "H" && /[LA]/.test(t.flags);
+  let h = rect(x0, y0, `${ww * 100}%`, `${wh * 100}%`, "#08080a", design === "reaper" ? .62 : .4);
+  h += rect(x0, y0, `${ww * 100}%`, ".14cqh", C.accent, .9);
+  if (design === "reaper") h += rect(x0, y0 + .004, ".35cqh", "1cqh", hostile ? C.alert : C.accent, 1);
+  else {
+    h += rect(x0, y0, "1cqh", ".14cqh", C.accent, .9) + rect(x0, y0, ".14cqh", "1cqh", C.accent, .9);
+    h += rect(x0 + ww, y0 + wh, "1cqh", ".14cqh", C.accent, .9, "transform:translate(-100%,-100%)") + rect(x0 + ww, y0 + wh, ".14cqh", "1cqh", C.accent, .9, "transform:translate(-100%,-100%)");
+  }
+  const tx = x0 + .0083 * W;
+  h += txt("sm", tx, y0 + .0035, C.accent, fold ? `${title}${DOT}${metres(t.d)}M` : title);
+  if (!fold) {
+    h += txt("cap", tx, y0 + .0035 + .0209, hostile ? C.alertText : C.dim, `${KIND_WORD[t.kind]}${DOT}${metres(t.d)}M`, "font-weight:500");
+    rows.forEach(([k, v], i) => {
+      const ry = y0 + .0035 + .0209 + .0191 + i * .0172;
+      h += txt("cap", tx, ry, C.label, k, "font-weight:500") + txt("cap", x0 + ww - .007 * W, ry, C.main, v, "transform:translateX(-100%)");
+    });
+  }
+  const lx = (x0 + ww / 2 < t.x) ? x0 + ww : x0, ly = Math.max(y0, Math.min(y0 + wh, t.y));
+  return h + line(t.x, t.y, lx, ly, C.accent, .75);
+}
+function deepLayer(C, design, opts) {
+  const fold = !!opts.fold;
+  let h = "";
+  const win = { 1: true, 5: true, 2: true };
+  for (const t of T) {
+    const hostile = t.kind === "H" && /[LA]/.test(t.flags);
+    h += pip(design, t.x, t.y, .6, hostile ? C.alert : C.accent);
+    if (!win[t.id]) h += txt("cap", t.x + .01 * W, t.y, C.dim, `${KIND_WORD[t.kind]}&nbsp;&nbsp;${metres(t.d)}M`, "transform:translateY(-50%);opacity:.8;font-weight:500");
+  }
+  const t1 = T[0], t5 = T[4], t2 = T[1];
+  const r1 = DETAILS[1], g = fold ? .03 : .09;
+  const wh1 = (1.74 * 1.35 + 1.32 * 1.4 + r1.length * 1.72 + .7) / 100;
+  h += deepWindow(C, design, Object.assign({ title: "Hiro Tanaka" }, t1), t1.x + g * W, fold ? t1.y - .03 - .03 : t1.y - g - wh1, r1, fold);
+  const fb5 = [["STATUS", "UNAWARE"], ["SIGNS", "KRZ"], ["HEAT", "75%"]], fb2 = [["STATUS", "AWARE"], ["HEAT", "55%"]];
+  const wh5 = (1.74 * 1.35 + 1.32 * 1.4 + fb5.length * 1.72 + .7) / 100, wh2 = (1.74 * 1.35 + 1.32 * 1.4 + fb2.length * 1.72 + .7) / 100;
+  h += deepWindow(C, design, Object.assign({ title: "Street vendor" }, t5), t5.x + .03 * W, fold ? t5.y - .06 : t5.y - .03 - wh5, fb5, fold);
+  h += deepWindow(C, design, t2, t2.x + .03 * W, fold ? t2.y - .06 : t2.y - .03 - wh2, fb2, fold);
+  return h;
+}
+
+// the mode table (nv_modes.lua and the nv_m_*.lua files): name, long name, what the frame shows, the layer
+const MODES = {
+  normal:  { name: "STANDARD", long: "STANDARD OPTICS", plain: true },
+  night:   { name: "NIGHT", long: "NIGHT VISION", gain: true, ruler: "amp" },
+  thermal: { name: "THERMAL", long: "THERMAL", heat: true, cloak: true, ruler: "heat" },
+  fusion:  { name: "FUSION", long: "FUSION OPTICS", gain: true, heat: true, cloak: true, ruler: "amp", layer: fusionLayer,
+             optic: n => [`4.0${TIMES}`, n.camo ? `CAMO ${n.camo}` : `EDGE ${n.sig}`, n.camo ? "cold" : "accent"],
+             rows: n => [[`EDGES ${n.sig}`, "accent"], [`CAMO ${n.camo}`, n.camo ? "cold" : "faint"]] },
+  chrome:  { name: "CHROME", long: "EM CHROME SCAN", own: true, ruler: "meter", layer: chromeLayer,
+             optic: () => ["EM", "RUNNING 2", "warn"], meter: () => ["EM FIELD", .7, "RUN 2"],
+             rows: () => [["CHROMED 5", "accent"], ["CHARGED 2", "accent"], ["RUNNING 2", "warn"]] },
+  net:     { name: "NET", long: "NET VIEW", own: true, ruler: "meter", layer: netLayer,
+             optic: () => ["NET", "TRACE 45%", "alert"], meter: () => ["TRACE", .45, "45%", "alert"],
+             rows: () => [["NODES 5", "accent"], ["NETRUNNERS 1", "warn"], ["TRACING 1", "alertText"]] },
+  echo:    { name: "ECHO", long: "ECHO LOCATOR", own: true, ruler: "meter", layer: echoLayer,
+             optic: () => ["ECHO", "LOUDEST 23M", "warn"], meter: () => ["NOISE", 1, "100%"],
+             rows: () => [["SOURCES 4", "accent"], ["LOUDEST 23M", "warn"]] },
+  deep:    { name: "DEEP SCAN", long: "DEEP SCAN", own: true, layer: deepLayer,
+             optic: () => ["SCAN", `OBJECTS 5${DOT}HOSTILE 4`, "warn"], rows: () => [["OBJECTS 5", "accent"], ["HOSTILE 4", "warn"]] },
+};
+
+// ---------------------------------------------------------------- the charge, the switch, the power moments
+function reaperPower(C, o, x0, y0, pw) {
+  const p = o.power ?? 82, locked = !!o.locked, low = !locked && p < 25;
+  const col = locked ? C.alert : low ? C.warn : C.main;
+  let h = rect(x0, y0, `${pw * 100}%`, ".2cqh", C.dim, .25, "transform:translateY(-50%)");
+  h += rect(x0, y0, `${pw * p}%`, ".2cqh", col, low ? .7 : .9, "transform:translateY(-50%)");
+  h += rect(x0 + pw * .15, y0, ".14cqh", ".7cqh", locked ? C.alertText : C.dim, .8, "transform:translate(-50%,-50%)");
+  h += txt("cap", x0 + pw, y0 - .0035, locked ? C.alertText : low ? C.warn : C.faint, locked ? `CHARGING ${p}/100` : `CHARGE ${p}`, "transform:translate(-100%,-100%)");
+  return h;
+}
+function classicPower(C, o, ix, iy) {
+  const p = o.power ?? 82, locked = !!o.locked, low = !locked && p < 25;
+  const col = locked ? C.alert : low ? C.warn : C.main;
+  const x = ix + .006, y = iy + .064, bx = x + .034 * W, bw = .11 * W;
+  let h = txt("cap", x, y, C.label, "CELL", "transform:translateY(-50%)");
+  h += rect(bx, y, `${bw * 100}%`, ".28cqh", C.faint, .4, "transform:translateY(-50%)") + rect(bx, y, `${bw * p}%`, ".28cqh", col, low ? .7 : .95, "transform:translateY(-50%)");
+  h += rect(bx + bw * .15, y, ".14cqh", ".84cqh", C.main, .8, "transform:translate(-50%,-50%)");
+  h += txt("cap", bx + bw + .007 * W, y, locked ? C.alertText : col, locked ? `CHARGING ${p}/100` : `${p}%`, "transform:translateY(-50%)");
+  return h;
+}
+function slabs(C, col, n, seed) {
+  let h = "", s = seed;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) h += rect(rnd() * .5, .2 + rnd() * .6, `${20 + rnd() * 40}%`, `${.3 + rnd() * .9}cqh`, rnd() < .3 ? C.alert : col, .15 + .35 * rnd());
+  return h;
+}
+// a word half-eaten by glyphs (C.corrupt); fixed here so the still is stable
+const corrupt = (w, keepEvery) => [...w].map((c, i) => c === " " || i % keepEvery ? c : "/\\#=%+_|"[i % 8]).join("");
+function reaperSwitch(C, o) {
+  let cap = "OPTIC", word = corrupt(MODES[o.sw || "normal"].name, 3), col = o.swCol || C.main, extra = "";
+  if (o.moment === "R") { cap = `OPTIC${DOT}NEEDS 15`; word = corrupt(`CHARGING ${o.power}/100`, 4); col = C.warn; }
+  if (o.moment === "D") { cap = `OPTIC${DOT}COLLAPSE`; word = corrupt("CHARGE DEPLETED", 3); col = C.alert; extra = rect(0, .35, "100%", "1.2cqh", "#fff", .14) + rect(0, .62, "100%", ".6cqh", "#fff", .1); }
+  return extra + slabs(C, col, o.moment === "D" ? 9 : 5, 11) + txt("cap", .5, .6 - .005, C.faint, cap, "transform:translate(-50%,-100%)") +
+         txt("big", .5, .6, col, word, "transform:translateX(-50%);font-size:3.1cqh");
+}
+function classicSwitch(C, o) {
+  let cap = "OPTICS MODE", word = MODES[o.sw || "normal"].long, col = o.swCol || C.main, open = 1, extra = "";
+  if (o.moment === "R") { cap = "INSUFFICIENT CHARGE"; word = `CHARGING ${o.power}/100${DOT}MIN 15`; col = C.warn; }
+  if (o.moment === "D") { cap = "CELL DEPLETED"; word = "OPTICS OFFLINE"; col = C.alert; open = .35; extra = rect(0, .3, "100%", "1.4cqh", "#fff", .14) + rect(0, .66, "100%", ".5cqh", "#fff", .1); }
+  const rw = .32 * W * open;
+  return extra + txt("cap", .5, .6 - .005, o.moment ? col : C.label, cap, "transform:translate(-50%,-100%)") +
+         txt("big", .5, .6, col, word, "transform:translateX(-50%);opacity:.85") +
+         rect(.5, .6 - .025, `${rw * 100}%`, ".14cqh", col, .8, "transform:translate(-50%,-50%)") +
+         rect(.5, .6 + .036, `${rw * 100}%`, ".14cqh", col, .8, "transform:translate(-50%,-50%)");
+}
+
+// ---------------------------------------------------------------- Reaper design
+function reaper(C, mode, o) {
+  const M = MODES[mode], hv = !!M.heat, n = counts(hv);
+  const pw = .46 * W, x0 = .5 - pw / 2, y0 = .83;
+  if (o.offline) return reaperPower(C, o, x0, y0, pw) + (o.moment ? reaperSwitch(C, o) : "");
+  let h = `<div class="scan"></div>` + grain(C, .4 * (hv ? .5 : (o.guard ? .3 : 1)) * (.35 + .65 * .8));
+  if (o.boot) return h + reaperBoot(C, mode, o.boot);
+  if (M.layer) h += M.layer(C, "reaper", o);
+  if (!M.own) for (const t of T) {
+    if (!keep(t, hv)) continue;
+    const f = hv ? t.tflags : t.flags, aimed = t.id === 1, hostile = t.kind === "H";
+    const r = 1.2 * Math.max(.6, Math.min(1.7, Math.sqrt(15 / t.d)));    // cqh
+    let col = C.faint, frame = false, core = r * .7, cap = null, capCol = C.dim;
+    if (f.includes("O") && hv) { col = C.cold; frame = true; core = 0; capCol = C.cold; }
+    else if (hostile && f.includes("L")) { col = C.alert; frame = true; core = r * 1.1; cap = "LINE"; capCol = C.alertText; }
+    else if (hostile && f.includes("A")) { col = C.warn; frame = true; core = 0; }
+    else if (!hostile) { col = C.main; frame = true; core = 0; }
+    const X = t.x, Y = t.y;
+    if (frame) h += `<div class="frame ${f.includes("L") ? "turn" : ""}" style="${P(X, Y)}width:${r * 2.6}cqh;height:${r * 2.6}cqh;color:${col}"></div>`;
+    if (core) h += `<div class="dia" style="${P(X, Y)}width:${core}cqh;height:${core}cqh;color:${col}"></div>`;
+    if (hostile && f.includes("L")) {
+      h += rect(X, Y, `${r * 1.6}cqh`, `.14cqh`, col, 1, `transform:translate(calc(-100% - ${r * 2.4}cqh),-50%)`);
+      h += rect(X, Y, `${r * 1.6}cqh`, `.14cqh`, col, 1, `transform:translate(${r * 2.4}cqh,-50%)`);
+    }
+    if (hv) {
+      const hh = r * 3, off = r * 2.4 + (f.includes("L") ? r * 1.9 : 0);
+      h += rect(X, Y, ".22cqh", `${hh}cqh`, C.faint, .35, `transform:translate(-${off}cqh,calc(-100% + ${r * 1.5}cqh))`);
+      h += rect(X, Y, ".22cqh", `${hh * t.heat}cqh`, C.heat, .95, `transform:translate(-${off}cqh,calc(-100% + ${r * 1.5}cqh))`);
+    }
+    const parts = []; if (cap) parts.push(cap); parts.push(...tagsOf(t, hv, aimed));
+    const showCap = aimed || parts.length > 0 || (hostile && f.includes("A"));
+    const tx = (hostile && f.includes("L")) ? r * 4.4 : r * 2.2, nm = aimed && t.name;
+    if (showCap) {
+      parts.push(metres(t.d));
+      const cc = f.includes("W") && hv && !cap ? C.heat : capCol;
+      h += txt("cap", X, Y, cc, parts.join(DOT), nm ? `transform:translate(${tx}cqh, .8cqh)` : `transform:translate(${tx}cqh, -50%)`);
+    }
+    if (nm) h += txt("sm", X, Y, C.main, t.name, `transform:translate(${tx}cqh, calc(-100% - .13cqh))`);
+  }
+  // ring: shots heard / hits taken, off-screen line
+  const cx = .5, cy = .5, toX = (ang, R) => cx + Math.sin(ang * Math.PI / 180) * R * W, toY = (ang, R) => cy - Math.cos(ang * Math.PI / 180) * R;
+  if (!M.own) {
+    for (const s of SHOTS) {
+      const col = s.hit ? C.alert : C.warn;
+      h += `<div class="dia" style="${P(toX(s.ang, .12), toY(s.ang, .12))}width:1.2cqh;height:1.2cqh;color:${col};opacity:${s.fade}"></div>`;
+      h += `<div class="dia" style="${P(toX(s.ang, .135), toY(s.ang, .135))}width:.7cqh;height:.7cqh;color:${col};opacity:${s.fade * .8}"></div>`;
+    }
+  }
+  const bx = toX(BEHIND.bearing, .30), by = toY(BEHIND.bearing, .30);
+  h += `<div class="dia" style="${P(bx, by)}width:1.4cqh;height:1.4cqh;color:${C.alert}"></div>`;
+  h += txt("cap", bx, by, C.alertText, "LINE" + DOT + BEHIND.d, "transform:translate(-50%,1.4cqh)");
+  // range beside the crosshair
+  h += `<div class="dia" style="${P(.5 + .045 * W, .522)}width:.55cqh;height:.55cqh;color:${C.main}"></div>`;
+  h += txt("sm", .5 + .057 * W, .522, C.main, "23", "transform:translateY(-50%)") + txt("cap", .5 + .081 * W, .524, C.faint, "M", "transform:translateY(-50%)");
+  // block: OPTIC | SEEN | LINES, the charge on its hairline
+  const tw = pw / 3;
+  h += reaperPower(C, o, x0, y0, pw) + rect(x0, y0, "3.2cqh", ".18cqh", C.alert, .9, "transform:translateY(-50%)");
+  const cy1 = y0 + .012, vy = cy1 + .017, fy = vy + .03;
+  const exposure = o.exposure ?? .32, ecol = exposure >= .7 ? C.alert : exposure >= .4 ? C.warn : C.main;
+  const amp = o.amp ?? 4;
+  let optic;
+  if (M.optic) { const [v, f, role] = M.optic(n); optic = [`OPTIC${DOT}${M.name}`, v, f, C[role] || C.dim, C.accent]; }
+  else if (hv) optic = ["OPTIC" + DOT + "THERMAL", "IR", [n.camo ? `CAMO ${n.camo}` : "", n.hot ? `FIRED ${n.hot}` : ""].filter(Boolean).join(DOT) || `SIG ${n.sig}`, n.camo ? C.cold : C.dim, C.main];
+  else optic = ["OPTIC" + DOT + (o.guard ? "GUARD" : "NIGHT"), amp.toFixed(1) + TIMES, `DARK ${o.guard ? 35 : 80}%`, C.dim, o.guard ? C.warn : C.main];
+  const tiles = [optic, ["SEEN", word(exposure), null, null, ecol], ["LINES", String(n.line), `AWARE ${n.aware}`, n.aware ? C.warn : C.dim, n.line ? C.alertText : C.faint]];
+  tiles.forEach(([c, v, foot, fc, vc], i) => {
+    const x = x0 + i * tw;
+    h += txt("cap", x, cy1, o.guard && i === 0 ? C.warn : C.faint, c) + txt("big", x, vy, vc, v);
+    if (foot) h += txt("cap", x, fy, fc, foot);
+  });
+  if (M.gain) {      // the gain bar under OPTIC: the live gain against the ceiling
+    const g = o.guard ? .3 : 1;
+    h += rect(x0, fy + .022, `${(tw - .012) * 100}%`, ".28cqh", C.dim, .25) + rect(x0, fy + .022, `${(tw - .012) * g * 100}%`, ".28cqh", o.guard ? C.warn : C.main, .95);
+  }
+  const lit = Math.round(exposure * 10), segW = (tw - .012) / 10;
+  for (let i = 0; i < 10; i++) h += rect(x0 + tw + i * segW, fy + .005, `${(segW * 100) * .78}%`, ".28cqh", i < lit ? ecol : C.dim, i < lit ? .95 : .2);
+  if (o.sw || o.moment) h += reaperSwitch(C, o);
+  return h;
+}
+function reaperBoot(C, mode, p) {
+  const steps = mode === "thermal" ? ["SENSOR COOL", "SHUTTER" + DOT + "NUC", "LOCK"] : ["PHOTOCATHODE", "GAIN", "LOCK"];
+  const y = .56;
+  let h = "";
+  if (mode === "thermal" && Math.abs(p - .35) < .06) h += `<div style="inset:0;background:${C.main};opacity:${.22 * (1 - Math.abs(p - .35) / .06)}"></div>`;
+  h += rect(.5, y, `${42 * Math.min(1, p * 1.4)}%`, ".14cqh", C.main, .8, "transform:translate(-50%,-50%)");
+  h += `<div class="dia" style="${P(.5, y)}width:1cqh;height:1cqh;color:${C.alert}"></div>`;
+  steps.forEach((s, i) => {
+    const reached = p >= i / 3, done = p >= (i + 1) / 3;
+    h += txt("cap", .5 + (i - 1) * .16 * W, y + .014, done ? C.main : reached ? C.alertText : C.faint, s, "transform:translateX(-50%)");
+  });
+  return h;
+}
+
+// ---------------------------------------------------------------- Classic design
+function corners(x0, y0, x1, y1, arm, th, col, a = 1) {   // fractions; arm / th in cqh
+  const s = `color:${col};opacity:${a};`;
+  return `<div style="${P(x0, y0)}${s}width:${arm}cqh;height:${th}cqh;background:currentColor"></div>` +
+         `<div style="${P(x0, y0)}${s}width:${th}cqh;height:${arm}cqh;background:currentColor"></div>` +
+         `<div style="${P(x1, y0)}${s}width:${arm}cqh;height:${th}cqh;background:currentColor;transform:translateX(-100%)"></div>` +
+         `<div style="${P(x1, y0)}${s}width:${th}cqh;height:${arm}cqh;background:currentColor;transform:translateX(-100%)"></div>` +
+         `<div style="${P(x0, y1)}${s}width:${arm}cqh;height:${th}cqh;background:currentColor;transform:translateY(-100%)"></div>` +
+         `<div style="${P(x0, y1)}${s}width:${th}cqh;height:${arm}cqh;background:currentColor;transform:translateY(-100%)"></div>` +
+         `<div style="${P(x1, y1)}${s}width:${arm}cqh;height:${th}cqh;background:currentColor;transform:translate(-100%,-100%)"></div>` +
+         `<div style="${P(x1, y1)}${s}width:${th}cqh;height:${arm}cqh;background:currentColor;transform:translate(-100%,-100%)"></div>`;
+}
+function classic(C, mode, o) {
+  const M = MODES[mode], hv = !!M.heat, n = counts(hv);
+  const ix = .06, iy = .08;
+  if (o.offline) return classicPower(C, o, ix, iy) + (o.moment ? classicSwitch(C, o) : "");
+  let h = `<div class="scan"></div>` + grain(C, .4 * (hv ? .5 : (o.guard ? .3 : 1)) * (.35 + .65 * .8));
+  const inset = o.boot ? Math.min(1, o.boot * 1.5) : 1;
+  const bx = .06 * inset + .5 * (1 - inset), by = .08 * inset + .5 * (1 - inset);
+  h += corners(bx, by, 1 - bx, 1 - by, 5, .14, C.main, .55);
+  h += txt("cap", bx + .006, by + .01, C.label, "KIROSHI OPTICS");
+  if (o.boot) return h + classicBoot(C, mode, o.boot);
+  const amp = o.amp ?? 4;
+  h += txt("sm", ix + .006, iy + .027, M.layer ? C.accent : C.main, M.gain ? `${M.long}&nbsp;&nbsp;${TIMES}${amp.toFixed(1)}` : M.long);
+  h += classicPower(C, o, ix, iy);
+  if (M.layer) h += M.layer(C, "classic", o);
+  // ruler
+  const rw = .36 * W, rx = .5 - rw / 2, ry = .075;
+  if (M.ruler === "amp") {
+    h += txt("cap", .5, ry - .006, C.label, "AMPLIFICATION", "transform:translate(-50%,-100%)");
+    h += rect(rx, ry + .014, `${rw * 100}%`, ".14cqh", C.main, .6);
+    for (let i = 1; i <= 8; i++) {
+      const x = rx + (i - 1) / 7 * rw, tall = (i % 4 === 1 || i === 8);
+      h += rect(x, ry + .014, ".14cqh", tall ? "1cqh" : ".55cqh", C.main, .6, "transform:translate(-50%,-100%)");
+      if (i === 1 || i === 4 || i === 8) h += txt("cap", x, ry + .02, C.dim, String(i), "transform:translateX(-50%);font-weight:500");
+    }
+    h += rect(rx + (amp - 1) / 7 * rw, ry + .014, ".28cqh", "1.5cqh", o.guard ? C.warn : C.main, 1, "transform:translate(-50%,-100%)");
+    if (o.guard) {
+      h += rect(rx + 3 / 7 * rw, ry + .014, ".14cqh", "1.5cqh", C.dim, .6, "transform:translate(-50%,-100%)");
+      h += txt("cap", rx - .011, ry + .01, C.warn, "LIGHT GUARD", "transform:translate(-100%,-50%)");
+    }
+    h += txt("sm", rx + rw + .011, ry + .01, o.guard ? C.warn : C.main, TIMES + amp.toFixed(1), "transform:translateY(-50%)");
+  } else if (M.ruler === "heat") {
+    h += txt("cap", .5, ry - .006, C.label, "THERMAL SCALE", "transform:translate(-50%,-100%)");
+    for (let i = 0; i < 10; i++) {
+      const k = i / 9;
+      h += rect(rx + i * rw / 10, ry + .018, `${(rw / 10) * 100 * .9}%`, ".55cqh", mix(C.dim, C.heat, k), .35 + .5 * k);
+    }
+    for (const t of T) if (keep(t, true)) {
+      const col = t.tflags.includes("L") ? C.alert : t.tflags.includes("O") ? C.cold : C.main;
+      h += rect(rx + t.heat * rw, ry + .016, ".22cqh", ".7cqh", col, .9, "transform:translate(-50%,-100%)");
+    }
+  } else if (M.ruler === "meter") {
+    const [cap, v, words, role] = M.meter();
+    const col = C[role || "accent"], lit = Math.round(v * 10);
+    h += txt("cap", .5, ry - .006, C.label, cap, "transform:translate(-50%,-100%)");
+    for (let i = 0; i < 10; i++) h += rect(rx + i * rw / 10, ry + .018, `${(rw / 10) * 100 * .9}%`, ".55cqh", col, i < lit ? .9 : .15);
+    h += txt("sm", rx + rw + .011, ry + .022, col, words, "transform:translateY(-50%)");
+  }
+  // VIS (left)
+  const vx = .06 + .017 * W, vh = .20, vy = .5 - vh / 2;
+  const exposure = o.exposure ?? .32, ecol = exposure >= .7 ? C.alert : exposure >= .4 ? C.warn : C.main;
+  h += txt("cap", vx, vy - .006, C.label, "VIS", "transform:translateY(-100%)");
+  h += rect(vx, vy, ".42cqh", `${vh * 100}%`, C.faint, .35);
+  h += rect(vx, vy + vh * (1 - exposure), ".42cqh", `${vh * exposure * 100}%`, ecol, .95);
+  for (const z of [.15, .4, .7]) h += rect(vx, vy + vh * (1 - z), ".92cqh", ".14cqh", C.main, .55, "transform:translateY(-50%)");
+  h += txt("sm", vx, vy + vh + .008, ecol, word(exposure));
+  if (M.gain) h += txt("cap", vx, vy + vh + .031, C.dim, `DARK ${o.guard ? 35 : 80}%`, "font-weight:500");
+  // threats (right)
+  const tx = .94 - .017 * W, ty = .44;
+  const rows = [[`LOS ${n.line}`, n.line ? C.alertText : C.faint], [`AWARE ${n.aware}`, n.aware ? C.warn : C.faint]];
+  if (M.rows) for (const [s, role] of M.rows(n)) rows.push([s, C[role]]);
+  else if (hv) rows.push([`CAMO ${n.camo}`, n.camo ? C.cold : C.faint], [`FIRED ${n.hot}`, n.hot ? C.heat : C.faint], [`CHROME ${n.chrome}`, n.chrome ? C.heat : C.faint]);
+  rows.forEach(([s, c], i) => h += txt("sm", tx, ty + i * .0235, c, s, "transform:translateX(-100%)"));
+  // marks
+  if (!M.own) for (const t of T) {
+    if (!keep(t, hv)) continue;
+    const f = hv ? t.tflags : t.flags, aimed = t.id === 1, hostile = t.kind === "H";
+    const hgt = Math.max(.012, Math.min(.25, 1.06 / t.d)), rx2 = hgt * .45 * W;
+    let col = C.main, a = .55;
+    if (f.includes("O") && hv) { col = C.cold; a = .9; }
+    else if (hostile && f.includes("L")) { col = C.alert; a = 1; }
+    else if (hostile && f.includes("A")) { col = C.warn; a = .95; }
+    else if (!hostile) { col = C.dim; a = .8; }
+    h += corners(t.x - rx2, t.y - hgt, t.x + rx2, t.y + hgt, Math.max(.5, hgt * 45 * .45), .14, col, a);
+    const cx2 = t.x + rx2 + .0047, cy2 = t.y - hgt;
+    if (aimed || /[LA]/.test(f) || hv) h += txt("cap", cx2, cy2, col, metres(t.d) + "M");
+    const tags = tagsOf(t, hv, aimed); if (hostile && f.includes("L")) tags.unshift("LOS");
+    const ty2 = cy2 + .0165;
+    if (tags.length) h += txt("cap", cx2, ty2, (f.includes("L") && hostile) ? C.alertText : (f.includes("O") && hv) ? C.cold : C.heat, tags.join("&nbsp;&nbsp;"));
+    if (hv) {
+      const hy = ty2 + (tags.length ? .018 : .001);
+      h += rect(cx2, hy, `${.03 * W * 100}%`, ".22cqh", C.faint, .35);
+      h += rect(cx2, hy, `${.03 * W * 100 * t.heat}%`, ".22cqh", C.heat, .95);
+    }
+    if (aimed && t.name) h += txt("sm", t.x - rx2, t.y - hgt - .004, col, t.name, "transform:translateY(-100%)");
+  }
+  // ring: arcs, off-screen line
+  const cx = .5, cy = .5, toX = (ang, R) => cx + Math.sin(ang * Math.PI / 180) * R * W, toY = (ang, R) => cy - Math.cos(ang * Math.PI / 180) * R;
+  if (!M.own) for (const s of SHOTS) h += rect(toX(s.ang, .10), toY(s.ang, .10), "4cqh", ".3cqh", s.hit ? C.alert : C.warn, s.fade, `transform:translate(-50%,-50%) rotate(${s.ang}deg)`);
+  const ex = toX(BEHIND.bearing, .28), ey = toY(BEHIND.bearing, .28);
+  h += rect(ex, ey, "3cqh", ".36cqh", C.alert, .9, `transform:translate(-50%,-50%) rotate(${BEHIND.bearing}deg)`);
+  h += txt("cap", ex, ey, C.alertText, `LOS ${BEHIND.d}M`, "transform:translate(-50%,1.2cqh)");
+  h += txt("sm", .5, .545, C.main, "RNG 23M", "transform:translateX(-50%)");
+  if (o.sw || o.moment) h += classicSwitch(C, o);
+  return h;
+}
+function classicBoot(C, mode, p) {
+  const steps = mode === "thermal" ? ["SENSOR COOLDOWN", "NON-UNIFORMITY CORRECTION", "IMAGE LOCK"] : ["INTENSIFIER", "GAIN CALIBRATION", "IMAGE LOCK"];
+  const y = .58, bw = .26 * W;
+  let h = "";
+  if (mode === "thermal" && Math.abs(p - .35) < .06) h += `<div style="inset:0;background:${C.main};opacity:${.22 * (1 - Math.abs(p - .35) / .06)}"></div>`;
+  h += txt("cap", .5, y, C.label, "KIROSHI OPTICS", "transform:translateX(-50%)");
+  h += txt("sm", .5, y + .018, C.main, steps[Math.min(2, Math.floor(p * 3))], "transform:translateX(-50%)");
+  h += rect(.5 - bw / 2, y + .045, `${bw * 100}%`, ".2cqh", C.faint, .4) + rect(.5 - bw / 2, y + .045, `${bw * p * 100}%`, ".2cqh", C.main, .95);
+  return h;
+}
+
+// ---------------------------------------------------------------- panels
+// custom colours (palette 3): Reaper's roles with the player's over them (nv_palette.lua custom)
+function custom(base, cc) {
+  const C = Object.assign({}, base);
+  if (cc.main) C.main = cc.main;
+  if (cc.dim) { C.dim = cc.dim; C.faint = mix("#000000", cc.dim, .75); C.label = C.faint; }
+  if (cc.threat) { C.alert = cc.threat; C.alertText = mix(cc.threat, "#ffffff", .25); }
+  if (cc.heat) C.heat = cc.heat;
+  return C;
+}
+function colours(pal, mode, o) {
+  const pic = mode === "thermal" ? "thermal" : "night";
+  let C = Object.assign({}, PAL[pal][pic]);
+  if (o.cc) C = custom(C, o.cc);
+  C.accent = ACCENT[pal][mode] || (mode === "thermal" ? C.heat : C.main);
+  return C;
+}
+function panel(design, pal, mode, o = {}) {
+  const C = colours(pal, mode, o), pic = PIC[`${pal}-${mode === "thermal" ? "thermal" : "night"}`];
+  if (o.sw) o.swCol = colours(pal, o.sw, {}).accent;
+  const vars = Object.entries(pic).map(([k, v]) => `--${k}:${v}`).join(";") + `;--main:${C.main}`;
+  const ov = design === "reaper" ? reaper(C, mode, o) : classic(C, mode, o);
+  const op = o.guard ? .72 : o.flicker ? .55 : 1;
+  const key = encodeURIComponent(JSON.stringify([design, pal, mode, o]));
+  return `<div class="panel" style="${vars}" data-k="${key}">${scene(pal, mode, o)}<div class="ov" style="opacity:${op}">${ov}</div></div>`;
+}
+const grid = document.getElementById("grid");
+let html = `<div></div><div class="colhead">Night</div><div class="colhead">Thermal</div>`;
+const rows = [
+  ["reaper", "reaper", "Reaper design", "Reaper palette &middot; bone / crimson"],
+  ["reaper", "nc", "Reaper design", "Night City palette &middot; game HUD colours"],
+  ["classic", "reaper", "Classic design", "Reaper palette &middot; bone / crimson"],
+  ["classic", "nc", "Classic design", "Night City palette &middot; game HUD colours"],
+];
+for (const [d, p, a, b] of rows) html += `<div class="rowhead"><b>${a}</b>${b}</div>` + panel(d, p, "night") + panel(d, p, "thermal");
+html += `<div class="rowhead"><b>Boot</b>Reaper night (gain), Classic thermal (NUC flash)</div>` + panel("reaper", "reaper", "night", { boot: .55 }) + panel("classic", "nc", "thermal", { boot: .36 });
+
+const section = (title, note) => `<div class="section">${title}<small>${note}</small></div><div></div><div class="colhead">Reaper design</div><div class="colhead">Classic design</div>`;
+const row = (a, b, left, right) => `<div class="rowhead"><b>${a}</b>${b}</div>` + left + right;
+html += section("States", "The optic guarding itself against light, the player's own colours, the one-key switch and the charge. Reaper on its palette, Classic on Night City's unless the row says otherwise.");
+html += row("Light guard", "a lamp in view: the gain ducks 4.0&times; &rarr; 1.2&times;, the overlay dims with it",
+  panel("reaper", "reaper", "night", { guard: true, amp: 1.2, glare: true, exposure: .55 }), panel("classic", "nc", "night", { guard: true, amp: 1.2, glare: true, exposure: .55 }));
+html += row("Custom colours", "palette 3: main + threat (left), main + threat + dim (right) from Ui()",
+  panel("reaper", "reaper", "night", { cc: { main: "#ff9a4d", threat: "#38c8ff" } }), panel("classic", "reaper", "night", { cc: { main: "#a6ff6b", threat: "#ff3d8a", dim: "#5f9e6b" } }));
+html += row("Mode switch", "0.3 s: Reaper's name eaten by glyphs that resolve, Classic's OPTICS MODE flicker; night &rarr; thermal",
+  panel("reaper", "reaper", "night", { sw: "thermal" }), panel("classic", "nc", "night", { sw: "thermal" }));
+html += row("Charge low", "under 25 the meter warns; under 8 the whole overlay flickers (a dim frame shown on the left)",
+  panel("reaper", "reaper", "night", { power: 6, flicker: true }), panel("classic", "nc", "night", { power: 18 }));
+html += row("Refused / locked", "left: the key pressed at 9 - refused, needs 15; right: locked, the charge alone, recovering",
+  panel("reaper", "reaper", "normal", { offline: true, locked: true, power: 9, moment: "R" }), panel("classic", "nc", "normal", { offline: true, locked: true, power: 9 }));
+html += row("Drained out", "the strong collapse back to normal vision",
+  panel("reaper", "reaper", "normal", { offline: true, locked: true, power: 0, moment: "D" }), panel("classic", "nc", "normal", { offline: true, locked: true, power: 0, moment: "D" }));
+
+html += section("Modes 3 &ndash; 7", "Each mode has its own colour and its own marks; the frame keeps the design. Reaper on its palette, Classic on Night City's.");
+html += row("3 &middot; Fusion", "verdigris &middot; heat edges register onto the night marks (the one just seen still off register)",
+  panel("reaper", "reaper", "fusion"), panel("classic", "nc", "fusion"));
+html += row("4 &middot; Chrome scan", "violet &middot; EM halos pulse fast for running chrome, steady for charged, a faint breath at rest; through walls",
+  panel("reaper", "reaper", "chrome"), panel("classic", "nc", "chrome"));
+html += row("5 &middot; Net view", "acid green &middot; nodes snap to a grid, links draw themselves, a trace closes round its netrunner with a line to you",
+  panel("reaper", "reaper", "net"), panel("classic", "nc", "net"));
+html += row("6 &middot; Echo", "sonar blue &middot; ripples swell from every source (louder = faster, wider), the compass lights where sounds came from",
+  panel("reaper", "reaper", "echo"), panel("classic", "nc", "echo"));
+html += row("7 &middot; Deep scan", "gold &middot; three windows: looked-at, nearest, then by priority; the rest as tags; windows slide out along a leader",
+  panel("reaper", "reaper", "deep"), panel("classic", "nc", "deep"));
+html += row("Deep scan in a fight", "V in combat or moving fast: every window folds to one line",
+  panel("reaper", "nc", "deep", { fold: true }), panel("classic", "reaper", "deep", { fold: true }));
+grid.innerHTML = html;
+const zoom = document.getElementById("zoom");
+grid.addEventListener("click", e => {
+  const p = e.target.closest(".panel"); if (!p) return;
+  const [d, pal, mode, o] = JSON.parse(decodeURIComponent(p.dataset.k));
+  zoom.innerHTML = panel(d, pal, mode, o);
+  zoom.classList.add("on");
+});
+zoom.addEventListener("click", () => zoom.classList.remove("on"));
+</script>
+</body>
+</html>

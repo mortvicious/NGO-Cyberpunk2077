@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandevistan Protocol - Progress</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--mute:#66707a;--line:#e2e6ea;--ok:#1f8a4c;--okbg:#e5f5ec;--wait:#b26b00;--waitbg:#fff3df;--todo:#6b7480;--todobg:#eef0f3;--bad:#c0392b;--badbg:#fdecea;--acc:#2f6fdb;--deep:#7a3fd1;--deepbg:#efe7fb}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f25;--ink:#e6e9ed;--mute:#9aa4ae;--line:#2b323a;--ok:#4cc27e;--okbg:#14301f;--wait:#f0a63a;--waitbg:#33270f;--todo:#9aa4ae;--todobg:#222831;--bad:#ff6b5b;--badbg:#3a1a17;--acc:#6ea0ff;--deep:#b48cff;--deepbg:#271c3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--mute);font-size:13px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{font-size:20px;display:block}.kpi span{color:var(--mute);font-size:12px}
+.bar{height:8px;background:var(--todobg);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+ul.chk{list-style:none;margin:0;padding:0}ul.chk li{display:flex;gap:8px;padding:4px 0;border-top:1px solid var(--line)}ul.chk li:first-child{border-top:0}
+.st{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.done .st{background:var(--okbg);color:var(--ok)}.wait .st{background:var(--waitbg);color:var(--wait)}.todo .st{background:var(--todobg);color:var(--todo)}.bad .st{background:var(--badbg);color:var(--bad)}
+.note{color:var(--mute);font-size:12px;display:block}
+.phase{margin-top:12px}.phase h3{font-size:14px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--todobg);color:var(--todo);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.wait{background:var(--waitbg);color:var(--wait)}.tag.deep{background:var(--deepbg);color:var(--deep)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}ol.tl li{position:relative;padding:0 0 10px 10px}
+ol.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+ol.tl time{color:var(--mute);font-size:12px;display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.empty{color:var(--mute)}
+.dec td:first-child{white-space:nowrap;color:var(--mute)}
+.rules li{padding:3px 0}
+.branch h3{font-size:14px;margin:0 0 6px}.tier{color:var(--mute);font-size:12px;white-space:nowrap}
+footer{color:var(--mute);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<div id="app"></div>
+</main>
+<script>
+// ======================================================================================================
+// DATA - Claude updates this block after every step and every "check logs". Reload the page to see it.
+// status: "done" | "wait" (waiting on the player / play) | "todo" | "bad" (broken / failed)
+// ======================================================================================================
+const DATA = {
+  updated: "2026-12-09 23:40 (phase 2 in the game: Phase, Distortion, Insight, Point I, the body, HUD meters - not played)",
+  goal: "The Sandevistan as deep, learnable dark craft: every step down gives V something new and takes something from her, with no bottom. No kill button, no safe button, no cooldown timer - the price is paid in the body. Its own mod, 'Sandevistan Protocol', beside Local Fixes.",
+  doc: "Claude Doc 'Sandevistan Protocol - abilities and perks': https://claude.ai/artifact/CwV1MZtYPHu4jMi5QZoXrA · how to use the preview: https://claude.ai/artifact/6FbjXCrHfx4ne9NG23BaWT",
+  rules: [
+    "Depth teaches: V learns only what she has touched; deeper perks stay hidden until she has been there once.",
+    "Every degree gives and takes: each step down opens something new and leaves a mark.",
+    "Bottomless and stretched: no last threshold; each next one is farther away and harder to hold.",
+    "The body remembers: the deepest marks heal only with time without the Sandevistan.",
+    "Losing yourself: the more worn V is, the easier she falls deeper and the harder she comes back.",
+    "Never lethal by itself: a health floor; past it only the next come-down grows. Only enemies kill V.",
+    "Every move is dressed: each blink, dash, slide or turn V makes carries an effect and afterimage trail and an eased camera - never a bare instant teleport (may land in the polish step).",
+  ],
+  meters: [
+    ["Overdrive", "seconds", "Starts at 1 when the Sandevistan comes on, rises while it runs; techniques add jumps", "V faster AND the world slower together (curve by model); techniques; past each Fluctuation Point something new", "Come-down when it falls from above 80", "Falls over 10-20 s; turning it on again starts from where it is"],
+    ["Phase", "hours", "Time above 80, time past points, techniques", "-", "I tremor, coughs · II Sandevistan glitches (flicker, failed start, stray slow pulses) · III nosebleed, hearing loss · IV short blackouts", "Slowly with rest, faster out of combat"],
+    ["Distortion", "in-game days", "Only seconds past Fluctuation Points, weighted by depth", "Dark forms of perks; passage past deeper points", "Lasting: time hiccups outside fights, phantom afterimages, the Sandevistan firing by itself when hit, hearing that stays muffled", "Only 10 in-game days without the Sandevistan installed (dark forms go with it)"],
+  ],
+  points: [
+    ["0-80", "Safe range; 1 = lightest use, 80 = let go here"],
+    ["I · 100", "Sprint becomes a blur, enemies' tracking slips. Needs the perk Let Go to pass"],
+    ["II · 140", "Bullets in flight visible, can be stepped around. Needs Distortion II"],
+    ["III · 200", "Time almost stops. Needs Distortion III"],
+    ["IV+ · 290, 425, 627 ...", "Unnamed until reached; each gap x1.5. Needs Distortion of that degree"],
+  ],
+  feedback: "High Phase makes Overdrive rise faster and fall slower; Distortion makes Phase heal slower. The dark rule: V can only go as deep as she has already paid for.",
+  tiers: [
+    ["1", "Reflexes 4", "none"], ["2", "Reflexes 9", "Point I touched"], ["3", "Reflexes 15", "Point II touched"], ["Edge", "Reflexes 20", "Point III touched"],
+  ],
+  // [tier, name, levels, what it does, needs / cost, icon size]
+  branches: [
+    { name: "Flicker - movement", perks: [
+      ["1", "Afterstep", 2, "Dashes chain inside the Sandevistan: 2 in a row, each 25 % longer; L2 3 in a row (the longer dash itself is the base ability)", "Overdrive +5 a dash in the chain", "milestone"],
+      ["1", "Slipstream", 1, "Fast sideways movement makes shots miss; chromed enemies keep up", "Passive, grows with Overdrive", "perk"],
+      ["2", "Closing Distance", 2, "Quick melee (Q) lunges up to 12 m to the enemy under the crosshair; L2 20 m", "Overdrive +8; outside the Sandevistan +16", "milestone"],
+      ["2", "Slide Burst", 1, "Slide start inside the Sandevistan = 0.5 s very deep slow", "Overdrive +6", "perk"],
+      ["3", "Shadow Step", 2, "Tag 2 (L2: 3) enemies, blink behind each, finisher / point-blank / knockdown", "Overdrive +15 a target · dark: no limit past a point", "milestone"],
+      ["Edge", "Hundred Steps", 1, "Strike every enemy in view within 25 m in near-frozen time; come-down after", "Past a point · once per game day", "master"],
+    ]},
+    { name: "Descent - depth and the body", perks: [
+      ["1", "Breath Control", 3, "Overdrive rises 10 / 20 / 30 % slower", "Passive", "milestone"],
+      ["1", "Steady Hands", 1, "No tremor from Phase I-II", "Passive", "perk"],
+      ["2", "Let Go", 1, "Pass Point I; without it the Sandevistan lets go of V there", "Deeper points need Distortion", "milestone"],
+      ["2", "Grit", 1, "Phase effects one degree milder; come-downs 30 % shorter", "Passive", "perk"],
+      ["3", "Flow State", 2, "Kills < 1.5 s apart chain: lower Overdrive, deeper slow; broken chain spikes it; L2 2 s", "Dark: never breaks, each link adds Distortion", "milestone"],
+      ["3", "Second Breath", 1, "Once a fight a come-down is skipped, 2 s more at depth", "Once per fight", "perk"],
+      ["Edge", "Zero", 1, "World almost stops for 2 real seconds; then pushed to the next point", "Past a point · once per game day", "master"],
+    ]},
+    { name: "Dead Angle - guns", perks: [
+      ["1", "Pre-aim", 2, "Sandevistan start snaps to the nearest head within 10 deg; L2 each kill snaps to the next", "Overdrive +4 a snap", "milestone"],
+      ["2", "Angle Lock", 2, "Lock a target, blink through 3 (L2: 4) angles - side, high, behind, low - camera on its head; she aims and fires", "Overdrive +10 an angle", "milestone"],
+      ["2", "Danger Sense", 1, "Enemies about to shoot V glint first", "Inside the Sandevistan", "perk"],
+      ["3", "Crossfire Step", 1, "A kill in Angle Lock carries the lock to the next enemy, up to 3", "Overdrive +12 a jump · dark: enemies she cannot see", "milestone"],
+      ["Edge", "Thousand Angles", 1, "Every enemy in view locked, angles cycled across all; she pulls the trigger", "Past a point · once per 6 game hours", "master"],
+    ]},
+    { name: "Between branches", perks: [
+      ["2", "Momentum Tap", 1, "Overdrive falls while V moves fast inside the Sandevistan; standing still raises it twice as fast", "Flicker - Descent", "perk"],
+      ["3", "Killing Rhythm", 1, "Each headshot inside -5 Overdrive; three in a row = next Angle Lock free", "Descent - Dead Angle", "perk"],
+    ]},
+  ],
+  models: [
+    ["Zetatech", "Speedware - V's speed rises most, the world's slow least"],
+    ["Dynalar", "Momentum - the slow deepens with V's speed; shallow standing / aiming down sights"],
+    ["QianT Warp Dancer", "Blink - short very deep windows; techniques add less Overdrive"],
+    ["Militech Falcon", "Hunter - long and shallow, deep only aiming down sights; Overdrive rises fast while aiming"],
+    ["Militech Apogee", "Zero - the deepest slow, near a stop; Overdrive rises fastest"],
+    ["Modded Sandevistans", "One of the five jobs from a list"],
+  ],
+  phases: [
+    { name: "Phase 0 - design and research", items: [
+      ["done", "Philosophy, three meters, Fluctuation Points, dark rule, Insight, tree of 20 perks - settled with you", "12-09; doc filled"],
+      ["done", "Names: Overdrive (seconds), Phase (hours), Distortion (days), Fluctuation Points", "12-09"],
+      ["done", "Time Dilation Overhaul 2.41 read: build beside it, keep it off; two ideas borrowed (depth by what V does, speed between two Sandevistan users)", "you switch it off in Vortex"],
+      ["done", "Perk screen researched: the game's own screen reused with our tree from a character-screen button; fallback a separate tree window (Merc Protocol's way)", ""],
+      ["done", "Native icon style: 17 Reflexes icons cut from the game's 4K sheet", "Sandevistan Protocol - design\\native_perk_icons\\reflexes"],
+      ["done", "20 perk icons + 3 dark forms (local ComfyUI, outline style final), packed into SandevistanProtocol_PerkIcons.archive", "12-09; design\\icons\\final, pack_icons.py"],
+      ["done", "In-game probe, played 12-09 21:44: V's own time x1.6 (both routes) - faster, yes; world x0.3 with V x1.4 - yes; script turn 90 deg - yes; the game's low-health hearing muffle - heard. The engine's read-back did not confirm 1-2 ('active -1', 'has it false'); your eyes did. Log lines land in CET's gamelog.log", "phase 1 can drive V faster than normal while the world slows"],
+      ["done", "Probe step 5, the blink behind an enemy + knockdown (PROBE: BLINK, nearest enemy to the crosshair within 30 m): works, the player 12-09", "Shadow Step can stand on a teleport + knockdown; its look comes in the polish step"],
+    ]},
+    { name: "Phase 1 - mod folder, core, compatibility", items: [
+      ["done", "Mod folder 'Sandevistan Protocol' (archive layout) + 'Sandevistan Protocol - design' beside it", "12-09"],
+      ["done", "Core state: Overdrive, Phase, Distortion, deepest point, Insight, clean time; Fluctuation Point maths", "Core\\System.reds - nothing drives it yet"],
+      ["done", "Compatibility patches in the archive, each with an 'installed' and a 'not installed' half", "see the Compatibility table"],
+      ["done", "Offline compile both ways: with every installed mod, and with none (dev_tools\\check_sandevistan_protocol.py)", "12-09: both OK; a planted error in each half failed only its own build - both halves are really compiled"],
+      ["done", "Overdrive takes over V's Sandevistan: world slow and V's speed follow it (world 0.80 at the start -> 0.24 at 80 -> 0.18 at 100; V up to x1.5), no charge / cooldown, falls over ~15 s after, come-down above 80 (V x0.75 for 1.5-6 s, health cost, floor 25 %), no restart during a come-down, thrown out at Point I without Let Go (Distortion for deeper)", "Core\Overdrive.reds + System.reds, in the game 12-09 22:30 after a review (5 fixes: no restart inside the game's 1 s clean-up, a sure stop at the cap, frame-rate-proof rise, dash hold through the dodge's exits, no hold without a push), not played; every number in Settings -> Mods"],
+      ["done", "Base ability: V's standard dodge / dash 2-3x longer whenever a Sandevistan is installed - the game's own move pushed x1.7 and held 0.35 s (no teleport), the game's dash effect, Sandevistan Addons' dash trail (its own dash-trail switch), the game's sounds kept; each dash's length logged to tune", "Core\Dash.reds, the player 12-09: dash from the start; in the game, not played"],
+      ["todo", "Settings menu: every number and a switch per system", "standing rule"],
+      ["todo", "Log file (sandevistan_protocol_log.txt) through LFStorage's one-storage rule", ""],
+    ]},
+    { name: "Phase 2 - Fluctuation Points and the body", items: [
+      ["wait", "Point I opening with Let Go: sprint blur (V's own time +25 % sprinting, a blurred screen), 35 % of hits slip while V moves 5 m/s+ (the game's Evasion roll on V); the Blackwall hit sound passing a point. Points II / III later", "Core\Body.reds SPPointOne, 12-09 23:40, not played"],
+      ["done", "Dark rule: Let Go for Point I, Distortion for deeper", "SPSystem.Cap, phase 1"],
+      ["wait", "Phase I-II on the body: tremor (camera shake; Steady Hands), coughing fits (placeholder: V's fast breathing), Sandevistan glitches (screen flicker + malfunction sound), failed starts (25 %, a second press works), stray slow pulses; Grit one degree milder. III-IV later", "Core\Body.reds SPBody, not played"],
+      ["wait", "Phase builds (above 80, past points, come-downs) and heals by game time (faster out of combat, slower with Distortion); Distortion builds past points, cured by 10 days without a Sandevistan; Insight earned (Overdrive 40 / 60 / 80 once, new points, time past points, hard come-downs)", "Core\System.reds, not played"],
+      ["todo", "Distortion degrees and lasting effects; cure after 10 in-game days without the Sandevistan", ""],
+      ["wait", "Feedback loops (Phase speeds Overdrive, Distortion slows Phase healing); Breath Control slows the rise", "not played"],
+      ["wait", "HUD: three bars (Overdrive with the 80 mark, Phase, Distortion) in the tree screen's look, own ink on the game's HUD layer", "UI\Hud.reds, not played"],
+    ]},
+    { name: "Phase 3 - enemies answer (Local Fixes package)", items: [
+      ["todo", "Enemies with a Sandevistan start theirs in reply; Kerenzikov owners and officers only partly slowed", ""],
+      ["todo", "Squad spreads after V uses it twice (against Shadow Step)", ""],
+      ["todo", "Come-down punished like a reload; flash / EMP above 80 forces a come-down; netrunner hack adds Phase", ""],
+    ]},
+    { name: "Phase 4 - each model its own job", items: [
+      ["todo", "Map the five vanilla families to their records; modded Sandevistans to a job list", ""],
+      ["todo", "Overdrive curves per job", ""],
+    ]},
+    { name: "Phase 5 - the tree in the game's perk screen", items: [
+      ["done", "Look settled in a browser mockup: the game's own perk-screen cells, glows, lock and gauge shapes, our icons, toxic green on near-black, dark forms in violet", "design\\tree_mockup.html (make_tree_mockup.py)"],
+      ["wait", "Tree screen in the game: a button on the perk screen (above Custom Perk Framework's) opens our own window (Codeware popup) - three branches, tiers by Reflexes + deepest point, depth gauge, Overdrive / Phase / Distortion meters, perk panel, debug strip", "UI\\TreeScreen.reds, TreeButton.reds; compiles both ways, not played. The game's own perk screen is not reused: our window is safer beside ChipwareExpansion's replaced perk-screen methods"],
+      ["wait", "Insight points, gating by Reflexes + deepest point, hidden edges until Point III, refunds (right click), levels saved per save", "built with the screen; Insight is not earned yet (phase 2). Debug: Settings -> Mods -> Sandevistan Protocol -> Debug (reveal all, unlock all, strip) - on in this preview"],
+    ]},
+    { name: "Phase 6 - perks, tier 1-2", items: [
+      ["todo", "Afterstep, Slipstream, Breath Control, Steady Hands, Pre-aim", ""],
+      ["todo", "Closing Distance (Q lunge), Slide Burst, Let Go, Grit, Angle Lock, Danger Sense, Momentum Tap", ""],
+    ]},
+    { name: "Phase 7 - perks, tier 3 and dark forms", items: [
+      ["todo", "Shadow Step, Flow State, Second Breath, Crossfire Step, Killing Rhythm", ""],
+      ["todo", "Dark forms of Shadow Step, Flow State, Crossfire Step (Distortion II+)", ""],
+    ]},
+    { name: "Phase 8 - edge techniques", items: [
+      ["todo", "Hundred Steps, Zero, Thousand Angles; cooldowns in game time", "Angle Lock and Thousand Angles last (hardest)"],
+    ]},
+    { name: "Polish - how V's moves look", items: [
+      ["todo", "Every V move dressed: take-off and landing effect, afterimage trail (Sandevistan Addons' ghosts if present), short fast travel instead of an instant teleport, eased camera turn - Shadow Step, Closing Distance, Slide Burst, Hundred Steps, Crossfire Step, the dark forms", "the player 12-09: no rough teleports; each move keeps a take-off / travel / landing hook from its first build"],
+    ]},
+  ],
+  // [mod, module / folder, what it touches, our patch when installed, when not installed, status]
+  compatRule: "Overdrive rides the game's own Sandevistan state (its state machine, the 'sandevistan' reason, the SandevistanPlayerBuff tag) and sets its numbers every tick. So the mods that read that state work with no patch, and the mods that overwrite V's time during the Sandevistan are overwritten back on the next tick.",
+  compat: [
+    ["Gemini III Shrike", "Gemini.Shrike", "Passive world slow in combat (gemini3_shrike)", "Asked to yield every tick while Overdrive runs (its GeminiShrike.Yield)", "nothing", "code, compiles"],
+    ["Gemini III Nightjar", "Gemini.Nightjar", "Aim-time slows (Rotational Dynamics, Pistol Drills)", "Stopped when Overdrive starts (their Stop)", "nothing", "code, compiles"],
+    ["RM Gemini II", "no module - class RG2IKenjutsuSlow", "Kenjutsu aim slow", "Stopped when Overdrive starts (found through Codeware)", "nothing", "code, compiles"],
+    ["Merc Protocol", "MercProtocol", "Evasion Streak slow (its end leaves V at x0.7 - a slip in its script); Emergency Override refills the charge; Phantom Slash teleport; adds spent perk points", "Streak cleared at start, V's leftover cleared at end; Override becomes an Overdrive refill", "nothing", "code, compiles · Phantom Slash vs our teleports open"],
+    ["DeadShot", "DeadShot", "White Feather world + V slow", "Cleared when Overdrive starts", "nothing", "code, compiles"],
+    ["CyberwareEx", "CyberwareEx", "REPLACES the cyberware button; scan mode rewrites V's Sandevistan time on exit", "Our activation wraps that method (stacks on its replace); the tick undoes the scan exit", "the same wrap on the game's method", "rule + detection"],
+    ["Restricted Hardware", "no module - class BCW_OS", "Own slows (Deadeye, Ricochet, Breath Lock) gated by SandevistanPlayerBuff; Deadeye end wipes V's own time", "Tag kept on V; the tick puts V's time back", "nothing", "rule + detection"],
+    ["ChipwareExpansion", "ChipwareExpansion.System", "Neural capacity can refuse a start; Flash Step teleports V and spends 10 charge; REPLACES two perk-screen methods", "Charge spent by another mod becomes Overdrive; refused starts honoured; our tree never replaces those methods", "nothing", "rule + detection"],
+    ["CyberGhost", "no module - class CGNHPuppetInputGate (Lua part)", "Phantom Protocol reuses the 'sandevistan' reason; teleports V", "Our tick wins while Overdrive runs", "nothing", "rule + detection"],
+    ["Sandevistan Addons", "David.UI", "Ghosts, music on the game's Sandevistan state; 'reset Sandevistan' refill", "Works as is (Overdrive rides that state); its refill is harmless", "nothing", "rule + detection"],
+    ["Running Man / Auto Lower Stances / Takedown System / Expanded Dual Wielding", "RunningMan, AutoLowerStances, classes XnTkSystem, EDWBinding", "Wrap or block quick melee", "Closing Distance = a wrap of the game's quick melee; their refusals stand", "plain wrap", "rule + detection"],
+    ["Perk Addition / Custom Perk Framework", "PerkAdditionFramework.Logging, CustomPerkFramework", "Perk records; separate tree window", "What the tree builds on (window = fallback)", "tree needs one of them - decided in phase 5", "detection"],
+    ["Readers of the Sandevistan tag", "Chrome Stride, Running Man, Much Better AI, Cyber Enemies, Cyberbane, TF Yggdrasil, Blackwall Suite, Fenix Mantis Blade, Sprint Door Hack, Gemini HUD", "Read SandevistanPlayerBuff or the 'sandevistan' reason", "Work as is", "-", "rule"],
+    ["CET-only: Sandevistan Dodge, Human Shields, kinetic, Sandevistan Replacer", "Lua", "Start V's Sandevistan / allow it in a grapple / set V's own time / effect reasons", "Start through the game's path = Overdrive; the tick undoes kinetic's wipe; Sandevistan Dodge's helper is ours (Local Fixes) - patched there in phase 1", "-", "rule; Local Fixes side open"],
+    ["Modded Sandevistans", "Peregrine (RM Gemini II), Gemini III OS, TF Yggdrasil, Blackwall Wraith, RaitoLabs Chronos / Sougenmu", "Own items; Chronos / Sougenmu start through their own actions", "Each gets a model job (phase 4); their own actions must start Overdrive", "-", "open (phase 4)"],
+    ["Stat changes on V's Sandevistan", "TrueCyberpsychosis, ChipwareExpansion Limit Breaker", "Duration multipliers", "Read as Overdrive modifiers or ignored - decide in phase 1", "-", "open"],
+    ["Time Dilation Overhaul", "-", "Rewrites the same Sandevistan", "Kept off (only Vortex marker files left in the game)", "-", "off"],
+  ],
+  timeline: [
+    ["2026-12-09", "You: rework the Sandevistan functionally - not a kill button or a safe button"],
+    ["2026-12-09", "Time Dilation Overhaul read; it was already deployed beside Local Fixes - you switch it off"],
+    ["2026-12-09", "Design settled: dark craft, Overdrive / Phase / Distortion, Fluctuation Points, 20-perk tree in 3 branches, edge techniques"],
+    ["2026-12-09", "Doc written; native Reflexes icons cut for the style; mod folder, core state and compatibility patches made; compiles with every mod and with none"],
+    ["2026-12-09 21:45", "Tree screen (button on the perk screen -> our window) and the in-game probe built; both compile with every installed mod and with none. Browser mockup of the look."],
+    ["2026-12-09 22:10", "Probe played: V faster than normal works, world slow + V fast together works, script turn works, hearing muffle works; blink untested. Tree background lighter (slider, 0.72)."],
+    ["2026-12-09", "Blink probe played: V blinked behind the enemy and it went down. Every probe step answered."],
+    ["2026-12-09 22:20", "Phase 1 built: Overdrive drives the Sandevistan (no charge / cooldown, come-down, health floor, Point I cut-off) and the base ability - a 2-3x longer dash with the Sandevistan trail. A separate session gathers dark sound candidates for the new abilities."],
+    ["2026-12-09 22:47", "Phase 1 played: the Sandevistan starts at world 0.79, climbs 1 -> 100 in 18 s, throws V out at 100 without Let Go (the request ended it at once), come-down 2.7 s and -8 % health, restart from where it was. Dash: 14 m in 0.9 s on average (5.7-24) against 3.9 m for the game's own (one sample) - too long for 2-3x; push default 1.7 -> 1.35."],
+    ["2026-12-09 22:55", "Second dash session: the 0.9 s window also caught running and the next dodge - the game's own dash logged 5-24 m too, so it could not compare. The log now measures the dodge itself (start to its end: metres, seconds, m/s). The 22:16 crash: a CET Lua sweep freeing an NPC object during a police chase in a car - not this mod (it has no Lua)."],
+    ["2026-12-09 23:10", "The player: the dash works; push 1.35 is good (now the default). Phase 1 done."],
+    ["2026-12-09 23:40", "Phase 2 in the game, not played: Phase builds above 80 / past points / per come-down and heals by game time; Distortion past points (10 days without a Sandevistan cure it); Insight earned (Overdrive 40 / 60 / 80 once, new points, every 20 s past a point, hard come-downs); Point I with Let Go (sprint blur, 35 % of hits slip while V moves fast); Phase I tremor and coughing, Phase II glitches, failed starts, slow pulses; three meters on the HUD. Settings: 5 new categories."],
+    ["2026-12-09 23:55", "Decided with the player: ONE Technique key that follows the weapon in hand (default Mouse 5, rebind in Mod Settings -> Controls). Inside the Sandevistan: tap with a blade / fists = Shadow Step tags, tap with a gun = Angle Lock, hold 0.5 s past a point = the branch's edge (Hundred Steps / Thousand Angles); Zero = hold the Sandevistan key itself past a point (the log tests whether the game lets it be read). Every other perk rides a move V already makes or fires by itself. Built as a test: each press says what it would do (Core\Technique.reds, r6\input\SandevistanProtocol.xml)."],
+    ["2026-12-10 00:25", "Phase 2 + Technique key played (00:12-00:13): the player - everything works, meters change right. Log: Mouse 5 read in and out of the Sandevistan, weapon and target read right, holds past Point I name the edge, Point I passed with Let Go (cap 140), failed starts, glitches, coughing, slow pulses, Insight for hard come-downs. Too fast: Overdrive's fall (140 -> 67 in 7 s) - defaults 0.15 / 3 -> 0.08 / 2 a second. Sandevistan key: only short presses while it ran (0.09-0.12 s) - a real hold not tried yet."],
+    ["2026-12-10 00:30", "The player: meters hard to track, and no 'Protocol' on screen. The three meters are now on System Reaper (Combat Awareness: spmeters.lua, always on screen, dim at rest; reads SPSystem.Meters() 5 times a second; menu: place / height / at rest); the mod's own bars step aside while Reaper draws them. On-screen name is 'Sandevistan' (Mod Settings, perk-screen button, tree title); files and folders keep their names. Written in, not played."],
+    ["2026-12-10 01:00", "The player's rule: every time effect on a person is the same craft, the Sandevistan is only the biggest - dashes and the like are quick Sandevistan flicks. Built: Distortion from ANY slowed time on V by its strength (dsDilation 0.005 a second at full slow; Sandevistan, Kerenzikov, Deadeye, other mods; not menus / wheel / photo mode / breach, scanner by choice). Every dash costs Overdrive (3), also outside the Sandevistan. Kerenzikov (Core\Kerenzikov.reds): 0.5 s real time, no cooldown, +4 Overdrive and +0.01 Distortion per use. Distortion had not grown because it only grew past a Fluctuation Point (no Let Go = thrown out at 100). Technique key moved to Mouse 4 (Mouse 5 holds Sandevistan Dodge; setting renamed so the new default applies)."],
+    ["2026-12-10 01:30", "Endless dashes (Core\Dash.reds): with a Sandevistan, no dash limit on the ground or in the air - the game's 0.4 s dash cooldown comes off after 0.1 s (dashGap), the one-air-dash rule and Gemini III's air-dash count are reset before each check, dashes cost no stamina; 8 Overdrive a dash by default (the player's saved 13 stays). Air dashes still need the game's air-dash perk. Technique key default F13 (Mouse 4 crouches; the engine has no wheel-tilt key - map the tilt to F13 in the mouse software). Design doc: new section 'Speed is the implant's' - speed fixed by the item, depth changes stability (stutters), control (aim sway), endurance, the body's use of time, perception; extra speed only as overclock past a point; seven perks rewritten. Not built yet; written in for the dash part, not played."],
+    ["2026-12-10 02:00", "Fixed speed, step 1 + 2 of the new direction (Core\System.reds Rated, settings 'Speed (the implant's)'): the world's slow is the implant's own TimeDilationSandevistanTimeScale from the first second; V's own time a fixed 1.2; past each Fluctuation Point one overclock step (world x0.85, V x1.1 per point), eased over 0.4 s; the old curve stays behind a switch. Log: 'start ... (implant 0.xx, fixed)', 'through Point I ... - overclock I: world x.., V x..'. System Reaper's header shows the live slow and OC I / II. Not played."],
+    ["2026-12-10 02:30", "Stutters, step 3 of the new direction (Core\System.reds Stutter, settings 'Stability (stutters)'): above Overdrive 80 the implant drops to normal time for 0.1-0.3 s, then the slow catches again - chance 0.5 a second at 160, in a straight line from 80, longer deeper; Phase II+ adds stray ones (0.05 a second per degree above I); Grit 30 % rarer; a glitch and a camera jolt on each; Steady(secs) holds them off (for Flow State and Slide Burst later). Log 'stutter 0.18 s at Overdrive 120 ...', 'stutters this run: N'. Written in (game closed), not played."],
+    ["2026-12-10 03:00", "Control at depth, step 4 of the new direction (Core\Control.reds SPControl, settings 'Control (aim sway, smear)'): above Overdrive 60 the held gun's own aim sway (the game's Sway* weapon stats, seen in ADS) widens up to x4 and runs up to twice as fast at 160; Steady Hands halves it; a fast camera turn (240 deg/s, 60 % of that at depth) smears the screen (anesthesia_medium as sp_smear) for ~0.25 s; Steady(secs) holds both off; all removed when the Sandevistan ends. Unknown: whether the game reads changed sway stats on a gun already in hand (the log line 'control: aim sway xN (sway distance now D deg)' shows the stat). Preem Bodycam's sway is look-only (hands drift, aim and camera untouched) and has no outside hook; Real FPS Effects not installed. Written in, not played."],
+    ["2026-12-10 03:30", "Phase 6 started, in the new direction (Core\Perks.reds, settings 'Perks'): Afterstep - inside the Sandevistan a dash carries 25 % farther a level; level 2 holds it 1.5x longer and costs half the Overdrive (log 'dodge ... Afterstep x1.25'). Slipstream - inside the Sandevistan, sideways speed across her view gives Evasion (3 m/s none, 10 m/s 40 %; log 'slipstream: N % evasion'), its own modifier beside Point I's; the 'chromed enemies keep up' part is not built (Evasion is one stat on V, not per attacker). Tree texts rewritten for Afterstep, Slipstream, Slide Burst, Steady Hands, Let Go, Grit, Flow State. Steady Hands' half sway and Grit's fewer stutters were built with control / stutters. Perks need a level in the tree (Insight, or Debug: unlock all). Written in, not played. Next: Pre-aim (eased camera turn to a head)."],
+    ["2026-12-10 04:00", "Technique key T (the player): default T (setting renamed spTechKeyT so the new default applies); Core\PhoneBlock.reds - while the Sandevistan runs the phone key opens nothing and answers no call (wraps NewHudPhoneGameController.OnAction for PhoneInteract and PhoneSystem.OnUsePhone; log 'phone: kept shut ...'); switch 'No phone while it runs' in Controls. Outside the Sandevistan T is the phone as always. Written in, not played."],
+    ["2026-12-11 00:30", "Pre-aim (Core\\Perks.reds SPPreAim, settings in 'Perks'): starting the Sandevistan with a gun out turns the aim onto the nearest visible head within 10 deg in 0.15 s - an eased turn by the game's own aim request (TargetingSystem.LookAt, as Restricted Hardware's head aim), +4 Overdrive; level 2 (NPCPuppet.OnDeath wrap, a kill by V inside it) turns onto the next head within 30 deg. Log 'pre-aim (start / kill): turned N deg onto a head at M m'. The list of what to test: Sandevistan Protocol - design\\TO TEST.md. Written in, not played."],
+    ["2026-12-11 20:45", "Slide Burst and Closing Distance (Core\\Moves.reds, settings in 'Perks'). Slide Burst: a slide inside the Sandevistan holds the implant steady 1 s (no stutter, no sway), V's Deceleration x0.5 while it lasts, +6 Overdrive (log 'slide burst: N m'). Closing Distance: the quick melee's own lunge (AdjustPlayerPosition, 3 m in the game) reaches 12 / 20 m to the enemy under the crosshair, the lunge's time fits the distance (45 m/s, at most 0.6 s), an eased turn faces the target, dash effect at take-off; +8 Overdrive inside, +16 outside (log 'closing distance: lunge N m'). Compiles both ways; written in after the game closes. Not played."],
+    ["next", "You: set Fall per second (share) 0.08 and (least) 2 in the menu (saved values stay otherwise), hold the Sandevistan key 1 s while it runs past 100. Then: the first perks (phase 6) or the screen-effects route (screen_fx research is in)."],
+  ],
+  decisions: [
+    ["12-09", "Its own mod, not part of Local Fixes; enemies' answer stays in Local Fixes"],
+    ["12-09", "Philosophy: deep, learnable, bottomless, losing yourself"],
+    ["12-09", "No cooldown on the Sandevistan; depth is paid in Phase and Distortion; never lethal by itself"],
+    ["12-09", "Overdrive deepens V's speed and the world's slow together"],
+    ["12-09", "Several Fluctuation Points (replaced 'redline'); lasting marks cured only by 10 in-game days without the Sandevistan"],
+    ["12-09", "Tiers gated by Reflexes AND deepest point touched; Insight points earned by depth"],
+    ["12-09", "Edge techniques with long cooldowns (game time); each Sandevistan model its own job"],
+    ["12-09", "Tree inside the game's perk screen; you draw the icons in the game's style"],
+    ["12-09", "Time Dilation Overhaul stays off (rewrites the same Sandevistan, blocks other slow-motion, replaces enemy Sandevistan abilities)"],
+  ],
+  stats: {
+    rows: [
+      ["crash", "Crashes / freezes", "crash queue, redgraph log", "0"],
+      ["depth", "Deepest point reached", "log", "-"],
+      ["over80", "Seconds above 80 / past points", "log", "-"],
+      ["phase", "Phase at the end of a fight", "log", "-"],
+      ["distortion", "Distortion", "log", "-"],
+      ["comedowns", "Come-downs / punished by enemies", "log", "-"],
+      ["feel", "Your words", "you", ""],
+    ],
+    sessions: [],
+  },
+  notProven: [
+    "Nothing is in the game yet; the core holds state only.",
+    "V's own time above 1 works (probe 12-09) - still unseen: whether firing and reloading speed up with it.",
+    "Whether saved fields of a mod's own system survive save / load.",
+    "Whether the game's perk screen can be reopened with our tree and its wiring lines match our prerequisites.",
+  ],
+};
+// ======================================================================================================
+
+const S = {done:"✓", wait:"…", todo:"", bad:"✕"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function render(d){
+  const all = d.phases.flatMap(p => p.items), done = all.filter(i => i[0]==="done").length, wait = all.filter(i => i[0]==="wait").length;
+  const perks = d.branches.flatMap(b => b.perks);
+  let h = `<h1>Sandevistan Protocol</h1><div class="sub">Updated ${esc(d.updated)} · reload to refresh · ${esc(d.doc)}</div>`;
+  h += `<div class="kpis">
+    <div class="kpi"><b>${done}/${all.length}</b><span>points done</span><div class="bar"><i style="width:${Math.round(100*done/all.length)}%"></i></div></div>
+    <div class="kpi"><b>0/${perks.length}</b><span>perks working in game</span><div class="bar"><i style="width:0%"></i></div></div>
+    <div class="kpi"><b>${d.compat.length}</b><span>compatibility patches</span></div>
+    <div class="kpi"><b>${wait}</b><span>waiting on you / play</span></div></div>`;
+  h += `<div class="card"><h2>Goal</h2>${esc(d.goal)}<ul class="chk rules" style="margin-top:8px">${d.rules.map(r=>`<li class="todo"><span class="st">◎</span><span>${esc(r)}</span></li>`).join("")}</ul></div>`;
+  h += `<div class="card" style="margin-top:14px"><h2>Three meters</h2><div class="scroll"><table><tr><th>Meter</th><th>Scale</th><th>Fills from</th><th>Gives</th><th>Takes</th><th>Heals</th></tr>${d.meters.map(m=>`<tr><td><b>${esc(m[0])}</b></td><td class="sub">${esc(m[1])}</td><td>${esc(m[2])}</td><td>${esc(m[3])}</td><td>${esc(m[4])}</td><td>${esc(m[5])}</td></tr>`).join("")}</table></div>`;
+  h += `<div class="grid g2" style="margin-top:10px"><div><h2>Fluctuation Points</h2><table>${d.points.map(p=>`<tr><td class="tier">${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`).join("")}</table><div class="note" style="margin-top:6px">${esc(d.feedback)}</div></div>`;
+  h += `<div><h2>Tiers</h2><table><tr><th>Tier</th><th>Reflexes</th><th>Depth touched</th></tr>${d.tiers.map(t=>`<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td></tr>`).join("")}</table><h2 style="margin-top:12px">Models</h2><table>${d.models.map(m=>`<tr><td class="tier">${esc(m[0])}</td><td>${esc(m[1])}</td></tr>`).join("")}</table></div></div></div>`;
+  h += `<div class="card" style="margin-top:14px"><h2>The tree - ${perks.length} perks</h2><div class="grid g3">`;
+  for (const b of d.branches){
+    h += `<div class="branch"><h3>${esc(b.name)}</h3><table>${b.perks.map(p=>`<tr><td class="tier">${esc(p[0])}</td><td><b>${esc(p[1])}</b>${p[2]>1?` <span class="tag">${p[2]} levels</span>`:""} ${p[5]==="master"?`<span class="tag deep">edge</span>`:""}<span class="note">${esc(p[3])}</span><span class="note">${esc(p[4])}</span></td></tr>`).join("")}</table></div>`;
+  }
+  h += `</div></div>`;
+  h += `<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Plan</h2>`;
+  for (const p of d.phases){
+    const n = p.items.filter(i=>i[0]==="done").length, w = p.items.some(i=>i[0]==="wait");
+    const tag = n===p.items.length ? `<span class="tag ok">done</span>` : w ? `<span class="tag wait">${n}/${p.items.length} · waiting</span>` : `<span class="tag">${n}/${p.items.length}</span>`;
+    h += `<div class="phase"><h3><span>${esc(p.name)}</span>${tag}</h3><ul class="chk">${p.items.map(i=>`<li class="${i[0]}"><span class="st">${S[i[0]]}</span><span>${esc(i[1])}${i[2]?`<span class="note">${esc(i[2])}</span>`:""}</span></li>`).join("")}</ul></div>`;
+  }
+  h += `</div><div class="grid"><div class="card"><h2>Timeline</h2><ol class="tl">${d.timeline.map(t=>`<li><time>${esc(t[0])}</time>${esc(t[1])}</li>`).join("")}</ol></div>`;
+  h += `<div class="card"><h2>Decisions</h2><table class="dec">${d.decisions.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("")}</table></div>`;
+  h += `<div class="card"><h2>Not proven yet</h2><ul class="chk">${d.notProven.map(x=>`<li class="wait"><span class="st">?</span><span>${esc(x)}</span></li>`).join("")}</ul></div></div></div>`;
+  h += `<div class="card" style="margin-top:14px"><h2>Compatibility - patches in the archive</h2><div class="sub" style="margin-bottom:8px">Each patch compiles only with its mod installed; its twin keeps the mod working without it. Checked by dev_tools\\check_sandevistan_protocol.py (with every mod / with none).</div><p style="margin:0 0 8px"><b>The rule:</b> ${esc(d.compatRule)}</p><div class="scroll"><table><tr><th>Mod</th><th>Module / folder</th><th>What it touches</th><th>Our patch when installed</th><th>Not installed</th><th>Status</th></tr>${d.compat.length?d.compat.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td class="sub">${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td class="sub">${esc(c[4])}</td><td>${esc(c[5])}</td></tr>`).join(""):`<tr><td class="empty" colspan="6">being listed</td></tr>`}</table></div></div>`;
+  const ss = d.stats.sessions;
+  h += `<div class="card" style="margin-top:14px"><h2>Stats per play session</h2><div class="sub" style="margin-bottom:8px">Filled when you play and say "check logs". Target = what we want to see.</div><div class="scroll"><table><tr><th>What</th><th>Where from</th><th>Target</th>${ss.length?ss.map(s=>`<th>${esc(s.name)}</th>`).join(""):`<th class="empty">no session yet</th>`}</tr>`;
+  for (const r of d.stats.rows){
+    h += `<tr><td>${esc(r[1])}</td><td class="sub">${esc(r[2])}</td><td class="sub">${esc(r[3])}</td>${ss.length?ss.map(s=>`<td class="n">${esc((s.values||{})[r[0]] ?? "–")}</td>`).join(""):`<td class="empty">–</td>`}</tr>`;
+  }
+  h += `</table></div></div><footer>Local file · Claude edits the DATA block at the top after each step.</footer>`;
+  document.getElementById("app").innerHTML = h;
+}
+render(DATA);
+</script>
+</body>
+</html>

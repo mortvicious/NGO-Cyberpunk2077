@@ -1,0 +1,10 @@
+NGO - fix for Give 'Em Guns
+===========================
+
+This package contains a modified copy of a file from "Give 'Em Guns" by Charred Dusk
+(https://www.nexusmods.com/cyberpunk2077/mods/22200).
+Original work: Charred Dusk. The author's permissions on Nexus: free to use, no permission or credit needed (credited anyway).
+
+What was changed: Pools.initialize() moved out of a pcall, so its TweakDB writes are kept on CET 1.38.1.
+
+Install the original mod first; this file must load after it (Vortex: rule "load after Give 'Em Guns").

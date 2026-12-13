@@ -1,0 +1,117 @@
+# Sandevistan Protocol - perk icons. Written by Sandevistan Protocol - design\icons\pack_icons.py; do not edit.
+# A perk record shows one with  perkIcon: UIIcon.SandevistanProtocol_<part>
+
+UIIcon.SandevistanProtocol_Afterstep:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Afterstep
+
+UIIcon.SandevistanProtocol_Closing_Distance:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Closing_Distance
+
+UIIcon.SandevistanProtocol_Shadow_Step:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Shadow_Step
+
+UIIcon.SandevistanProtocol_Breath_Control:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Breath_Control
+
+UIIcon.SandevistanProtocol_Let_Go:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Let_Go
+
+UIIcon.SandevistanProtocol_Flow_State:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Flow_State
+
+UIIcon.SandevistanProtocol_Pre_aim:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Pre_aim
+
+UIIcon.SandevistanProtocol_Angle_Lock:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Angle_Lock
+
+UIIcon.SandevistanProtocol_Crossfire_Step:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Crossfire_Step
+
+UIIcon.SandevistanProtocol_Slipstream:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Slipstream
+
+UIIcon.SandevistanProtocol_Slide_Burst:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Slide_Burst
+
+UIIcon.SandevistanProtocol_Steady_Hands:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Steady_Hands
+
+UIIcon.SandevistanProtocol_Grit:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Grit
+
+UIIcon.SandevistanProtocol_Second_Breath:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Second_Breath
+
+UIIcon.SandevistanProtocol_Danger_Sense:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Danger_Sense
+
+UIIcon.SandevistanProtocol_Momentum_Tap:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Momentum_Tap
+
+UIIcon.SandevistanProtocol_Killing_Rhythm:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Killing_Rhythm
+
+UIIcon.SandevistanProtocol_Hundred_Steps:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Hundred_Steps
+
+UIIcon.SandevistanProtocol_Zero:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Zero
+
+UIIcon.SandevistanProtocol_Thousand_Angles:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Thousand_Angles
+
+UIIcon.SandevistanProtocol_Shadow_Step_dark:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Shadow_Step_dark
+
+UIIcon.SandevistanProtocol_Flow_State_dark:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Flow_State_dark
+
+UIIcon.SandevistanProtocol_Crossfire_Step_dark:
+  $type: gamedataUIIcon_Record
+  atlasResourcePath: 'sandevistanprotocol\gui\perks\sp_perk_icons.inkatlas'
+  atlasPartName: Crossfire_Step_dark

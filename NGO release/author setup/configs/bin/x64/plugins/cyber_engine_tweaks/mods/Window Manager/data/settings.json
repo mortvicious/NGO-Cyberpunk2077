@@ -1,0 +1,636 @@
+{
+  "windows": {
+    "Auto Lower & Stances": {
+      "lastSize": [
+        615,
+        1126
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        780,
+        358
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Console": {
+      "lastSize": [
+        1536,
+        864
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        200,
+        200
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "WindowOverViewport_11111111": {
+      "lastSize": [
+        2560,
+        1440
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        0,
+        0
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "KiroshiNav": {
+      "lastSize": [
+        470,
+        560
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        1079,
+        190
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Motorcycle Physics": {
+      "visible": true,
+      "disabled": false,
+      "index": 1,
+      "lastPos": [
+        60,
+        60
+      ],
+      "lastSize": [
+        395,
+        1432
+      ],
+      "locked": false,
+      "isCollapsed": true
+    },
+    "Sprint Door Hack": {
+      "lastSize": [
+        545,
+        511
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        1141,
+        327
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "FastTravelFromAnywhere": {
+      "lastSize": [
+        287,
+        158
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        60,
+        60
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "CET First Time Setup": {
+      "lastSize": [
+        488,
+        151
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        1036,
+        644
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "REDGraph": {
+      "lastSize": [
+        480,
+        640
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        1600,
+        360
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Stay Dead - message log": {
+      "lastSize": [
+        1556,
+        84
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        434,
+        18
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Borrowed Lives - Memory Deck": {
+      "lastSize": [
+        1536,
+        442
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        656,
+        486
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Flow Running 1.1.1": {
+      "lastSize": [
+        166,
+        158
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        60,
+        60
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Blackwall Suite": {
+      "lastSize": [
+        1280,
+        84
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        641,
+        79
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Weather Switcher": {
+      "lastSize": [
+        250,
+        760
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        50,
+        200
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Ultra+##UltraPlus": {
+      "visible": true,
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        10,
+        500
+      ],
+      "index": 1,
+      "lastSize": [
+        533,
+        443
+      ],
+      "isCollapsed": false
+    },
+    "Shift": {
+      "lastSize": [
+        368,
+        633
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        315,
+        192
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "###wu_welcome_modal": {
+      "lastSize": [
+        563,
+        326
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        998,
+        557
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "UltraPlus_HUD": {
+      "lastSize": [
+        191,
+        119
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        0,
+        0
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Cyber Engine Tweaks": {
+      "lastSize": [
+        1280,
+        84
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        641,
+        79
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "###No Sell Landing": {
+      "lastSize": [
+        540,
+        1432
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        60,
+        60
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Night Corp Cyberware": {
+      "lastSize": [
+        400,
+        600
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        672,
+        37
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Preem Cyberdeck - settings": {
+      "lastSize": [
+        306,
+        42
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        791,
+        239
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "###AOJHudControl": {
+      "lastSize": [
+        420,
+        1432
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        689,
+        365
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Debug##Default": {
+      "lastSize": [
+        400,
+        400
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        60,
+        60
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "QuickHack stream": {
+      "lastSize": [
+        550,
+        913
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        270,
+        39
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Preem Bodycam": {
+      "lastSize": [
+        585,
+        210
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        60,
+        60
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "LUT Switcher##V3": {
+      "lastSize": [
+        600,
+        320
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        1959,
+        802
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "##TOAST0": {
+      "lastSize": [
+        306,
+        86
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        2234,
+        1334
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Complete Third-person Overhaul": {
+      "lastSize": [
+        560,
+        640
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        316,
+        105
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Roadkill": {
+      "lastSize": [
+        525,
+        559
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        271,
+        114
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Window Manager": {
+      "favoritesIndex": 0,
+      "lastSize": [
+        1,
+        1
+      ],
+      "favorite": false,
+      "isCollapsed": false,
+      "lastPos": [
+        100,
+        100
+      ],
+      "index": 1,
+      "visible": true,
+      "locked": false
+    },
+    "Bindings": {
+      "lastSize": [
+        1536,
+        864
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        512,
+        288
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "CHROME PIT": {
+      "lastSize": [
+        1294,
+        382
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        430,
+        80
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    },
+    "Immersive Stances": {
+      "lastSize": [
+        485,
+        350
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        812,
+        283
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Window Utils": {
+      "lastSize": [
+        768,
+        576
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        896,
+        432
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "###Human Shield": {
+      "lastSize": [
+        520,
+        1432
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        829,
+        394
+      ],
+      "index": 1,
+      "isCollapsed": true,
+      "visible": true
+    },
+    "Weapon View Tuner": {
+      "lastSize": [
+        440,
+        977
+      ],
+      "favorite": false,
+      "disabled": false,
+      "favoritesIndex": 1,
+      "locked": false,
+      "lastPos": [
+        1716,
+        10
+      ],
+      "index": 1,
+      "isCollapsed": false,
+      "visible": true
+    }
+  },
+  "settings": {
+    "allow_window_resizing": false,
+    "hide_disclaimer": false,
+    "hide_scrollbar": true,
+    "localization": "en-us"
+  }
+}

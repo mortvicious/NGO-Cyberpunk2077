@@ -1,0 +1,6 @@
+NGO - Enemy Tactics
+===================
+
+The script core of NGO (r6\scripts\LocalFixes_Game25): squad tactics, duels, pursuit, V-side fixes and the stability guards are one script set that compiles only together; the HUD and Boss Fights read it. Settings: Settings -> Mods -> Enemy Tactics.
+
+Built to work with (not shipped): Much Better AI (0nlyQ), Enemies of Night City (viperc48), Combat Revolution (ABCdb111), Immersive Shooting AI, Cyber Enemies.

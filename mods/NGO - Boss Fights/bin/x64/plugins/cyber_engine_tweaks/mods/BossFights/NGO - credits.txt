@@ -1,0 +1,4 @@
+NGO - Boss Fights
+=================
+
+CET half of Boss Fights; its scripts are in NGO - Enemy Tactics, which it needs. The per-hit damage cap it works with is Enemies of Night City's setting.

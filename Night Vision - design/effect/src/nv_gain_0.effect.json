@@ -1,0 +1,228 @@
+{
+ "Header": {
+  "WolvenKitVersion": "9.1.1",
+  "WKitJsonVersion": "0.0.9",
+  "GameVersion": 2310,
+  "ExportedDateTime": "2026-12-13T13:24:29.8406852Z",
+  "DataType": "CR2W",
+  "ArchiveFileName": "base\\ngo\\night_vision\\nv_gain_0.effect"
+ },
+ "Data": {
+  "Version": 195,
+  "BuildVersion": 0,
+  "RootChunk": {
+   "$type": "worldEffect",
+   "cookingPlatform": "PLATFORM_PC",
+   "effectLoops": [
+    {
+     "$type": "effectLoopData",
+     "startTime": 0.15,
+     "endTime": 0.45
+    }
+   ],
+   "events": [
+    {
+     "HandleId": "0",
+     "Data": {
+      "$type": "effectTrackItemExposureScale",
+      "fadeOutAngle": 0,
+      "fadeOutRadius": 0,
+      "fullEffectRadius": 0,
+      "fullyVisibleAngle": 0,
+      "ruid": "726042884452621560",
+      "scale": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "1",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 1.0
+           },
+           {
+            "Point": 0.25,
+            "Value": 1.0
+           },
+           {
+            "Point": 0.75,
+            "Value": 1.0
+           },
+           {
+            "Point": 1.0,
+            "Value": 1.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "timeBegin": 0.0,
+      "timeDuration": 0.6,
+      "useInitialCameraPosDirForFadeout": 0
+     }
+    },
+    {
+     "HandleId": "2",
+     "Data": {
+      "$type": "effectTrackItemBloom",
+      "bloomColorScale": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "3",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 1.0
+           },
+           {
+            "Point": 0.25,
+            "Value": 1.0
+           },
+           {
+            "Point": 0.75,
+            "Value": 1.0
+           },
+           {
+            "Point": 1.0,
+            "Value": 1.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "override": 0,
+      "ruid": "539710666132688569",
+      "sceneColorScale": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "4",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 1.0
+           },
+           {
+            "Point": 0.25,
+            "Value": 1.0
+           },
+           {
+            "Point": 0.75,
+            "Value": 1.0
+           },
+           {
+            "Point": 1.0,
+            "Value": 1.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "timeBegin": 0.0,
+      "timeDuration": 0.6
+     }
+    },
+    {
+     "HandleId": "5",
+     "Data": {
+      "$type": "effectTrackItemLoopMarker",
+      "ruid": "1149020861116464877",
+      "timeBegin": 0.15,
+      "timeDuration": 0.30000000000000004
+     }
+    }
+   ],
+   "inputParameterNames": [],
+   "length": 0.6,
+   "name": {
+    "$type": "CName",
+    "$storage": "string",
+    "$value": "None"
+   },
+   "trackRoot": {
+    "HandleId": "6",
+    "Data": {
+     "$type": "effectTrackGroup",
+     "componentName": {
+      "$type": "CName",
+      "$storage": "string",
+      "$value": "None"
+     },
+     "tracks": [
+      {
+       "HandleId": "7",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "0"
+         }
+        ]
+       }
+      },
+      {
+       "HandleId": "8",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "2"
+         }
+        ]
+       }
+      },
+      {
+       "HandleId": "9",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "5"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "EmbeddedFiles": []
+ }
+}

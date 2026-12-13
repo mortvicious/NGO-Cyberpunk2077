@@ -1,0 +1,21 @@
+{
+  "isEnabled": true,
+  "timeSkipHours": 5,
+  "alleywayChance": 25,
+  "taxMode": 0,
+  "moneyLossPercent": 15,
+  "streetCredXPLossPercent": 100,
+  "streetCredLevelLoss": 0,
+  "ignoreFatalFallPenalties": true,
+  "robberyChance": 0,
+  "protectIconics": true,
+  "weaponProtection": 0,
+  "clothingProtection": 1,
+  "protectEquippedGadgetsConsumables": false,
+  "deadDropRecovery": false,
+  "captureEnabled": false,
+  "captureChance": 15,
+  "captureDifficulty": 1,
+  "captureUseRobberyProtection": false,
+  "debugLog": false
+}

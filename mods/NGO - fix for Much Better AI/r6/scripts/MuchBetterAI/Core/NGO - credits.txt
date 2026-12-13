@@ -1,0 +1,10 @@
+NGO - fix for Much Better AI (Immersive Shooting AI check)
+==========================================================
+
+This package contains a modified copy of a file from "Much Better AI" by 0nlyQ
+(https://www.nexusmods.com/cyberpunk2077/mods/31402).
+Original work: 0nlyQ. The author's permissions on Nexus: modify, upload and forks with credit.
+
+What was changed: Core\Compatibility.reds: MBAI_ISAIInstalled() answers false, so Much Better AI keeps its flanks and roles next to Immersive Shooting AI. Keep Much Better AI's Marksmanship off.
+
+Install the original mod first; this file must load after it (Vortex: rule "load after Much Better AI").

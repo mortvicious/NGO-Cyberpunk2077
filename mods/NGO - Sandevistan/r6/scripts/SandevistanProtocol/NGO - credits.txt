@@ -1,0 +1,10 @@
+NGO - Sandevistan (Sandevistan Protocol) - credits and AI disclosure
+=====================================================================
+
+AI-GENERATED CONTENT: the 20 perk icons and the 3 dark forms in
+archive\pc\mod\SandevistanProtocol_PerkIcons.archive were generated with an AI image model
+(FLUX.2 klein 9B by Black Forest Labs, run locally in ComfyUI), using the game's own Reflexes icons as a
+style reference, then picked, cleaned up and packed by hand.
+
+Frameworks: redscript (jac3km4), RED4ext (WopsS), Codeware and TweakXL (psiberx), Mod Settings and
+Input Loader (jackhumbert).

@@ -1,0 +1,45 @@
+# Enemy Arsenal (2026-12-03) - the records the module needs before it can hand a modded weapon to an enemy.
+#
+# An enemy's loadout is a pool: a list of entries, each entry holding one "NPCEquipmentItem" (a weapon plus the slot
+# it goes in and the conditions under which the enemy draws it) and a weight. Enemy Arsenal appends entries of its
+# own to those pools at load; the four bases below give its entries the slot and the conditions the game expects,
+# copied from what vanilla uses for the same kind of weapon, and EntryBase gives it an entry to clone.
+#
+# Nothing here is attached to anybody by itself. EnemyArsenal\init.lua does that, with its own switch.
+
+LFArsenal.Eq.Ranged.Base:
+  $type: gamedataNPCEquipmentItem_Record
+  equipSlot: AttachmentSlots.WeaponRight
+  equipCondition:
+    - WeaponConditions.BaseRangedPrimaryWeaponEquipCondition
+  unequipCondition:
+    - WeaponConditions.BaseRangedPrimaryWeaponUnequipCondition
+
+LFArsenal.Eq.Sniper.Base:
+  $type: gamedataNPCEquipmentItem_Record
+  equipSlot: AttachmentSlots.WeaponRight
+  equipCondition:
+    - WeaponConditions.SniperPrimaryWeaponSniperEquipCondition
+  unequipCondition:
+    - WeaponConditions.SniperPrimaryWeaponSniperUnequipCondition
+
+LFArsenal.Eq.Melee.Base:
+  $type: gamedataNPCEquipmentItem_Record
+  equipSlot: AttachmentSlots.WeaponRight
+  equipCondition:
+    - WeaponConditions.BaseMeleePrimaryWeaponEquipCondition
+  unequipCondition:
+    - WeaponConditions.BaseMeleePrimaryWeaponUnequipCondition
+
+# a sidearm: the game draws it by the rules of the loadout it sits in, so no conditions of its own
+LFArsenal.Eq.Secondary.Base:
+  $type: gamedataNPCEquipmentItem_Record
+  equipSlot: AttachmentSlots.WeaponRight
+  equipCondition: []
+  unequipCondition: []
+
+LFArsenal.EntryBase:
+  $type: gamedataNPCEquipmentItemsPoolEntry_Record
+  items: []
+  weight: 1
+  minLevel: 0

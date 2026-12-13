@@ -1,0 +1,114 @@
+# Config files copied
+
+Copied as they are from the game folder on 2026-12-13 01:17. Paths are relative to the game folder.
+
+- `bin/x64/plugins/cyber_engine_tweaks/mods/AOJHudControl/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/BorrowedLives/data/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/BossFights/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/CompleteThirdPersonOverhaul/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/DamageScaling/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/Enemies of NC/Data/config_new.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/EnemyTactics/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/EnemyVision/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/Enhanced Cyberware Capacity/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/ExpandedDualWielding/settings-v2.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/FenixMantisBlade/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/FlashbackFixer/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/GiveEmGuns/Configuration/Settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/ImmersiveStances/preferences.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/KiroshiNav/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/LUTSwitcher/data/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/LifeNPC/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/MuchBetterAI/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/NoShootingDelay/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/PreemBodycam/preset.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/PreemCyberdeck/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/Shift/userConfig.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/SilentSilencersAndKnives/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/SprintDoorHack/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/SprintFX/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/StealthRunner/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/StrafeTuning/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/UltraPlusConfig.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/common.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/crowds.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/features.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/hair.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/lighting.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/modes.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/qualities.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/sharc.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/skin.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/streaming.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/themes.ini`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/WeaponViewTuner/presets.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/WeatherSwitcher/Config/userconfig.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/Window Manager/data/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/WindowUtils/data/settings.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/betterHeadlights/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/fastTravelFromAnywhere/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/nightVision/config/config.json`
+- `bin/x64/plugins/cyber_engine_tweaks/mods/roadkill/settings.json`
+- `r6/storages/HUDPainter/System Reaper.json`
+- `r6/storages/MCM/config.json`
+- `r6/storages/RedHttpClient/config.json`
+- `r6/storages/RedscriptConfigFramework/Calendar.json`
+- `r6/storages/RedscriptConfigFramework/FenixRebirth.json`
+- `r6/storages/RedscriptConfigFramework/FlashbackFixer.json`
+- `r6/storages/RedscriptConfigFramework/NCPDDutyExpansion.json`
+- `r6/storages/RedscriptConfigFramework/RedWindows.json`
+- `r6/storages/RedscriptConfigFramework/StreetsOfNightCity.json`
+- `red4ext/plugins/AudioXL/AudioXL.ini`
+- `red4ext/plugins/DavidProof/settings.ini`
+- `red4ext/plugins/ECCNative/ecc_native.ini`
+- `red4ext/plugins/GPSImprovements/GPSImprovements.ini`
+- `red4ext/plugins/REDGraph/REDGraph.ini`
+- `red4ext/plugins/Underware/Underware.ini`
+- `red4ext/plugins/Underware/light_removals.ini`
+- `red4ext/plugins/Underware/sector_exclusions.ini`
+- `red4ext/plugins/mod_settings/user.ini`
+- `UserSettings.json` (the game's own settings, from %%LOCALAPPDATA%%\CD Projekt Red\Cyberpunk 2077)
+
+## Skipped
+
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/config/debug.ini` - debug switches of Ultra Plus
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/br-RT.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/de-DE.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/en-US.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/es-ES.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/fr-FR.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/it-IT.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/ja-JP.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/pi-RT.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/pt-BR.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/ru-RU.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/zh-CN.ini` - translation
+- `bin/x64/plugins/cyber_engine_tweaks/mods/UltraPlus/localization/zh-TW.ini` - translation
+- `r6/storages/HUDPainter/DEFAULT.json` - HUD Painter's own preset
+- `r6/storages/HUDPainter/Yet Another Recolor.json` - another author's preset
+- `r6/storages/MCM/data/dynamic_snapshots.json` - mod data
+- `r6/storages/MCM/legacy_migration_v1.json` - migration marker
+- `r6/storages/RedscriptConfigFramework/AudioXL.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/Calendar.cached.json` - cache
+- `r6/storages/RedscriptConfigFramework/Calendar.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/Calendar.defaults.json` - defaults
+- `r6/storages/RedscriptConfigFramework/CombatEvolved.defaults.json` - Combat Evolved branch (dropped)
+- `r6/storages/RedscriptConfigFramework/CombatEvolved.json` - Combat Evolved branch (dropped)
+- `r6/storages/RedscriptConfigFramework/DigitalVixenCore.defaults.json` - Combat Evolved branch (dropped)
+- `r6/storages/RedscriptConfigFramework/DigitalVixenCore.json` - Combat Evolved branch (dropped)
+- `r6/storages/RedscriptConfigFramework/DigitalVixenCoreSettings.defaults.json` - Combat Evolved branch (dropped)
+- `r6/storages/RedscriptConfigFramework/DigitalVixenCoreSettings.json` - Combat Evolved branch (dropped)
+- `r6/storages/RedscriptConfigFramework/FenixRebirth.defaults.json` - defaults
+- `r6/storages/RedscriptConfigFramework/FlashbackFixer.cached.json` - cache
+- `r6/storages/RedscriptConfigFramework/FlashbackFixer.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/FlashbackFixer.defaults.json` - defaults
+- `r6/storages/RedscriptConfigFramework/NCPDDutyExpansion.cached.json` - cache
+- `r6/storages/RedscriptConfigFramework/NCPDDutyExpansion.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/NCPDDutyExpansion.defaults.json` - defaults
+- `r6/storages/RedscriptConfigFramework/RedFunctions.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/RedLogger.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/RedWindows.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/RedWindows.defaults.json` - defaults
+- `r6/storages/RedscriptConfigFramework/RedscriptConfigFramework.card.json` - menu card
+- `r6/storages/RedscriptConfigFramework/StreetsOfNightCity.defaults.json` - defaults

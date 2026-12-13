@@ -1,0 +1,13 @@
+{
+  "rwOverlayKey": 118,
+  "rwOverlayModifier": 0,
+  "rwCursorSpeed": 2.0,
+  "rwPauseGame": false,
+  "rwUnfocusedDim": 0.34,
+  "rwWindowOpacity": 0.92,
+  "rwTextScale": 1.0,
+  "rwVanillaSkin": true,
+  "rwColorScheme": 0,
+  "rwMinigameSound": true,
+  "rwDebugLog": false
+}

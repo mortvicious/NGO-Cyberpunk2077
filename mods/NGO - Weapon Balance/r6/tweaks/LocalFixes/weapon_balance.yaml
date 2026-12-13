@@ -1,0 +1,47 @@
+# Weapon Balance (2026-12-04) - the records WeaponBalance\init.lua needs. Nothing here touches a weapon by itself.
+#
+# DPSBase / CycleBase: each modded gun gets its own copy of both (LFBalance.D_<gun>, LFBalance.C_<gun>), added to the
+# gun's stat modifiers at load; the module sets their values from the menu. At 1.0 / 0.0 they change nothing.
+#
+# HC22.*: what HARDCORE22 meant to write on three records it hits by position. On game 2.5 those positions hold
+# something else (android dash, the EMP's electric damage) or were written with a misspelled type (SMG gore). The
+# module swaps these in for HARDCORE22's records, each with its own switch, only when HARDCORE22's write is there.
+
+LFBalance.DPSBase:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.DPS
+  modifierType: Multiplier
+  value: 1.0
+
+LFBalance.CycleBase:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.CycleTimeBase
+  modifierType: Additive
+  value: 0.0
+
+# androids: the dash flag the game has at that position, and HARDCORE22's +450 health beside it
+LFBalance.HC22.AndroidDash:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.CanDash
+  modifierType: Additive
+  value: 1.0
+
+LFBalance.HC22.AndroidHealth:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.Health
+  modifierType: Additive
+  value: 450.0
+
+# EMP grenade: HARDCORE22's 100, as electric damage (vanilla 55 electric; HARDCORE22 made it physical)
+LFBalance.HC22.EMPElectric:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.ElectricDamage
+  modifierType: Additive
+  value: 100.0
+
+# SMGs: HARDCORE22's x0.05 dismemberment, spelled so the game reads it ("Muliplier" in its file)
+LFBalance.HC22.SMGGore:
+  $type: gamedataConstantStatModifier_Record
+  statType: BaseStats.HitDismembermentFactor
+  modifierType: Multiplier
+  value: 0.05

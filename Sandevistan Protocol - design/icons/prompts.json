@@ -1,0 +1,454 @@
+{
+  "_readme": [
+    "One entry per icon. Edit 'scene' to change what is drawn; 'seed' is the first seed, 'variants' how many seeds in a row are tried.",
+    "'heroes': the two main figures, each with 'figure' (the words that replace FIGURE in a scene) and 'picture' (made with make_character.py). Each icon names its 'hero'. 'use_character': true also sends that hero's picture with every icon (the same man every time, but he tends to copy its standing stance); per icon \"character\": true / false; on the command line --hero NAME, --character / --no-character. 'character_mp' = the picture's size (smaller copies less).",
+    "'refs' (optional, per icon or per kind): style examples - files in ../native_perk_icons/reflexes, or COLLAGE (all of them tiled in one picture: the style without one pose to copy; the default).",
+    "'pose' (optional): path to an image (a Photo Mode screenshot) whose pose the figure should take - relative to this folder, e.g. poses/afterstep.png.",
+    "'kind' sets the final size: milestone 354x354, perk 250x232, master 486x486 (2x the game's 4K sheet). Masters get radial burst lines.",
+    "style_prefix / style_suffix / master_suffix / dark_suffix are added around every scene. Change them to change the look of all icons at once.",
+    "'alts': more scene ideas for an icon, each with its own 'scene' (and optional 'hero'). The versions cycle through the ideas: seed+0 = the icon's own scene, seed+1 = alts[0], seed+2 = alts[1], seed+3 = own scene again ...",
+    "'styles': other looks, used with --style NAME (files get NAME as tag, e.g. Zero_stencil_3101.png; pick them as \"stencil_3101\"). Each may replace style_prefix and add style 'refs' (pictures in this folder) at 'ref_mp' megapixels.",
+    "A style may also set 'base_refs' (replaces the tiled game icons), e.g. 'COLLAGE+liked/x.png' = the game icons plus that picture as one more tile."
+  ],
+  "style_prefix": "A small game skill icon drawn in exactly the ink style of the reference images: a quick, brutal white brush-ink drawing on a solid pure black background. The figure is mostly a solid black silhouette carved out by thick confident white outlines and a few blocky flat white highlights; heads are smooth solid black shapes with no eyes and no face. Very little inside detail: no fine hatching, no cross-hatching, no shading gradients. Rough stencil-like edges, like a graphic novel thumbnail. A few straight white speed lines trail the motion. Heavy, dark, brutal. It must read clearly at 64 pixels. Do not copy the people or poses from the style reference, only its drawing style. Scene:",
+  "style_suffix": "One single figure in a strong dynamic action pose, seen from the side or three-quarter, never standing still facing the viewer; centered, filling most of the square. Only flat white ink on black. No grey, no colour, no background scenery, no ground plane, no text, no letters, no frame, no border, no vignette.",
+  "master_suffix": "Thick white radial burst lines explode outward from behind the figure toward the edges, like the reference icon with burst lines.",
+  "dark_suffix": "Darker, corrupted version: the figure is split by horizontal glitch slices, edges broken into jagged ink fragments, ink dripping and smearing off the body.",
+  "heroes": {
+    "commando": {
+      "figure": "the big bald commando in heavy armour plates, his head a smooth solid black shape with no eyes and no face",
+      "picture": "character/commando.png"
+    },
+    "ninja": {
+      "figure": "a thin, agile cyber-ninja in a tight black bodysuit with light armour on the forearms and shins and a long scarf streaming behind him, his head a smooth solid black hooded mask with no eyes and no face",
+      "picture": "character/ninja.png"
+    }
+  },
+  "use_character": false,
+  "character_mp": 0.2,
+  "character_text": "The figure is the man from the character reference picture: same build, same gear, same smooth faceless solid-black head with no eyes - but in the new pose described here, not standing like in that picture.",
+  "refs": {
+    "milestone": [
+      "COLLAGE"
+    ],
+    "perk": [
+      "COLLAGE"
+    ],
+    "master": [
+      "COLLAGE"
+    ]
+  },
+  "icons": [
+    {
+      "name": "Afterstep",
+      "kind": "milestone",
+      "branch": "Flicker",
+      "seed": 1001,
+      "variants": 4,
+      "scene": "FIGURE dashing sideways in a low crouch, leaving two fading copies of himself behind him, drawn only as thin broken white outlines, long horizontal speed lines.",
+      "hero": "ninja"
+    },
+    {
+      "name": "Closing Distance",
+      "kind": "milestone",
+      "branch": "Flicker",
+      "seed": 1101,
+      "variants": 9,
+      "scene": "FIGURE lunging forward through the air with a katana drawn back for a strike, body stretched almost horizontal, long speed lines streaming behind him.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE sprinting forward low to the ground, leaning far ahead, a katana held flat behind him, the ground cracking under his front foot, speed lines converging toward a point ahead of him. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE charging shoulder-first with a heavy blade in one fist, body leaning hard into the run, long speed lines behind him. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Shadow Step",
+      "kind": "milestone",
+      "branch": "Flicker",
+      "seed": 1201,
+      "variants": 6,
+      "scene": "FIGURE alone, seen from the side, landing in a deep low crouch after a sudden teleport-step, one knee almost on the ground, a short blade held in reverse grip close to his body, his scarf still whipping forward from the speed; behind him a short burst of black smoke and a few sharp ink splinters where he appeared. Only one person in the picture.",
+      "hero": "ninja"
+    },
+    {
+      "name": "Breath Control",
+      "kind": "milestone",
+      "branch": "Descent",
+      "seed": 1301,
+      "variants": 9,
+      "scene": "FIGURE caught mid-stride but perfectly composed, head bowed, one hand flat on his chest, a single slow wisp of breath rising from his black head, faint concentric ripple rings of slowed time around him.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE kneeling on one knee with his head bowed, one hand resting on the hilt of a sheathed katana, a single thin wisp of breath rising from his black head, slow ripple rings around him. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE seen from the side holding a rifle to his shoulder, frozen mid-step, one long calm exhale streaming from his black head, the world around him smeared into slow horizontal streaks. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Let Go",
+      "kind": "milestone",
+      "branch": "Descent",
+      "seed": 1401,
+      "variants": 9,
+      "scene": "FIGURE falling backwards with his arms thrown open, plunging through a cracked ring, his outline breaking into streaks and shards as he sinks deeper.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE diving head-first into darkness with his arms spread wide like wings, scarf streaming upward, his outline breaking into falling shards below him. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE letting his weapons fall and leaning back with arms open, giving himself to the fall, pieces of his armour peeling off and drifting away in streaks. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Flow State",
+      "kind": "milestone",
+      "branch": "Descent",
+      "seed": 1501,
+      "variants": 9,
+      "scene": "FIGURE spinning on one foot mid-strike, his katana leaving one unbroken looping slash trail that circles his whole body. Only one person in the picture.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE gliding low in one long sweeping slash, katana extended, his scarf and the blade trail forming one continuous flowing S-curve. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE leaping and twisting upside down in mid-air, two short blades drawing two interlocking circles of slash trails around him. Only one person in the picture.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Pre-aim",
+      "kind": "milestone",
+      "branch": "Dead Angle",
+      "seed": 1601,
+      "variants": 9,
+      "scene": "FIGURE whipping a pistol up from the hip in one motion, his arm snapping straight toward a small crosshair mark, short speed lines along the arm.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE drawing a pistol from his hip in a blur, the arm already halfway up, a small crosshair mark waiting where the shot will land, speed lines along the arm. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE stepping around a corner with a pistol already raised to eye level, a thin aiming line running ahead of him to a small crosshair mark. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Angle Lock",
+      "kind": "milestone",
+      "branch": "Dead Angle",
+      "seed": 1701,
+      "variants": 9,
+      "scene": "FIGURE seen from the side, crouched low on one knee at the edge of a tall vertical wall, a pistol held steady in both hands pointing past the wall edge, a thin straight aiming line from the muzzle to a small crosshair mark. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE seen exactly from the side in a firm shooting stance, one arm stretched straight out with a pistol, a thin long aiming line ahead, and a short arc with tick marks like a protractor at his wrist, the angle locked. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE leaning sideways out from behind a tall vertical wall edge, only his upper body and pistol showing, aiming steadily, a thin aiming line to a small crosshair mark. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Crossfire Step",
+      "kind": "milestone",
+      "branch": "Dead Angle",
+      "seed": 1801,
+      "variants": 9,
+      "scene": "FIGURE seen from the side taking one long step forward, firing a pistol straight ahead with one arm extended, two bullet streaks crossing in an X just behind his back. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE in a low fast side step, body turned, firing a pistol held in one hand, a bright muzzle flash, two bullet streaks crossing in an X right behind him. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE walking calmly forward between bullet streaks crossing in front of and behind him from both sides, firing a pistol forward. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Slipstream",
+      "kind": "perk",
+      "branch": "Flicker",
+      "seed": 2001,
+      "variants": 9,
+      "scene": "FIGURE sprinting sideways at full speed while bullet streaks pass just behind him and miss, long horizontal speed lines.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE leaning into a sharp sprint, body tilted almost horizontal, three straight bullet streaks passing just above his back, long speed lines. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE running along a wall, his body horizontal, scarf streaming, bullet streaks hitting the wall behind his heels. Only one person in the picture.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Slide Burst",
+      "kind": "perk",
+      "branch": "Flicker",
+      "seed": 2101,
+      "variants": 6,
+      "scene": "FIGURE alone, seen exactly from the side, sliding feet-first low along the ground at great speed: his body leaning back at a low angle, front leg stretched straight out ahead, back leg folded under him, one hand skimming the ground behind him, scarf streaming straight back; a spray of sparks under the leading boot and long straight horizontal speed lines behind him. The whole body is clearly visible, large in the frame. Only one person in the picture.",
+      "hero": "ninja"
+    },
+    {
+      "name": "Steady Hands",
+      "kind": "perk",
+      "branch": "Descent",
+      "seed": 2201,
+      "variants": 9,
+      "scene": "FIGURE seen close from the chest up, two armoured hands gripping a pistol perfectly still in front of his faceless black head, faint wavy tremor lines fading away from the hands.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE seen from the side, kneeling and aiming a rifle perfectly still, a single straight aiming line from the muzzle, faint tremor lines fading away from his hands. Only one person in the picture.",
+          "hero": "commando"
+        },
+        {
+          "scene": "FIGURE seen close from the chest up, one hand holding a pistol rock-steady, the other holding a short blade beside it, his calm faceless black head between them. Only one person in the picture.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Grit",
+      "kind": "perk",
+      "branch": "Descent",
+      "seed": 2301,
+      "variants": 9,
+      "scene": "FIGURE on one knee pushing himself back up, armour plates cracked, one fist braced on the ground.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE staggering forward through a hail of hits, one arm raised to shield his black head, armour plates cracked, sparks bouncing off his shoulder, still advancing. Only one person in the picture.",
+          "hero": "commando"
+        },
+        {
+          "scene": "FIGURE on both knees slowly rising, one fist pressed into a crack in the ground, broken armour shards falling off him, his head lowered. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Second Breath",
+      "kind": "perk",
+      "branch": "Descent",
+      "seed": 2401,
+      "variants": 9,
+      "scene": "FIGURE seen from the side rising from a crouch to stand tall, his chest lifting with one deep breath, a ring of pressure bursting outward around his feet. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE on one knee with his head thrown back, taking one huge breath, a bright burst of breath rising from his black head, his hand pushing off the ground to get up. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "commando"
+        },
+        {
+          "scene": "FIGURE in mid-stride picking up speed again, chest forward, one long streak of exhaled breath flowing back from his black head, fresh speed lines starting behind him. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Danger Sense",
+      "kind": "perk",
+      "branch": "Dead Angle",
+      "seed": 2501,
+      "variants": 6,
+      "scene": "FIGURE seen from behind, his head snapping to the side, three short sharp alarm lines spiking out from his black head, his hand already reaching for the blade on his back. Only one person in the picture.",
+      "hero": "ninja"
+    },
+    {
+      "name": "Momentum Tap",
+      "kind": "perk",
+      "branch": "Flicker / Descent",
+      "seed": 2601,
+      "variants": 9,
+      "scene": "FIGURE running flat out, a curved arrow of motion looping around his legs, speed lines streaming behind.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE kicking off a wall with one foot in a powerful rebound, body stretched out, a spiral of speed lines curling away from the wall. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE launching from a sprint into a long forward leap, a small burst of sparks under his back foot, a long curved arc of motion tracing his path. Only one person in the picture.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Killing Rhythm",
+      "kind": "perk",
+      "branch": "Descent / Dead Angle",
+      "seed": 2701,
+      "variants": 9,
+      "scene": "FIGURE firing a pistol in rapid rhythm, three spent casings flying out in an arc, a sharp muzzle flash.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE moving in a fluid side step, firing a pistol held out sideways, three muzzle flashes along his path marking three shots in rhythm. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE firing a heavy pistol from the hip while walking steadily forward, spent casings flying out in a neat arc, a short pulse line like a heartbeat under him. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Hundred Steps",
+      "kind": "master",
+      "branch": "Flicker edge",
+      "seed": 3001,
+      "variants": 9,
+      "scene": "FIGURE lunging with a blade, many overlapping afterimages of him striking out in every direction at once.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE dashing through the picture in a zig-zag with a blade, thin broken-outline afterimages of him at each corner of the zig-zag, only the last one solid.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE frozen in a deep lunging slash, his katana trail splitting into dozens of thin straight lines radiating out from him. Only one person in the picture.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Zero",
+      "kind": "master",
+      "branch": "Descent edge",
+      "seed": 3101,
+      "variants": 9,
+      "scene": "FIGURE frozen in the middle of a leap through stopped time, glass shards and bullets hanging motionless in the air around him.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE frozen in a mid-air flip, upside down, katana drawn, raindrops and bullets hanging motionless around him. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE walking calmly forward through a frozen hail of bullets hanging in the air, one hand pushing a bullet aside. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Thousand Angles",
+      "kind": "master",
+      "branch": "Dead Angle edge",
+      "seed": 3201,
+      "variants": 9,
+      "scene": "FIGURE leaping sideways in mid-air aiming a pistol, surrounded by many ghost copies of himself aiming from every angle.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE spinning upside down in mid-air with a pistol in each hand firing outward in opposite directions, many thin straight shot lines radiating from him. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE leaping sideways in mid-air aiming a pistol, many thin straight aiming lines fanning out from his muzzle to every side. Only one person in the picture.",
+          "hero": "commando"
+        }
+      ]
+    },
+    {
+      "name": "Shadow Step dark",
+      "kind": "milestone",
+      "branch": "Flicker dark form",
+      "dark": true,
+      "seed": 4001,
+      "variants": 6,
+      "scene": "FIGURE alone, seen from the side, bursting out of a torn patch of black shadow in a low lunge, a short blade in reverse grip, half of his body still trailing behind him as dripping black smoke. Only one person in the picture.",
+      "hero": "ninja"
+    },
+    {
+      "name": "Flow State dark",
+      "kind": "milestone",
+      "branch": "Descent dark form",
+      "dark": true,
+      "seed": 4101,
+      "variants": 9,
+      "scene": "FIGURE spinning in an endless whirl of slash trails that never break, his body being pulled apart into the loops. Only one person in the picture.",
+      "hero": "ninja",
+      "alts": [
+        {
+          "scene": "FIGURE in a low sweeping slash, his katana trail looping around him again and again, dripping black ink. Only one person in the picture.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE leaping upside down, two blades drawing endless tangled slash loops that pull his body apart into ribbons. Only one person in the picture.",
+          "hero": "ninja"
+        }
+      ]
+    },
+    {
+      "name": "Crossfire Step dark",
+      "kind": "milestone",
+      "branch": "Dead Angle dark form",
+      "dark": true,
+      "seed": 4201,
+      "variants": 9,
+      "scene": "FIGURE stepping through a storm of crossing bullet streaks, his body split by glitch slices exactly where the bullets pass through him harmlessly, firing a pistol forward. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+      "hero": "commando",
+      "alts": [
+        {
+          "scene": "FIGURE in a low side step, half of him a shattered glitching afterimage, firing a pistol at a small target mark, bullet lines crossing in an X through the afterimage. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "ninja"
+        },
+        {
+          "scene": "FIGURE kneeling and firing a pistol, a web of crossing tracer lines all around him, his outline melting into dripping black ink. Only one person in the picture, with normal anatomy: two arms, two legs, one gun.",
+          "hero": "commando"
+        }
+      ]
+    }
+  ],
+  "styles": {
+    "stencil": {
+      "style_prefix": "A small game skill icon in a bold spray-paint STENCIL style, like the reference images: the figure is almost entirely solid black mass, cut out of the black background only by a few thick, chunky, rough-edged white shapes - light catching the top of the head, the shoulders, the arms, the weapon - and a thick broken white rim along one side of the body. Inside the black body, several big blocky white highlight shapes describe the muscles, armour plates and folds, like light from one side. No thin outlines, no line drawing, no small details, no hatching. Heads are smooth solid black shapes with no eyes and no face. Rough torn stencil edges, heavy, dark and brutal. A few thick white speed strokes. It must read clearly at 64 pixels. Do not copy the people or poses from the reference images, only their style. Scene:",
+      "refs": [
+        "liked/Hundred_Steps_3006.png"
+      ],
+      "ref_mp": 0.3
+    },
+    "stencil_mix": {
+      "style_prefix": "A small game skill icon in a bold spray-paint STENCIL style, like the reference images: the figure is almost entirely solid black mass, cut out of the black background only by a few thick, chunky, rough-edged white shapes - light catching the top of the head, the shoulders, the arms, the weapon - and a thick broken white rim along one side of the body. Inside the black body, several big blocky white highlight shapes describe the muscles, armour plates and folds, like light from one side. No thin outlines, no line drawing, no small details, no hatching. Heads are smooth solid black shapes with no eyes and no face. Rough torn stencil edges, heavy, dark and brutal. A few thick white speed strokes. It must read clearly at 64 pixels. Do not copy the people, weapons or poses from the reference images, only their style: the pose, the weapon and the action come only from the scene below. Scene:",
+      "base_refs": [
+        "COLLAGE+liked/Hundred_Steps_3006.png"
+      ]
+    },
+    "stencil_master": {
+      "style_prefix": "A small game skill icon in a bold spray-paint STENCIL style, like the reference images: the figure is almost entirely solid black mass, cut out of the black background only by a few thick, chunky, rough-edged white shapes - light catching the top of the head, the shoulders, the arms, the weapon - and a thick broken white rim along one side of the body. Inside the black body, several big blocky white highlight shapes describe the muscles, armour plates and folds, like light from one side. No thin outlines, no line drawing, no small details, no hatching. Heads are smooth solid black shapes with no eyes and no face. Rough torn stencil edges, heavy, dark and brutal. A few thick white speed strokes. It must read clearly at 64 pixels. Do not copy the people, weapons or poses from the reference images, only their style: the pose, the weapon and the action come only from the scene below. Scene:",
+      "base_refs": [
+        "COLLAGE:Reflexes_Central_Milestone_2.png,Reflexes_Central_Milestone_3.png,Reflexes_Central_Perk_1_2.png,Reflexes_Central_Perk_1_3.png,Reflexes_Central_Perk_2_2.png,Reflexes_Central_Perk_2_3.png,Reflexes_Central_Perk_2_4.png,Reflexes_Central_Perk_3_2.png,Reflexes_Inbetween_Left_3.png,Reflexes_Left_Milestone_1.png,Reflexes_Left_Milestone_2.png,Reflexes_Left_Perk_2_2.png,Reflexes_Left_Perk_3_1.png,Reflexes_Left_Perk_3_2.png,Reflexes_Left_Perk_3_4.png,Reflexes_Master_Perk_3.png"
+      ]
+    }
+  }
+}

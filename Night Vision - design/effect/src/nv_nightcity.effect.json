@@ -1,0 +1,873 @@
+{
+ "Header": {
+  "WolvenKitVersion": "9.1.1",
+  "WKitJsonVersion": "0.0.9",
+  "GameVersion": 2310,
+  "ExportedDateTime": "2026-12-13T13:24:29.8406852Z",
+  "DataType": "CR2W",
+  "ArchiveFileName": "base\\ngo\\night_vision\\nv_nightcity.effect"
+ },
+ "Data": {
+  "Version": 195,
+  "BuildVersion": 0,
+  "RootChunk": {
+   "$type": "worldEffect",
+   "cookingPlatform": "PLATFORM_PC",
+   "effectLoops": [
+    {
+     "$type": "effectLoopData",
+     "startTime": 0.35,
+     "endTime": 1.05
+    }
+   ],
+   "events": [
+    {
+     "HandleId": "0",
+     "Data": {
+      "$type": "effectTrackItemColorGradeV2",
+      "brightness": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "1",
+        "Data": {
+         "$type": "CEvaluatorFloatConst",
+         "value": 0.0
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "contrast": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "2",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 0.0
+           },
+           {
+            "Point": 0.09,
+            "Value": 0.27
+           },
+           {
+            "Point": 0.25,
+            "Value": 0.2
+           },
+           {
+            "Point": 0.75,
+            "Value": 0.2
+           },
+           {
+            "Point": 1.0,
+            "Value": 0.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "contrastPivot": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "3",
+        "Data": {
+         "$type": "CEvaluatorFloatConst",
+         "value": -0.2
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "gain": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "4",
+        "Data": {
+         "$type": "CEvaluatorVectorCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           },
+           {
+            "Point": 0.09,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.838,
+             "Y": 1.054,
+             "Z": 1.1350000000000002
+            }
+           },
+           {
+            "Point": 0.25,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.88,
+             "Y": 1.04,
+             "Z": 1.1
+            }
+           },
+           {
+            "Point": 0.75,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.88,
+             "Y": 1.04,
+             "Z": 1.1
+            }
+           },
+           {
+            "Point": 1.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           }
+          ]
+         },
+         "freeAxes": "FVA_Three",
+         "numberOfCurveSamples": 32,
+         "spill": 1
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "gamma": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "5",
+        "Data": {
+         "$type": "CEvaluatorVectorCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           },
+           {
+            "Point": 0.09,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           },
+           {
+            "Point": 0.25,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           },
+           {
+            "Point": 0.75,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           },
+           {
+            "Point": 1.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 1.0,
+             "Y": 1.0,
+             "Z": 1.0
+            }
+           }
+          ]
+         },
+         "freeAxes": "FVA_Three",
+         "numberOfCurveSamples": 32,
+         "spill": 1
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "highlight": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "6",
+        "Data": {
+         "$type": "CEvaluatorVectorCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.0,
+             "Y": 0.0,
+             "Z": 0.0
+            }
+           },
+           {
+            "Point": 0.09,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": -0.0405,
+             "Y": 0.0405,
+             "Z": 0.0675
+            }
+           },
+           {
+            "Point": 0.25,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": -0.03,
+             "Y": 0.03,
+             "Z": 0.05
+            }
+           },
+           {
+            "Point": 0.75,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": -0.03,
+             "Y": 0.03,
+             "Z": 0.05
+            }
+           },
+           {
+            "Point": 1.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.0,
+             "Y": 0.0,
+             "Z": 0.0
+            }
+           }
+          ]
+         },
+         "freeAxes": "FVA_Three",
+         "numberOfCurveSamples": 32,
+         "spill": 1
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "highRange": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "7",
+        "Data": {
+         "$type": "CEvaluatorFloatConst",
+         "value": 0.0
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "hue": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "8",
+        "Data": {
+         "$type": "CEvaluatorFloatConst",
+         "value": 0.0
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "lift": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "9",
+        "Data": {
+         "$type": "CEvaluatorVectorConst",
+         "freeAxes": "FVA_Three",
+         "spill": 1,
+         "value": {
+          "$type": "Vector4",
+          "W": 0.0,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+         }
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "lowRange": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "10",
+        "Data": {
+         "$type": "CEvaluatorFloatConst",
+         "value": 0.0
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "midtone": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "11",
+        "Data": {
+         "$type": "CEvaluatorVectorCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.0,
+             "Y": 0.0,
+             "Z": 0.0
+            }
+           },
+           {
+            "Point": 0.09,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": -0.013500000000000002,
+             "Y": 0.02025,
+             "Z": 0.027000000000000003
+            }
+           },
+           {
+            "Point": 0.25,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": -0.01,
+             "Y": 0.015,
+             "Z": 0.02
+            }
+           },
+           {
+            "Point": 0.75,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": -0.01,
+             "Y": 0.015,
+             "Z": 0.02
+            }
+           },
+           {
+            "Point": 1.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.0,
+             "Y": 0.0,
+             "Z": 0.0
+            }
+           }
+          ]
+         },
+         "freeAxes": "FVA_Three",
+         "numberOfCurveSamples": 32,
+         "spill": 1
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "offset": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "12",
+        "Data": {
+         "$type": "CEvaluatorVectorConst",
+         "freeAxes": "FVA_Three",
+         "spill": 1,
+         "value": {
+          "$type": "Vector4",
+          "W": 0.0,
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+         }
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "ruid": "478721352191566999",
+      "saturation": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "13",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 0.0
+           },
+           {
+            "Point": 0.09,
+            "Value": -1.0125000000000002
+           },
+           {
+            "Point": 0.25,
+            "Value": -0.75
+           },
+           {
+            "Point": 0.75,
+            "Value": -0.75
+           },
+           {
+            "Point": 1.0,
+            "Value": 0.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "shadow": {
+       "$type": "effectEffectParameterEvaluatorVector",
+       "evaluator": {
+        "HandleId": "14",
+        "Data": {
+         "$type": "CEvaluatorVectorCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.0,
+             "Y": 0.0,
+             "Z": 0.0
+            }
+           },
+           {
+            "Point": 0.09,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.10800000000000001,
+             "Y": -0.027000000000000003,
+             "Z": -0.013500000000000002
+            }
+           },
+           {
+            "Point": 0.25,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.08,
+             "Y": -0.02,
+             "Z": -0.01
+            }
+           },
+           {
+            "Point": 0.75,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.08,
+             "Y": -0.02,
+             "Z": -0.01
+            }
+           },
+           {
+            "Point": 1.0,
+            "Value": {
+             "$type": "Vector4",
+             "W": 0.0,
+             "X": 0.0,
+             "Y": 0.0,
+             "Z": 0.0
+            }
+           }
+          ]
+         },
+         "freeAxes": "FVA_Three",
+         "numberOfCurveSamples": 32,
+         "spill": 1
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "timeBegin": 0.0,
+      "timeDuration": 1.4
+     }
+    },
+    {
+     "HandleId": "15",
+     "Data": {
+      "$type": "effectTrackItemChromaticAberration",
+      "chromaticAberrationExp": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "16",
+        "Data": {
+         "$type": "CEvaluatorFloatConst",
+         "value": 2.0
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "chromaticAberrationOffset": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "17",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 0.0
+           },
+           {
+            "Point": 0.05,
+            "Value": 6.0
+           },
+           {
+            "Point": 0.25,
+            "Value": 0.6
+           },
+           {
+            "Point": 0.75,
+            "Value": 0.6
+           },
+           {
+            "Point": 0.85,
+            "Value": 4.0
+           },
+           {
+            "Point": 1.0,
+            "Value": 0.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "override": 0,
+      "ruid": "637869391776468271",
+      "timeBegin": 0.0,
+      "timeDuration": 1.4
+     }
+    },
+    {
+     "HandleId": "18",
+     "Data": {
+      "$type": "effectTrackItemVignette",
+      "color": {
+       "$type": "effectEffectParameterEvaluatorColor",
+       "evaluator": {
+        "HandleId": "19",
+        "Data": {
+         "$type": "CEvaluatorColorConst",
+         "value": {
+          "$type": "Color",
+          "Alpha": 255,
+          "Blue": 0,
+          "Green": 0,
+          "Red": 0
+         }
+        }
+       },
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "overrideColor": 0,
+      "overrideRadiusAndExp": 0,
+      "ruid": "669582098097402520",
+      "timeBegin": 0.0,
+      "timeDuration": 1.4,
+      "vignetteExp": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "20",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 0.0
+           },
+           {
+            "Point": 0.09,
+            "Value": 5.4
+           },
+           {
+            "Point": 0.25,
+            "Value": 4.0
+           },
+           {
+            "Point": 0.75,
+            "Value": 4.0
+           },
+           {
+            "Point": 1.0,
+            "Value": 0.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      },
+      "vignetteRadius": {
+       "$type": "effectEffectParameterEvaluatorFloat",
+       "evaluator": {
+        "HandleId": "21",
+        "Data": {
+         "$type": "CEvaluatorFloatCurve",
+         "curves": {
+          "InterpolationType": "Linear",
+          "LinkType": "ESLT_Normal",
+          "Elements": [
+           {
+            "Point": 0.0,
+            "Value": 0.0
+           },
+           {
+            "Point": 0.09,
+            "Value": 0.081
+           },
+           {
+            "Point": 0.25,
+            "Value": 0.06
+           },
+           {
+            "Point": 0.75,
+            "Value": 0.06
+           },
+           {
+            "Point": 1.0,
+            "Value": 0.0
+           }
+          ]
+         },
+         "numberOfCurveSamples": 32
+        }
+       },
+       "inputParameterIsPostMultiplier": 0,
+       "inputParameterOverride": {
+        "$type": "CName",
+        "$storage": "string",
+        "$value": "None"
+       }
+      }
+     }
+    },
+    {
+     "HandleId": "22",
+     "Data": {
+      "$type": "effectTrackItemLoopMarker",
+      "ruid": "865150987301306526",
+      "timeBegin": 0.35,
+      "timeDuration": 0.7000000000000001
+     }
+    }
+   ],
+   "inputParameterNames": [],
+   "length": 1.4,
+   "name": {
+    "$type": "CName",
+    "$storage": "string",
+    "$value": "None"
+   },
+   "trackRoot": {
+    "HandleId": "23",
+    "Data": {
+     "$type": "effectTrackGroup",
+     "componentName": {
+      "$type": "CName",
+      "$storage": "string",
+      "$value": "None"
+     },
+     "tracks": [
+      {
+       "HandleId": "24",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "0"
+         }
+        ]
+       }
+      },
+      {
+       "HandleId": "25",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "15"
+         }
+        ]
+       }
+      },
+      {
+       "HandleId": "26",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "18"
+         }
+        ]
+       }
+      },
+      {
+       "HandleId": "27",
+       "Data": {
+        "$type": "effectTrack",
+        "items": [
+         {
+          "HandleRefId": "22"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  "EmbeddedFiles": []
+ }
+}

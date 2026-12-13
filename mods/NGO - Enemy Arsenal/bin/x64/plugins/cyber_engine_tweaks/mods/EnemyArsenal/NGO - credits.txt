@@ -1,0 +1,4 @@
+NGO - Enemy Arsenal
+===================
+
+weapons.json lists record names of weapons added by other weapon mods (read from their TweakXL files); none of their files are included. A weapon that is not installed is simply not used.

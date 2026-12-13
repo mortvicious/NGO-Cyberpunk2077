@@ -1,0 +1,4 @@
+NGO - Sprint FX
+===============
+
+Screen effects for V's sprint and Chrome Stride's burst. Uses the game's own effect files (not shipped). Chrome Stride and Running Man are read, not edited.

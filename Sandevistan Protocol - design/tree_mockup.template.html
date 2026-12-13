@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandevistan Protocol - perk tree (look)</title>
+<!-- Written from tree_mockup.template.html by make_tree_mockup.py: the icons and the game's own perk-screen shapes are
+     embedded. The same layout, colours and rules are in the game script SandevistanProtocol\UI\*.reds. -->
+<style>
+:root{
+  --void:#030504; --deep:#08100a; --panel:rgba(6,12,8,.82);
+  --acc:#9fd36a;      /* toxic green, the main ink */
+  --acc2:#d2f59a;     /* bought / lit */
+  --dim:#3f5a38;      /* locked lines */
+  --mute:#6f8a63;     /* secondary text */
+  --bile:#c9cf63;     /* warnings, Phase */
+  --rot:#9a6bb0;      /* the dark: Distortion, dark forms (used sparingly) */
+  --line:rgba(159,211,106,.16);
+  --phase:0; --dist:0; --od:0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{font-family:"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;color:var(--acc);
+  display:flex;align-items:center;justify-content:center;user-select:none}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;
+  background:
+    radial-gradient(1200px 700px at 46% 52%, rgba(40,70,32,.22), transparent 70%),
+    radial-gradient(900px 500px at 50% 110%, rgba(90,60,110,calc(.05 + var(--dist)*.06)), transparent 70%),
+    linear-gradient(#040805,#020302);
+  overflow:hidden}
+/* faint blueprint grid, scanlines, grain, vignette */
+#grid{position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:96px 96px;mask-image:radial-gradient(closest-side at 46% 50%,#000 40%,transparent 100%)}
+#scan{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.35;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+#grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;animation:grain 1.2s steps(6) infinite;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#vig{position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 calc(220px + var(--phase)*90px) calc(40px + var(--phase)*50px) rgba(0,0,0,.92),
+             inset 0 0 calc(var(--phase)*160px) calc(var(--phase)*14px) rgba(120,150,40,calc(var(--phase)*.05));
+  animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.82}}
+
+/* the game's white shapes, tinted like ink widgets */
+.ink{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background:currentColor;pointer-events:none}
+
+/* header */
+#head{position:absolute;left:64px;top:34px}
+#head .fluff{font-size:13px;letter-spacing:.32em;color:var(--mute)}
+#head h1{margin:2px 0 0;font-weight:600;font-size:54px;letter-spacing:.06em;line-height:1;color:var(--acc2);
+  text-shadow:calc(var(--dist)*1.5px) 0 rgba(154,107,176,.55),calc(var(--dist)*-1.2px) 0 rgba(60,120,40,.5),0 0 18px rgba(159,211,106,.25)}
+#head .model{margin-top:6px;font-size:17px;letter-spacing:.18em;color:var(--acc)}
+#head .model b{color:var(--acc2);font-weight:600}
+#head .rule{position:absolute;left:0;top:118px;width:560px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+#head .code{position:absolute;left:0;top:124px;font-size:11px;letter-spacing:.3em;color:var(--dim)}
+
+#points{position:absolute;right:64px;top:40px;display:flex;gap:34px;align-items:flex-end}
+.stat{text-align:right}
+.stat .v{font-size:44px;font-weight:600;color:var(--acc2);line-height:1}
+.stat .k{font-size:12px;letter-spacing:.3em;color:var(--mute);margin-top:4px}
+.stat.ins .v{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.stat.ins .ico{position:relative;width:36px;height:30px;color:var(--acc)}
+.stat.deep .v{color:var(--rot);text-shadow:0 0 14px rgba(154,107,176,.4)}
+
+/* depth gauge, left */
+#gauge{position:absolute;left:70px;top:190px;width:80px;height:700px}
+#gauge .track{position:absolute;left:38px;top:0;bottom:0;width:2px;background:linear-gradient(var(--rot),var(--dim) 40%,var(--dim))}
+#gauge .tick{position:absolute;left:30px;width:18px;height:1px;background:var(--dim)}
+#gauge .tick.pt{left:24px;width:30px;background:var(--acc)}
+#gauge .lab{position:absolute;left:58px;transform:translateY(-50%);font-size:13px;letter-spacing:.12em;color:var(--mute);white-space:nowrap}
+#gauge .lab.pt{color:var(--acc)}
+#gauge .lab.deep{color:var(--rot)}
+#gauge .arrow{position:absolute;left:4px;width:22px;height:30px;transform:translateY(-50%) rotate(-90deg);color:var(--rot);transition:top .5s cubic-bezier(.2,.8,.2,1)}
+#gauge .now{position:absolute;left:30px;width:20px;height:3px;background:var(--acc2);box-shadow:0 0 8px var(--acc);transition:top .15s linear}
+#gauge .title{position:absolute;left:0;top:calc(100% + 14px);font-size:12px;letter-spacing:.32em;color:var(--mute);white-space:nowrap}
+
+/* tiers */
+.tier{position:absolute;left:190px;width:1210px;height:1px;background:linear-gradient(90deg,var(--line),transparent 90%)}
+.tier .tl{position:absolute;left:0;top:6px;font-size:13px;letter-spacing:.24em;color:var(--mute);white-space:nowrap}
+.tier .tl b{color:var(--acc);font-weight:600}
+.tier.locked .tl,.tier.locked .tl b{color:var(--dim)}
+.tier.locked .tl::after{content:"  //  SEALED";color:var(--dim)}
+
+/* wires */
+svg#wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
+#wires line{stroke:var(--dim);stroke-width:1.5}
+#wires line.half{stroke:var(--acc);opacity:.55}
+#wires line.lit{stroke:var(--acc2);stroke-width:2.2;filter:drop-shadow(0 0 4px var(--acc))}
+
+/* nodes */
+.node{position:absolute;transform:translate(-50%,-50%);cursor:pointer;color:var(--acc)}
+.node .ink.glow{opacity:0;transition:opacity .25s}
+.node .ink.obg{color:#000;opacity:.55}
+.node .ink.ibg{opacity:0;transition:opacity .2s}
+.node .ink.ofg{opacity:.75}
+.node .ink.ifg{opacity:.35}
+.node .ink.hov{opacity:0;color:var(--acc2)}
+.node .ink.icon{opacity:.85;transition:opacity .2s,transform .2s}
+.node .ghost{opacity:0}
+.node .lock{opacity:0}
+.node .lv{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+.node .lv i{display:block;width:10px;height:5px;background:var(--dim);clip-path:polygon(0 0,100% 0,100% 100%,25% 100%,0 40%)}
+.node .lv i.on{background:var(--acc2);box-shadow:0 0 6px var(--acc)}
+.node .nm{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+
+.node.locked{color:var(--dim)}
+.node.locked .ink.icon{opacity:.28}
+.node.locked .lock{opacity:.8;color:var(--dim)}
+.node.avail .ink.glow{opacity:.35;animation:pulse 2.6s ease-in-out infinite}
+.node.avail .ink.ofg{opacity:1}
+.node.bought{color:var(--acc2)}
+.node.bought .ink.ibg{opacity:.16}
+.node.bought .ink.ofg{opacity:1}
+.node.bought .ink.icon{opacity:1;filter:drop-shadow(0 0 6px rgba(159,211,106,.6))}
+.node.bought .nm{color:var(--acc)}
+.node.full .ink.glow{opacity:.55}
+.node:hover .ink.hov{opacity:.9}
+.node:hover .ink.icon{transform:scale(1.04)}
+.node:hover .ghost{animation:ghost .9s ease-out infinite}
+@keyframes pulse{50%{opacity:.08}}
+@keyframes ghost{0%{opacity:.5;transform:translateX(0)}100%{opacity:0;transform:translateX(-26px)}}
+
+/* hidden nodes: present, unread */
+.node.hidden .ink.icon,.node.hidden .lv,.node.hidden .lock{display:none}
+.node.hidden .nm{color:var(--dim)}
+.node.hidden .q{display:block}
+.node .q{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:40px;color:var(--dim);
+  text-align:center;animation:flick 3.7s steps(1) infinite}
+.node.hidden .q{display:flex}
+@keyframes flick{0%,91%,96%{opacity:.6;transform:none}92%{opacity:.15;transform:translateX(3px)}94%{opacity:.9;transform:translateX(-2px)}}
+
+/* dark forms: the Relic tree's filled cells, wrong colour, unsteady */
+.node.dark{color:var(--rot)}
+.node.dark .ink.icon{animation:darkjit 2.9s steps(1) infinite;filter:drop-shadow(0 0 8px rgba(154,107,176,.7))}
+.node.dark .ink.glow{opacity:.45;color:var(--rot)}
+@keyframes darkjit{0%,86%{transform:none;opacity:1}87%{transform:translate(2px,-1px);opacity:.7}89%{transform:translate(-3px,1px)}91%{transform:none;opacity:1}}
+
+.ripple{position:absolute;border:2px solid var(--acc2);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:rip .6s ease-out forwards}
+@keyframes rip{from{width:40px;height:40px;opacity:.9}to{width:260px;height:260px;opacity:0}}
+
+/* right panel: the perk under the cursor */
+#info{position:absolute;left:1440px;top:170px;width:420px;min-height:520px;padding:26px 28px 24px;background:var(--panel);
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));border-left:2px solid var(--acc)}
+#info::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(159,211,106,.06),transparent 30%)}
+#info .br{font-size:12px;letter-spacing:.3em;color:var(--mute)}
+#info h2{margin:6px 0 4px;font-size:34px;font-weight:600;letter-spacing:.04em;color:var(--acc2);text-transform:uppercase}
+#info .lvrow{display:flex;gap:6px;margin:4px 0 14px}
+#info .lvrow i{display:block;width:26px;height:8px;background:var(--dim);clip-path:polygon(0 0,100% 0,100% 100%,20% 100%,0 50%)}
+#info .lvrow i.on{background:var(--acc2)}
+#info p{margin:0 0 14px;font-size:18px;line-height:1.38;color:#cfe8b8}
+#info .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:15px;margin-top:6px}
+#info .kv .k{letter-spacing:.2em;color:var(--mute);font-size:12px;padding-top:2px}
+#info .kv .v{color:var(--acc)}
+#info .kv .v.bad{color:var(--bile)}
+#info .darkf{margin-top:16px;padding:10px 12px;border:1px solid rgba(154,107,176,.45);color:#d6bfe3;font-size:15px;line-height:1.35;background:rgba(60,30,70,.18)}
+#info .darkf b{display:block;font-size:11px;letter-spacing:.32em;color:var(--rot);margin-bottom:4px}
+#info .darkf.sealed{color:var(--dim);border-color:var(--dim);background:none}
+#info .darkf.sealed b{color:var(--dim)}
+#info .hint{position:absolute;left:28px;bottom:20px;font-size:12px;letter-spacing:.22em;color:var(--mute)}
+#info .hint kbd{font-family:inherit;color:var(--acc);border:1px solid var(--dim);padding:1px 6px;margin-right:6px}
+
+/* meters, bottom */
+#meters{position:absolute;left:190px;right:60px;bottom:34px;height:92px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.meter .mt{display:flex;justify-content:space-between;align-items:baseline}
+.meter .mt span{font-size:13px;letter-spacing:.34em;color:var(--mute)}
+.meter .mt b{font-size:30px;font-weight:600;color:var(--acc2)}
+.meter .bar{position:relative;height:16px;margin-top:6px;background:rgba(159,211,106,.07)}
+.meter .bar::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--dim)}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(159,211,106,.35),var(--acc));box-shadow:0 0 12px rgba(159,211,106,.35);transition:width .15s linear}
+.meter .mk{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--acc)}
+.meter .mk.safe{background:var(--bile)}
+.meter .mk.pt{background:var(--rot)}
+.meter .ml{position:absolute;top:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.meter .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;height:16px;margin-top:6px}
+.meter .seg i{position:relative;display:block;background:rgba(159,211,106,.07);overflow:hidden}
+.meter .seg i u{position:absolute;left:0;top:0;bottom:0;background:var(--bile)}
+.meter.dist .seg i u{background:var(--rot)}
+.meter .sub{margin-top:8px;font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.meter.hot .fill{background:linear-gradient(90deg,rgba(201,207,99,.4),var(--bile))}
+.meter.deep .fill{background:linear-gradient(90deg,rgba(154,107,176,.4),var(--rot));box-shadow:0 0 16px rgba(154,107,176,.5)}
+
+/* debug strip */
+#debug{position:absolute;left:1440px;top:716px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;width:420px;
+  padding:8px 12px;border:1px dashed rgba(201,207,99,.35);font-size:12px;letter-spacing:.16em;color:var(--bile)}
+#debug b{letter-spacing:.3em}
+#debug button{font:inherit;letter-spacing:.16em;color:var(--bile);background:none;border:1px solid rgba(201,207,99,.4);padding:3px 8px;cursor:pointer}
+#debug button.on{background:rgba(201,207,99,.16);color:#f2f5b0}
+#debug label{display:flex;align-items:center;gap:6px}
+#debug input[type=range]{width:110px;accent-color:#c9cf63}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <div id="head">
+    <div class="fluff">REFLEXES // KIROSHI-SIDE OS // 0x5A-DESCENT</div>
+    <h1>SANDEVISTAN PROTOCOL</h1>
+    <div class="model">MODEL <b id="model">MILITECH APOGEE</b> · <span id="job">ZERO - THE DEEPEST SLOW</span></div>
+    <div class="rule"></div><div class="code">FLUCTUATION INDEX · DEPTH IS PAID FOR · THERE IS NO BOTTOM</div>
+  </div>
+  <div id="points">
+    <div class="stat"><div class="v" id="refl">20</div><div class="k">REFLEXES</div></div>
+    <div class="stat deep"><div class="v" id="deepest">II</div><div class="k">DEEPEST POINT</div></div>
+    <div class="stat ins"><div class="v"><span class="ico"></span><span id="insight">6</span></div><div class="k">INSIGHT</div></div>
+  </div>
+  <div id="debug"></div>
+  <div id="gauge"></div>
+  <div id="tiers"></div>
+  <svg id="wires"></svg>
+  <div id="nodes"></div>
+  <div id="info"></div>
+  <div id="meters"></div>
+  <div id="vig"></div><div id="scan"></div><div id="grain"></div>
+</div>
+<script>
+const A = "__ASSETS__";   // filled by make_tree_mockup.py: {name: data-url}
+
+// ---- the tree (same numbers as the doc and the game script) ----
+const ROW = {1: 830, 2: 625, 3: 420, 4: 215};          // tier -> y (4 = edge)
+const TIER = [null,
+  {refl: 4, point: 0, label: "TIER 1", need: "REFLEXES 4"},
+  {refl: 9, point: 1, label: "TIER 2", need: "REFLEXES 9 · POINT I"},
+  {refl: 15, point: 2, label: "TIER 3", need: "REFLEXES 15 · POINT II"},
+  {refl: 20, point: 3, label: "EDGE", need: "REFLEXES 20 · POINT III"}];
+const BR = {F: "FLICKER // MOVEMENT", D: "DESCENT // DEPTH AND THE BODY", G: "DEAD ANGLE // GUNS", X: "BETWEEN BRANCHES"};
+// id, branch, tier, kind, x, levels, icon, what it does, Overdrive / limits, dark form, needs
+const P = [
+ ["afterstep","F",1,"m",430,2,"Afterstep","Dodge inside the Sandevistan becomes a 6 m dash. Level 2: 8 m, three in a row.","Overdrive +5 a dash",null,[]],
+ ["slipstream","F",1,"p",305,1,"Slipstream","Fast sideways movement makes shots miss. Chromed enemies keep up.","Passive, grows with Overdrive",null,["afterstep"]],
+ ["closing","F",2,"m",430,2,"Closing_Distance","Quick melee lunges up to 12 m to the enemy under the crosshair. Level 2: 20 m.","Overdrive +8 · outside the Sandevistan +16",null,["afterstep"]],
+ ["slide","F",2,"p",305,1,"Slide_Burst","A slide started inside the Sandevistan opens 0.5 s of very deep slow.","Overdrive +6",null,["closing"]],
+ ["shadow","F",3,"m",430,2,"Shadow_Step","Tag 2 enemies (level 2: 3), blink behind each: finisher, point-blank shot or knockdown.","Overdrive +15 a target","No limit to the tags past a Fluctuation Point.",["closing"]],
+ ["hundred","F",4,"M",430,1,"Hundred_Steps","Strike every enemy in view within 25 m in near-frozen time. A come-down follows.","Only past a point · once per game day",null,["shadow"]],
+ ["breath","D",1,"m",800,3,"Breath_Control","Overdrive rises 10 / 20 / 30 % slower.","Passive",null,[]],
+ ["steady","D",1,"p",675,1,"Steady_Hands","No tremor from Phase I and II.","Passive",null,["breath"]],
+ ["letgo","D",2,"m",800,1,"Let_Go","Pass Fluctuation Point I. Without it the Sandevistan lets go of V there.","Deeper points need Distortion",null,["breath"]],
+ ["grit","D",2,"p",925,1,"Grit","Phase effects one degree milder; come-downs 30 % shorter.","Passive",null,["letgo"]],
+ ["flow","D",3,"m",800,2,"Flow_State","Kills less than 1.5 s apart chain: Overdrive lower, slow deeper. A broken chain spikes it. Level 2: 2 s.","Chain window 1.5 / 2 s","The chain never breaks - each link adds Distortion.",["letgo"]],
+ ["second","D",3,"p",675,1,"Second_Breath","Once a fight a come-down is skipped: 2 s more at depth.","Once per fight",null,["flow"]],
+ ["zero","D",4,"M",800,1,"Zero","The world almost stops for 2 real seconds. Then V is pushed to the next point.","Only past a point · once per game day",null,["flow"]],
+ ["preaim","G",1,"m",1170,2,"Pre-aim","Starting the Sandevistan snaps the aim to the nearest head within 10 deg. Level 2: every kill snaps to the next.","Overdrive +4 a snap",null,[]],
+ ["anglelock","G",2,"m",1170,2,"Angle_Lock","Lock a target and blink through 3 angles (level 2: 4) - side, high, behind, low - camera on its head. She aims and fires.","Overdrive +10 an angle",null,["preaim"]],
+ ["danger","G",2,"p",1295,1,"Danger_Sense","Enemies about to shoot V glint first.","Inside the Sandevistan",null,["anglelock"]],
+ ["crossfire","G",3,"m",1170,1,"Crossfire_Step","A kill in Angle Lock carries the lock to the next enemy, up to 3.","Overdrive +12 a jump","The lock jumps to enemies she cannot see.",["anglelock"]],
+ ["thousand","G",4,"M",1170,1,"Thousand_Angles","Every enemy in view locked; angles cycled across all of them. She pulls the trigger.","Only past a point · once per 6 game hours",null,["crossfire"]],
+ ["momentum","X",2,"p",615,1,"Momentum_Tap","Overdrive falls while V moves fast inside the Sandevistan; standing still raises it twice as fast.","Flicker - Descent",null,["closing","letgo"]],
+ ["rhythm","X",3,"p",985,1,"Killing_Rhythm","Each headshot inside the Sandevistan: Overdrive -5. Three in a row: the next Angle Lock is free.","Descent - Dead Angle",null,["flow","crossfire"]],
+].map(r => ({id:r[0],br:r[1],tier:r[2],kind:r[3],x:r[4],y:ROW[r[2]],levels:r[5],icon:r[6],name:r[6].replace(/_/g," "),
+             what:r[7],cost:r[8],dark:r[9],needs:r[10]}));
+const BY = Object.fromEntries(P.map(p => [p.id, p]));
+const SIZE = {m: {o: 112, i: 88}, p: {o: 67, oh: 71, i: 62, ih: 58}, M: {o: 158, i: 121}};
+const POINTS = [80, 100, 140, 200, 290, 425];          // safe limit, then I, II, III, IV, V
+const ROMAN = ["0","I","II","III","IV","V","VI"];
+const MODELS = [["MILITECH APOGEE","ZERO - THE DEEPEST SLOW"],["ZETATECH","SPEEDWARE - V FAST, WORLD LESS SLOW"],["DYNALAR","MOMENTUM - SLOW FOLLOWS HER SPEED"],
+                ["QIANT WARP DANCER","BLINK - SHORT, VERY DEEP"],["MILITECH FALCON","HUNTER - LONG, SHALLOW, DEEP IN SIGHTS"]];
+
+// ---- state (debug switches are what the game screen has under Settings -> Mods -> Sandevistan Protocol -> Debug) ----
+const S = {lv: {}, insight: 6, refl: 20, deepest: 2, od: 0, phase: 0, dist: 0, reveal: false, unlock: false, model: 0};
+S.lv.afterstep = 1; S.lv.breath = 2; S.lv.letgo = 1; S.lv.preaim = 1; S.lv.closing = 1;
+
+const $ = s => document.querySelector(s);
+const ink = (name, cls, w, h, extra) =>
+  `<span class="ink ${cls}" style="width:${w}px;height:${h}px;left:50%;top:50%;margin:${-h/2}px 0 0 ${-w/2}px;` +
+  `-webkit-mask-image:url(${A[name]});mask-image:url(${A[name]});${extra||""}"></span>`;
+
+function visible(p){                          // hidden nodes: edges until Point III was touched
+  if (S.reveal) return true;
+  return p.tier < 4 || S.deepest >= 3;
+}
+function why(p){                              // null when it can be learnt now (one more level)
+  const lv = S.lv[p.id] || 0;
+  if (lv >= p.levels) return "LEARNT";
+  if (!S.unlock){
+    const t = TIER[p.tier];
+    if (S.refl < t.refl) return "NEEDS REFLEXES " + t.refl;
+    if (S.deepest < t.point) return "NEEDS POINT " + ROMAN[t.point] + " TOUCHED";
+    const miss = p.needs.filter(n => !(S.lv[n] > 0));
+    if (miss.length) return "NEEDS " + miss.map(n => BY[n].name.toUpperCase()).join(" + ");
+  }
+  if (S.insight < cost(p)) return "NOT ENOUGH INSIGHT";
+  return null;
+}
+const cost = p => p.kind === "M" ? 3 : 1;
+const darkOn = p => p.dark && (S.lv[p.id] || 0) > 0 && S.dist >= 2;
+
+function build(){
+  // gauge: 0 .. 460 of Overdrive, Fluctuation Points marked, deepest point arrow, live Overdrive
+  const H = 700, top = v => H - v / 460 * H;
+  let g = `<div class="title">DEPTH</div><div class="track"></div>`;
+  for (let v = 0; v <= 460; v += 20) g += `<div class="tick" style="top:${top(v)}px"></div>`;
+  g += `<div class="tick pt" style="top:${top(80)}px;background:var(--bile)"></div><div class="lab" style="top:${top(80)}px;color:var(--bile)">80 SAFE</div>`;
+  POINTS.slice(1).forEach((v, i) => g += `<div class="tick pt" style="top:${top(v)}px"></div>` +
+     `<div class="lab pt ${i + 1 > 3 ? "deep" : ""}" style="top:${top(v)}px">${ROMAN[i + 1]} · ${v}</div>`);
+  g += `<div class="arrow" id="garrow">${ink("gauge_arrow", "", 16, 23, "position:relative;display:block")}</div><div class="now" id="gnow"></div>`;
+  $("#gauge").innerHTML = g;
+  $(".stat.ins .ico").innerHTML = ink("ico_points_spy", "", 36, 30);
+
+  // nodes
+  $("#nodes").innerHTML = P.map(p => {
+    const s = SIZE[p.kind], oh = s.oh || s.o, ih = s.ih || s.i;
+    const sh = p.kind === "m" ? ["milestone_cell_outer_bg","milestone_cell_outer_fg","milestone_cell_inner_bg","milestone_cell_inner_fg","milestone_cell_glow","hover_milestone_cell_inner_fg_14"]
+             : p.kind === "M" ? ["master_cell_outer_bg","master_cell_outer_fg","master_cell_inner_bg","master_cell_inner_fg","master_cell_glow","hover_master_cell_inner_fg_14"]
+             : ["Perk_Cell_outer_bg","Perk_Cell_outer_fg","Perk_Cell_inner_bg","Perk_Cell_inner_fg","cell_glow","hover_spy_cell_inner_fg_14"];
+    const gw = p.kind === "p" ? 145 : p.kind === "m" ? 300 : 280;
+    return `<div class="node" id="n_${p.id}" data-id="${p.id}" style="left:${p.x}px;top:${p.y}px;width:${s.o}px;height:${oh}px">` +
+      ink(sh[4], "glow", gw, gw) + ink(sh[0], "obg", s.o, oh) + ink(sh[2], "ibg", s.i, ih) + ink(sh[1], "ofg", s.o, oh) + ink(sh[3], "ifg", s.i, ih) +
+      ink(sh[5], "hov", s.i, ih) +
+      `<span class="ghost">${ink(p.icon, "icon", s.i, ih, "opacity:.35")}</span>` +
+      ink(p.icon, "icon", s.i, ih) + `<span class="lock">${ink("ico_lock", "", 18, 24, "top:auto;bottom:-6px;margin-top:0")}</span>` +
+      `<span class="q">?</span>` +
+      `<span class="lv" style="top:${oh + 6}px"></span><span class="nm" style="top:${oh + 18}px">${p.name}</span></div>`;
+  }).join("");
+  document.querySelectorAll(".node").forEach(el => {
+    el.onmouseenter = () => info(BY[el.dataset.id]);
+    el.onclick = () => learn(BY[el.dataset.id], el);
+    el.oncontextmenu = e => { e.preventDefault(); forget(BY[el.dataset.id]); };
+  });
+
+  // wires (all straight, like the game's)
+  const W = [["afterstep","slipstream"],["afterstep","closing"],["closing","slide"],["closing","shadow"],["shadow","hundred"],
+             ["breath","steady"],["breath","letgo"],["letgo","grit"],["letgo","flow"],["flow","second"],["flow","zero"],
+             ["preaim","anglelock"],["anglelock","danger"],["anglelock","crossfire"],["crossfire","thousand"],
+             ["closing","momentum"],["momentum","letgo"],["flow","rhythm"],["rhythm","crossfire"]];
+  $("#wires").innerHTML = W.map(([a, b]) => `<line data-a="${a}" data-b="${b}" x1="${BY[a].x}" y1="${BY[a].y}" x2="${BY[b].x}" y2="${BY[b].y}"/>`).join("");
+
+  // meters
+  $("#meters").innerHTML =
+    `<div class="meter od" id="m_od"><div class="mt"><span>OVERDRIVE</span><b id="v_od">0</b></div><div class="bar"><div class="fill" id="f_od"></div>` +
+    POINTS.map((v, i) => `<div class="mk ${i ? "pt" : "safe"}" style="left:${v / 460 * 100}%"></div><div class="ml" style="left:${v / 460 * 100}%">${i ? ROMAN[i] : "80"}</div>`).join("") +
+    `</div></div>` +
+    `<div class="meter ph"><div class="mt"><span>PHASE</span><b id="v_ph">0</b></div><div class="seg" id="s_ph"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><div class="sub" id="t_ph">CLEAR</div></div>` +
+    `<div class="meter dist"><div class="mt"><span>DISTORTION</span><b id="v_di">0</b></div><div class="seg" id="s_di"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><div class="sub" id="t_di">CLEAN 0 / 10 DAYS</div></div>`;
+
+  // debug strip
+  $("#debug").innerHTML = `<b>DEBUG</b>` +
+    `<button id="d_reveal">REVEAL ALL</button><button id="d_unlock">UNLOCK ALL</button><button id="d_ins">+5 INSIGHT</button><button id="d_reset">FORGET ALL</button>` +
+    `<label>REFLEXES <input type="range" id="r_refl" min="1" max="20" value="20"></label>` +
+    `<label>DEEPEST <input type="range" id="r_deep" min="0" max="5" value="2"></label>` +
+    `<label>OVERDRIVE <input type="range" id="r_od" min="0" max="460" value="0"></label>` +
+    `<label>PHASE <input type="range" id="r_ph" min="0" max="4" step=".05" value="0"></label>` +
+    `<label>DISTORTION <input type="range" id="r_di" min="0" max="4" step=".05" value="0"></label>` +
+    `<button id="d_model">MODEL</button><button id="d_burn">RUN IT</button>`;
+  $("#d_reveal").onclick = () => { S.reveal = !S.reveal; draw(); };
+  $("#d_unlock").onclick = () => { S.unlock = !S.unlock; draw(); };
+  $("#d_ins").onclick = () => { S.insight += 5; draw(); };
+  $("#d_reset").onclick = () => { for (const k in S.lv) S.insight += (S.lv[k] || 0) * cost(BY[k]); S.lv = {}; draw(); };
+  $("#d_model").onclick = () => { S.model = (S.model + 1) % MODELS.length; draw(); };
+  $("#d_burn").onclick = burn;
+  const slide = (id, key, num) => $(id).oninput = e => { S[key] = num(e.target.value); draw(); };
+  slide("#r_refl", "refl", Number); slide("#r_deep", "deepest", Number); slide("#r_od", "od", Number);
+  slide("#r_ph", "phase", Number); slide("#r_di", "dist", Number);
+}
+
+function draw(){
+  const st = $("#stage").style;
+  st.setProperty("--phase", S.phase / 4); st.setProperty("--dist", S.dist); st.setProperty("--od", S.od / 460);
+  $("#refl").textContent = S.refl; $("#deepest").textContent = ROMAN[S.deepest]; $("#insight").textContent = S.insight;
+  $("#model").textContent = MODELS[S.model][0]; $("#job").textContent = MODELS[S.model][1];
+  $("#d_reveal").classList.toggle("on", S.reveal); $("#d_unlock").classList.toggle("on", S.unlock);
+  $("#r_od").value = S.od;
+
+  // tiers
+  $("#tiers").innerHTML = [1, 2, 3, 4].map(t => {
+    const T = TIER[t], open = S.unlock || (S.refl >= T.refl && S.deepest >= T.point);
+    return `<div class="tier ${open ? "" : "locked"}" style="top:${ROW[t] + (t === 4 ? 116 : 98)}px"><div class="tl"><b>${T.label}</b> · ${T.need}</div></div>`;
+  }).join("");
+
+  for (const p of P){
+    const el = $("#n_" + p.id), lv = S.lv[p.id] || 0, w = why(p), vis = visible(p);
+    el.className = "node" + (!vis ? " hidden" : lv >= p.levels ? " bought full" : lv > 0 ? " bought" : "") +
+      (vis && lv < p.levels && w === null ? " avail" : "") + (vis && lv === 0 && w !== null && w !== "NOT ENOUGH INSIGHT" ? " locked" : "") +
+      (vis && darkOn(p) ? " dark" : "");
+    el.querySelector(".lv").innerHTML = Array.from({length: p.levels}, (_, i) => `<i class="${i < lv ? "on" : ""}"></i>`).join("");
+    el.querySelector(".nm").textContent = vis ? p.name : "UNREAD";
+    const icon = darkOn(p) ? p.icon + "_dark" : p.icon;
+    el.querySelectorAll(".ink.icon").forEach(i => { i.style.webkitMaskImage = i.style.maskImage = `url(${A[icon]})`; });
+  }
+  document.querySelectorAll("#wires line").forEach(l => {
+    const a = S.lv[l.dataset.a] > 0, b = S.lv[l.dataset.b] > 0;
+    l.setAttribute("class", a && b ? "lit" : a || b ? "half" : "");
+  });
+
+  // gauge + meters
+  const H = 700, top = v => H - Math.min(v, 460) / 460 * H;
+  $("#garrow").style.top = top(POINTS[Math.min(S.deepest, 5)] * (S.deepest ? 1 : 0)) + "px";
+  $("#gnow").style.top = top(S.od) + "px";
+  $("#v_od").textContent = Math.round(S.od);
+  $("#f_od").style.width = Math.min(S.od, 460) / 460 * 100 + "%";
+  $("#m_od").className = "meter od" + (S.od >= 100 ? " deep" : S.od >= 80 ? " hot" : "");
+  const segs = (id, v) => document.querySelectorAll(id + " u").forEach((u, i) => u.style.width = Math.max(0, Math.min(1, v - i)) * 100 + "%");
+  segs("#s_ph", S.phase); segs("#s_di", S.dist);
+  $("#v_ph").textContent = ROMAN[Math.floor(S.phase)];
+  $("#v_di").textContent = ROMAN[Math.floor(S.dist)];
+  $("#t_ph").textContent = ["CLEAR","TREMOR · COUGH","GLITCHES · FAILED STARTS","NOSEBLEED · HEARING LOSS","BLACKOUTS"][Math.min(4, Math.floor(S.phase))];
+  $("#t_di").textContent = S.dist < 1 ? "CLEAN 0 / 10 DAYS" : "DARK FORMS " + (S.dist >= 2 ? "OPEN" : "STIRRING") + " · CLEAN 0 / 10 DAYS";
+  if (cur) info(cur);
+}
+
+let cur = null;
+function info(p){
+  cur = p;
+  const lv = S.lv[p.id] || 0, w = why(p), vis = visible(p);
+  if (!vis){
+    $("#info").innerHTML = `<div class="br">${BR[p.br]}</div><h2>UNREAD</h2><p>Something waits here. It opens to those who have been past the third point.</p>` +
+      `<div class="kv"><span class="k">OPENS</span><span class="v bad">POINT III TOUCHED</span></div>`;
+    return;
+  }
+  const darkTxt = p.dark ? (S.dist >= 2 ? `<div class="darkf"><b>DARK FORM</b>${p.dark}</div>`
+                                         : `<div class="darkf sealed"><b>DARK FORM · SEALED</b>Distortion II opens it.</div>`) : "";
+  $("#info").innerHTML = `<div class="br">${BR[p.br]} · ${TIER[p.tier].label}</div><h2>${p.name}</h2>` +
+    `<div class="lvrow">${Array.from({length: p.levels}, (_, i) => `<i class="${i < lv ? "on" : ""}"></i>`).join("")}</div>` +
+    `<p>${p.what}</p><div class="kv">` +
+    `<span class="k">PRICE</span><span class="v">${p.cost}</span>` +
+    `<span class="k">NEEDS</span><span class="v">${TIER[p.tier].need}${p.needs.length ? " · " + p.needs.map(n => BY[n].name).join(" + ") : ""}</span>` +
+    `<span class="k">INSIGHT</span><span class="v">${cost(p)} a level</span>` +
+    `<span class="k">STATE</span><span class="v ${w && w !== "LEARNT" ? "bad" : ""}">${w || "CAN BE LEARNT"}</span></div>` + darkTxt +
+    `<div class="hint"><kbd>LMB</kbd>LEARN &nbsp; <kbd>RMB</kbd>FORGET</div>`;
+}
+function learn(p, el){
+  if (!visible(p) || why(p) !== null) return;
+  S.lv[p.id] = (S.lv[p.id] || 0) + 1; S.insight -= cost(p);
+  const r = document.createElement("div"); r.className = "ripple"; r.style.left = p.x + "px"; r.style.top = p.y + "px";
+  $("#stage").appendChild(r); setTimeout(() => r.remove(), 700);
+  draw();
+}
+function forget(p){
+  const lv = S.lv[p.id] || 0; if (!lv) return;
+  S.lv[p.id] = lv - 1; S.insight += cost(p); draw();
+}
+let burning = 0;
+function burn(){                                  // a Sandevistan run: Overdrive up past the points, then the fall
+  cancelAnimationFrame(burning);
+  const t0 = performance.now();
+  const step = t => {
+    const s = (t - t0) / 1000;
+    S.od = s < 6 ? Math.min(460, 1 + s * s * 9) : Math.max(0, 325 - (s - 6) * 30);
+    if (S.od >= 100) S.deepest = Math.max(S.deepest, POINTS.filter(v => S.od >= v).length - 1);
+    $("#r_deep").value = S.deepest;
+    draw();
+    if (s < 17) burning = requestAnimationFrame(step); else { S.od = 0; draw(); }
+  };
+  burning = requestAnimationFrame(step);
+}
+function fit(){ const k = Math.min(innerWidth / 1920, innerHeight / 1080); $("#stage").style.transform = `scale(${k})`; }
+addEventListener("resize", fit);
+build(); draw(); info(BY.shadow); fit();
+</script>
+</body>
+</html>

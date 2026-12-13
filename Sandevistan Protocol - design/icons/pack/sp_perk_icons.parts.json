@@ -1,0 +1,558 @@
+{
+ "archive": "SandevistanProtocol_PerkIcons.archive",
+ "atlas": "sandevistanprotocol\\gui\\perks\\sp_perk_icons.inkatlas",
+ "slots": [
+  {
+   "texture": "sandevistanprotocol\\gui\\perks\\sp_perk_icons.xbm",
+   "width": 1024,
+   "height": 928,
+   "parts": {
+    "Afterstep": [
+     753,
+     6,
+     177,
+     177
+    ],
+    "Angle_Lock": [
+     6,
+     255,
+     177,
+     177
+    ],
+    "Breath_Control": [
+     189,
+     255,
+     177,
+     177
+    ],
+    "Closing_Distance": [
+     372,
+     255,
+     177,
+     177
+    ],
+    "Crossfire_Step": [
+     555,
+     255,
+     177,
+     177
+    ],
+    "Crossfire_Step_dark": [
+     738,
+     255,
+     177,
+     177
+    ],
+    "Danger_Sense": [
+     189,
+     621,
+     125,
+     116
+    ],
+    "Flow_State": [
+     6,
+     438,
+     177,
+     177
+    ],
+    "Flow_State_dark": [
+     189,
+     438,
+     177,
+     177
+    ],
+    "Grit": [
+     320,
+     621,
+     125,
+     116
+    ],
+    "Hundred_Steps": [
+     6,
+     6,
+     243,
+     243
+    ],
+    "Killing_Rhythm": [
+     451,
+     621,
+     125,
+     116
+    ],
+    "Let_Go": [
+     372,
+     438,
+     177,
+     177
+    ],
+    "Momentum_Tap": [
+     582,
+     621,
+     125,
+     116
+    ],
+    "Pre_aim": [
+     555,
+     438,
+     177,
+     177
+    ],
+    "Second_Breath": [
+     713,
+     621,
+     125,
+     116
+    ],
+    "Shadow_Step": [
+     738,
+     438,
+     177,
+     177
+    ],
+    "Shadow_Step_dark": [
+     6,
+     621,
+     177,
+     177
+    ],
+    "Slide_Burst": [
+     844,
+     621,
+     125,
+     116
+    ],
+    "Slipstream": [
+     6,
+     804,
+     125,
+     116
+    ],
+    "Steady_Hands": [
+     137,
+     804,
+     125,
+     116
+    ],
+    "Thousand_Angles": [
+     255,
+     6,
+     243,
+     243
+    ],
+    "Zero": [
+     504,
+     6,
+     243,
+     243
+    ]
+   }
+  },
+  {
+   "texture": "sandevistanprotocol\\gui\\perks\\sp_perk_icons_1080p.xbm",
+   "width": 512,
+   "height": 468,
+   "parts": {
+    "Afterstep": [
+     378,
+     3,
+     89,
+     89
+    ],
+    "Angle_Lock": [
+     3,
+     128,
+     89,
+     89
+    ],
+    "Breath_Control": [
+     95,
+     128,
+     89,
+     89
+    ],
+    "Closing_Distance": [
+     187,
+     128,
+     89,
+     89
+    ],
+    "Crossfire_Step": [
+     279,
+     128,
+     89,
+     89
+    ],
+    "Crossfire_Step_dark": [
+     371,
+     128,
+     89,
+     89
+    ],
+    "Danger_Sense": [
+     95,
+     312,
+     63,
+     58
+    ],
+    "Flow_State": [
+     3,
+     220,
+     89,
+     89
+    ],
+    "Flow_State_dark": [
+     95,
+     220,
+     89,
+     89
+    ],
+    "Grit": [
+     161,
+     312,
+     63,
+     58
+    ],
+    "Hundred_Steps": [
+     3,
+     3,
+     122,
+     122
+    ],
+    "Killing_Rhythm": [
+     227,
+     312,
+     63,
+     58
+    ],
+    "Let_Go": [
+     187,
+     220,
+     89,
+     89
+    ],
+    "Momentum_Tap": [
+     293,
+     312,
+     63,
+     58
+    ],
+    "Pre_aim": [
+     279,
+     220,
+     89,
+     89
+    ],
+    "Second_Breath": [
+     359,
+     312,
+     63,
+     58
+    ],
+    "Shadow_Step": [
+     371,
+     220,
+     89,
+     89
+    ],
+    "Shadow_Step_dark": [
+     3,
+     312,
+     89,
+     89
+    ],
+    "Slide_Burst": [
+     425,
+     312,
+     63,
+     58
+    ],
+    "Slipstream": [
+     3,
+     404,
+     63,
+     58
+    ],
+    "Steady_Hands": [
+     69,
+     404,
+     63,
+     58
+    ],
+    "Thousand_Angles": [
+     128,
+     3,
+     122,
+     122
+    ],
+    "Zero": [
+     253,
+     3,
+     122,
+     122
+    ]
+   }
+  },
+  {
+   "texture": "sandevistanprotocol\\gui\\perks\\sp_perk_icons_720p.xbm",
+   "width": 344,
+   "height": 316,
+   "parts": {
+    "Afterstep": [
+     254,
+     2,
+     60,
+     60
+    ],
+    "Angle_Lock": [
+     2,
+     85,
+     60,
+     60
+    ],
+    "Breath_Control": [
+     64,
+     85,
+     60,
+     60
+    ],
+    "Closing_Distance": [
+     126,
+     85,
+     60,
+     60
+    ],
+    "Crossfire_Step": [
+     188,
+     85,
+     60,
+     60
+    ],
+    "Crossfire_Step_dark": [
+     250,
+     85,
+     60,
+     60
+    ],
+    "Danger_Sense": [
+     64,
+     209,
+     42,
+     40
+    ],
+    "Flow_State": [
+     2,
+     147,
+     60,
+     60
+    ],
+    "Flow_State_dark": [
+     64,
+     147,
+     60,
+     60
+    ],
+    "Grit": [
+     108,
+     209,
+     42,
+     40
+    ],
+    "Hundred_Steps": [
+     2,
+     2,
+     82,
+     81
+    ],
+    "Killing_Rhythm": [
+     152,
+     209,
+     42,
+     40
+    ],
+    "Let_Go": [
+     126,
+     147,
+     60,
+     60
+    ],
+    "Momentum_Tap": [
+     196,
+     209,
+     42,
+     40
+    ],
+    "Pre_aim": [
+     188,
+     147,
+     60,
+     60
+    ],
+    "Second_Breath": [
+     240,
+     209,
+     42,
+     40
+    ],
+    "Shadow_Step": [
+     250,
+     147,
+     60,
+     60
+    ],
+    "Shadow_Step_dark": [
+     2,
+     209,
+     60,
+     60
+    ],
+    "Slide_Burst": [
+     284,
+     209,
+     42,
+     40
+    ],
+    "Slipstream": [
+     2,
+     271,
+     42,
+     40
+    ],
+    "Steady_Hands": [
+     46,
+     271,
+     42,
+     40
+    ],
+    "Thousand_Angles": [
+     86,
+     2,
+     82,
+     81
+    ],
+    "Zero": [
+     170,
+     2,
+     82,
+     81
+    ]
+   }
+  }
+ ],
+ "icons": [
+  {
+   "part": "Afterstep",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Afterstep"
+  },
+  {
+   "part": "Closing_Distance",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Closing_Distance"
+  },
+  {
+   "part": "Shadow_Step",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Shadow_Step"
+  },
+  {
+   "part": "Breath_Control",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Breath_Control"
+  },
+  {
+   "part": "Let_Go",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Let_Go"
+  },
+  {
+   "part": "Flow_State",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Flow_State"
+  },
+  {
+   "part": "Pre_aim",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Pre_aim"
+  },
+  {
+   "part": "Angle_Lock",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Angle_Lock"
+  },
+  {
+   "part": "Crossfire_Step",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Crossfire_Step"
+  },
+  {
+   "part": "Slipstream",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Slipstream"
+  },
+  {
+   "part": "Slide_Burst",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Slide_Burst"
+  },
+  {
+   "part": "Steady_Hands",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Steady_Hands"
+  },
+  {
+   "part": "Grit",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Grit"
+  },
+  {
+   "part": "Second_Breath",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Second_Breath"
+  },
+  {
+   "part": "Danger_Sense",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Danger_Sense"
+  },
+  {
+   "part": "Momentum_Tap",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Momentum_Tap"
+  },
+  {
+   "part": "Killing_Rhythm",
+   "kind": "perk",
+   "record": "UIIcon.SandevistanProtocol_Killing_Rhythm"
+  },
+  {
+   "part": "Hundred_Steps",
+   "kind": "master",
+   "record": "UIIcon.SandevistanProtocol_Hundred_Steps"
+  },
+  {
+   "part": "Zero",
+   "kind": "master",
+   "record": "UIIcon.SandevistanProtocol_Zero"
+  },
+  {
+   "part": "Thousand_Angles",
+   "kind": "master",
+   "record": "UIIcon.SandevistanProtocol_Thousand_Angles"
+  },
+  {
+   "part": "Shadow_Step_dark",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Shadow_Step_dark"
+  },
+  {
+   "part": "Flow_State_dark",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Flow_State_dark"
+  },
+  {
+   "part": "Crossfire_Step_dark",
+   "kind": "milestone",
+   "record": "UIIcon.SandevistanProtocol_Crossfire_Step_dark"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<bindings>
+    <!-- Sandevistan Protocol: the Technique key (default T - the phone key; while the Sandevistan runs the phone is
+         kept shut, Core\PhoneBlock.reds). Loaded by Input Loader. Rebind in Settings > Mods > Sandevistan > Controls. Its own context, appended to Locomotion
+         (active on foot, in and out of fights), so it collides with no vanilla action. -->
+    <context name="SandevistanProtocol" >
+        <action name="SandevistanProtocol_Technique" map="SandevistanProtocol_Technique_Button" />
+    </context>
+
+    <context name="Locomotion" append="true">
+        <include name="SandevistanProtocol" />
+    </context>
+
+    <acceptedEvents action="SandevistanProtocol_Technique" >
+        <event name="BUTTON_PRESSED" />
+        <event name="BUTTON_RELEASED" />
+    </acceptedEvents>
+
+    <mapping name="SandevistanProtocol_Technique_Button" type="Button" >
+        <button id="IK_T" overridableUI="spTechKeyT" />
+    </mapping>
+</bindings>

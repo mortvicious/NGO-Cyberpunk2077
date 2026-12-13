@@ -1,0 +1,60 @@
+{
+  "npcApplyToNonPlayerSource": false,
+  "playerApplyToExplosions": false,
+  "applyMultsToReplacerScenes": false,
+  "npcToNpcDamageMult": 1,
+  "trashDamageMultplier": 1,
+  "weakDamageMultiplier": 1,
+  "normalDamageMultiplier": 1,
+  "officerDamageMultiplier": 1,
+  "rareDamageMultiplier": 1,
+  "eliteDamageMultiplier": 1,
+  "bossDamageMultiplier": 1,
+  "maxtacDamageMultiplier": 1,
+  "staminaCostMultiplier": 1,
+  "headhshotMultiplier": 3,
+  "quickhackDamageMult": 1,
+  "grenadeDamageMult": 1,
+  "mechanicalEnemyDamageMult": 4.6500000953674,
+  "npcMeleeDamageMult": 1,
+  "playerMeleeDamageMult": 2.0499999523163,
+  "damageToVehiclesMult": 1,
+  "npcDamageScaling": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "playerDamageScaling": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "npcPreset": "Default",
+  "playerPreset": "Mult_2.0",
+  "customNpcPreset": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "customPlayerPreset": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

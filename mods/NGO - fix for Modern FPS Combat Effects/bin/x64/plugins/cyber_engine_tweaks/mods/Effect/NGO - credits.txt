@@ -1,0 +1,10 @@
+NGO - fix for Modern FPS Combat Effects
+=======================================
+
+This package contains a modified copy of a file from "Modern FPS Combat Effects" by ABCdb111
+(https://www.nexusmods.com/cyberpunk2077/mods/20612).
+Original work: ABCdb111. The author's permissions on Nexus: modify with credit, forks ask first.
+
+What was changed: the loader (init.lua) rewritten for game 2.5 / CET 1.38; Modules\HurtFeedbackFix.lua is new.
+
+Install the original mod first; this file must load after it (Vortex: rule "load after Modern FPS Combat Effects").

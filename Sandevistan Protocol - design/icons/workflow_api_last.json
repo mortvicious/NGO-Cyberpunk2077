@@ -1,0 +1,192 @@
+{
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "flux-2-klein-9b-fp8.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen_3_8b_fp8mixed.safetensors",
+   "type": "flux2",
+   "device": "default"
+  }
+ },
+ "3": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux2-vae.safetensors"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "text": "A small game skill icon in a bold spray-paint STENCIL style, like the reference images: the figure is almost entirely solid black mass, cut out of the black background only by a few thick, chunky, rough-edged white shapes - light catching the top of the head, the shoulders, the arms, the weapon - and a thick broken white rim along one side of the body. Inside the black body, several big blocky white highlight shapes describe the muscles, armour plates and folds, like light from one side. No thin outlines, no line drawing, no small details, no hatching. Heads are smooth solid black shapes with no eyes and no face. Rough torn stencil edges, heavy, dark and brutal. A few thick white speed strokes. It must read clearly at 64 pixels. Do not copy the people, weapons or poses from the reference images, only their style: the pose, the weapon and the action come only from the scene below. Scene: a thin, agile cyber-ninja in a tight black bodysuit with light armour on the forearms and shins and a long scarf streaming behind him, his head a smooth solid black hooded mask with no eyes and no face spinning upside down in mid-air with a pistol in each hand firing outward in opposite directions, many thin straight shot lines radiating from him. Only one person in the picture. Thick white radial burst lines explode outward from behind the figure toward the edges, like the reference icon with burst lines. One single figure in a strong dynamic action pose, seen from the side or three-quarter, never standing still facing the viewer; centered, filling most of the square. Only flat white ink on black. No grey, no colour, no background scenery, no ground plane, no text, no letters, no frame, no border, no vignette.",
+   "clip": [
+    "2",
+    0
+   ]
+  }
+ },
+ "5": {
+  "class_type": "ConditioningZeroOut",
+  "inputs": {
+   "conditioning": [
+    "4",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "sp_collage_16_83079b35.png"
+  }
+ },
+ "11": {
+  "class_type": "ImageScaleToTotalPixels",
+  "inputs": {
+   "image": [
+    "10",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "megapixels": 0.6,
+   "resolution_steps": 16
+  }
+ },
+ "12": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "11",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "13": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "4",
+    0
+   ],
+   "latent": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "ReferenceLatent",
+  "inputs": {
+   "conditioning": [
+    "5",
+    0
+   ],
+   "latent": [
+    "12",
+    0
+   ]
+  }
+ },
+ "6": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "width": 1024,
+   "height": 1024,
+   "batch_size": 1
+  }
+ },
+ "7": {
+  "class_type": "Flux2Scheduler",
+  "inputs": {
+   "steps": 4,
+   "width": 1024,
+   "height": 1024
+  }
+ },
+ "8": {
+  "class_type": "RandomNoise",
+  "inputs": {
+   "noise_seed": 3214
+  }
+ },
+ "9": {
+  "class_type": "KSamplerSelect",
+  "inputs": {
+   "sampler_name": "euler"
+  }
+ },
+ "50": {
+  "class_type": "CFGGuider",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "positive": [
+    "13",
+    0
+   ],
+   "negative": [
+    "14",
+    0
+   ],
+   "cfg": 1.0
+  }
+ },
+ "51": {
+  "class_type": "SamplerCustomAdvanced",
+  "inputs": {
+   "noise": [
+    "8",
+    0
+   ],
+   "guider": [
+    "50",
+    0
+   ],
+   "sampler": [
+    "9",
+    0
+   ],
+   "sigmas": [
+    "7",
+    0
+   ],
+   "latent_image": [
+    "6",
+    0
+   ]
+  }
+ },
+ "52": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "51",
+    0
+   ],
+   "vae": [
+    "3",
+    0
+   ]
+  }
+ },
+ "53": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "52",
+    0
+   ]
+  }
+ }
+}

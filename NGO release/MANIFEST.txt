@@ -1,0 +1,179 @@
+NGO release - manifest (built by dev_tools\make_ngo_release.py; files copied unchanged)
+
+[UPLOAD] NGO - Enemy Tactics.zip - 54 files from the sources + credits, 267 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/EONC_DetectionStandalone/init.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/EnemyTactics/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/EnemyTactics/init.lua
+    r6/scripts/LocalFixes_Game25/Blindside.reds
+    r6/scripts/LocalFixes_Game25/BossBar.reds
+    r6/scripts/LocalFixes_Game25/Bosses.reds
+    r6/scripts/LocalFixes_Game25/Breach.reds
+    r6/scripts/LocalFixes_Game25/CeHooks.reds
+    r6/scripts/LocalFixes_Game25/CheckIn.reds
+    r6/scripts/LocalFixes_Game25/Chrome.reds
+    r6/scripts/LocalFixes_Game25/CombatAwareness.reds
+    r6/scripts/LocalFixes_Game25/CorpIntel.reds
+    r6/scripts/LocalFixes_Game25/Cost.reds
+    r6/scripts/LocalFixes_Game25/DeadeyeLoop.reds
+    r6/scripts/LocalFixes_Game25/Discipline.reds
+    r6/scripts/LocalFixes_Game25/Doctrine.reds
+    r6/scripts/LocalFixes_Game25/Duel.reds
+    r6/scripts/LocalFixes_Game25/EoncPhoenixBridge.reds
+    r6/scripts/LocalFixes_Game25/Evade.reds
+    r6/scripts/LocalFixes_Game25/Flank.reds
+    r6/scripts/LocalFixes_Game25/GaitMix.reds
+    r6/scripts/LocalFixes_Game25/Grenade.reds
+    r6/scripts/LocalFixes_Game25/Jiggle.reds
+    r6/scripts/LocalFixes_Game25/KillZone.reds
+    r6/scripts/LocalFixes_Game25/Look.reds
+    r6/scripts/LocalFixes_Game25/MbaiBridge.reds
+    r6/scripts/LocalFixes_Game25/MbaiGate.reds
+    r6/scripts/LocalFixes_Game25/Melee.reds
+    r6/scripts/LocalFixes_Game25/Officers.reds
+    r6/scripts/LocalFixes_Game25/Orders.reds
+    r6/scripts/LocalFixes_Game25/Peek.reds
+    r6/scripts/LocalFixes_Game25/Playstyle.reds
+    r6/scripts/LocalFixes_Game25/Punish.reds
+    r6/scripts/LocalFixes_Game25/Pursuit.reds
+    r6/scripts/LocalFixes_Game25/Quiet.reds
+    r6/scripts/LocalFixes_Game25/Reload.reds
+    r6/scripts/LocalFixes_Game25/Resolve.reds
+    r6/scripts/LocalFixes_Game25/Rush.reds
+    r6/scripts/LocalFixes_Game25/SandyAvoid.reds
+    r6/scripts/LocalFixes_Game25/SandyDodge.reds
+    r6/scripts/LocalFixes_Game25/Score.reds
+    r6/scripts/LocalFixes_Game25/Sight.reds
+    r6/scripts/LocalFixes_Game25/SmallBoss.reds
+    r6/scripts/LocalFixes_Game25/SmallBossList.reds
+    r6/scripts/LocalFixes_Game25/SmartEvade.reds
+    r6/scripts/LocalFixes_Game25/Squad.reds
+    r6/scripts/LocalFixes_Game25/StatusFlood.reds
+    r6/scripts/LocalFixes_Game25/Storage.reds
+    r6/scripts/LocalFixes_Game25/Strike.reds
+    r6/scripts/LocalFixes_Game25/Temperament.reds
+    r6/scripts/LocalFixes_Game25/Tough.reds
+    r6/scripts/LocalFixes_Game25/VisionCones.reds
+    r6/scripts/LocalFixes_Game25/Weave.reds
+    r6/scripts/LocalFixes_Game25/Wounded.reds
+    r6/tweaks/LocalFixes/breach.yaml
+
+[UPLOAD] NGO - Enemy Tactics MBAI bridge.zip - 2 files from the sources + credits, 29 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/MBAIBridge/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/MBAIBridge/init.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/StrafeTuning/init.lua
+
+[UPLOAD] NGO - System Reaper HUD.zip - 21 files from the sources + credits, 539 KB
+    archive/pc/mod/LocalFixes_ReaperIcons.archive
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/GameUI.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/LICENSE - psiberx (MIT).txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/bodyhud.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/bossbar.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/compass.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/cones.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/corpcam.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/emblem.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/feed.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/hudfit.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/init.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/inkutil.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/intake.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/reaper.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/reaper_icons.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/reaper_ng.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/shroud.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/spmeters.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/tally.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/vitals.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/CombatAwareness/wire.lua
+
+[UPLOAD] NGO - Boss Fights.zip - 1 files from the sources + credits, 5 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/BossFights/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/BossFights/init.lua
+
+[UPLOAD] NGO - Enemy Arsenal.zip - 4 files from the sources + credits, 18 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/EnemyArsenal/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/EnemyArsenal/copies.json
+    bin/x64/plugins/cyber_engine_tweaks/mods/EnemyArsenal/init.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/EnemyArsenal/weapons.json
+    r6/tweaks/LocalFixes/arsenal.yaml
+
+[UPLOAD] NGO - Weapon Balance.zip - 3 files from the sources + credits, 10 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/WeaponBalance/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/WeaponBalance/balance.json
+    bin/x64/plugins/cyber_engine_tweaks/mods/WeaponBalance/init.lua
+    r6/tweaks/LocalFixes/weapon_balance.yaml
+
+[UPLOAD] NGO - Sprint FX.zip - 3 files from the sources + credits, 19 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/SprintFX/GameUI.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/SprintFX/LICENSE - psiberx (MIT).txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/SprintFX/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/SprintFX/init.lua
+    r6/scripts/LocalFixes_Game25/SprintFx.reds
+
+[UPLOAD] NGO - Sandevistan.zip - 25 files from the sources + credits, 328 KB
+    archive/pc/mod/SandevistanProtocol_PerkIcons.archive
+    r6/input/SandevistanProtocol.xml
+    r6/scripts/SandevistanProtocol/NGO - credits.txt
+    r6/scripts/SandevistanProtocol/Compat/Cyberware.reds
+    r6/scripts/SandevistanProtocol/Compat/Gemini.reds
+    r6/scripts/SandevistanProtocol/Compat/MeleeAndPerks.reds
+    r6/scripts/SandevistanProtocol/Compat/MercProtocol.reds
+    r6/scripts/SandevistanProtocol/Core/Body.reds
+    r6/scripts/SandevistanProtocol/Core/Compat.reds
+    r6/scripts/SandevistanProtocol/Core/Control.reds
+    r6/scripts/SandevistanProtocol/Core/Dash.reds
+    r6/scripts/SandevistanProtocol/Core/Feel.reds
+    r6/scripts/SandevistanProtocol/Core/Kerenzikov.reds
+    r6/scripts/SandevistanProtocol/Core/Moves.reds
+    r6/scripts/SandevistanProtocol/Core/Overdrive.reds
+    r6/scripts/SandevistanProtocol/Core/Perks.reds
+    r6/scripts/SandevistanProtocol/Core/PhoneBlock.reds
+    r6/scripts/SandevistanProtocol/Core/System.reds
+    r6/scripts/SandevistanProtocol/Core/Technique.reds
+    r6/scripts/SandevistanProtocol/Debug/Probe.reds
+    r6/scripts/SandevistanProtocol/UI/Hud.reds
+    r6/scripts/SandevistanProtocol/UI/Settings.reds
+    r6/scripts/SandevistanProtocol/UI/TreeButton.reds
+    r6/scripts/SandevistanProtocol/UI/TreeData.reds
+    r6/scripts/SandevistanProtocol/UI/TreeScreen.reds
+    r6/tweaks/SandevistanProtocol/perk_icons.yaml
+
+[UPLOAD] NGO - fix for Combat Revolution.zip - 2 files from the sources + credits, 2 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/Combat/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/Combat/init.lua
+    r6/tweaks/Combat/EnemyAI/BaseStats/Ticket系统/Tickets.Dodge.activationCondition.yaml
+
+[UPLOAD] NGO - fix for Enemies of Night City.zip - 1 files from the sources + credits, 5 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/Enemies of NC/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/Enemies of NC/init.lua
+
+[UPLOAD] NGO - fix for Modern FPS Combat Effects.zip - 2 files from the sources + credits, 2 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/Effect/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/Effect/init.lua
+    bin/x64/plugins/cyber_engine_tweaks/mods/Effect/Modules/HurtFeedbackFix.lua
+
+[UPLOAD] NGO - fix for Much Better AI.zip - 1 files from the sources + credits, 1 KB
+    r6/scripts/MuchBetterAI/Core/Compatibility.reds
+    r6/scripts/MuchBetterAI/Core/NGO - credits.txt
+
+[UPLOAD] NGO - fix for Give Em Guns.zip - 1 files from the sources + credits, 2 KB
+    bin/x64/plugins/cyber_engine_tweaks/mods/GiveEmGuns/LICENSE - psiberx (MIT).txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/GiveEmGuns/NGO - credits.txt
+    bin/x64/plugins/cyber_engine_tweaks/mods/GiveEmGuns/init.lua
+
+[HELD] NGO - HUD Painter preset System Reaper.zip - 1 files from the sources + credits, 2 KB
+    r6/storages/HUDPainter/NGO - credits.txt
+    r6/storages/HUDPainter/System Reaper.json
+
+Left out on purpose:
+    Local Fixes - Game 2.5 compatibility\bin/x64/plugins/cyber_engine_tweaks/mods/PreemCyberdeck/ - tier D: Preem Cyberdeck forbids upload, modification and forks (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\bin/x64/plugins/cyber_engine_tweaks/mods/HumanShield/ - incompatible - our fix is another author's file; not shipped (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\bin/x64/plugins/cyber_engine_tweaks/mods/Sandevistan Dodge/ - incompatible - our fix is another author's file; not shipped (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\r6/scripts/LHUD/ - incompatible - our fix is another author's file; not shipped (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\r6/scripts/NightCorp/ - incompatible - our fix is another author's file; not shipped (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\r6/scripts/STREETS OF NIGHT CITY/ - incompatible - our fix is another author's file; not shipped (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\r6/scripts/SprintDoorHack/ - incompatible - our fix is another author's file; not shipped (see INCOMPATIBLE.md)
+    Local Fixes - Game 2.5 compatibility\r6/scripts/LocalFixes_Personal/ - personal - the player's own preferences (V's fire sound), never released
+    (8 files)
+    Local Fixes - Combat Evolved patch\ - not read: the Combat Evolved branch is dropped

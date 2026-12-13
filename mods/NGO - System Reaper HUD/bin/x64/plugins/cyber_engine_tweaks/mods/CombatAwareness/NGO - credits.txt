@@ -1,0 +1,12 @@
+System Reaper HUD - icon credits
+================================
+
+The icon archive (archive\pc\mod\LocalFixes_ReaperIcons.archive) contains glyphs from:
+
+- "Spinal coil", "Brain stem" and "Hood" by Lorc, https://game-icons.net/ (https://lorcblog.blogspot.com/),
+  licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Modified: recoloured, resized and
+  combined into the HUD's icon atlas.
+- "Human spine" from SVG Repo (https://www.svgrepo.com/), under the SVG Repo licence shown on its page
+  (https://www.svgrepo.com/page/licensing/).
+- The Sandevistan pictures are crops of Cyberpunk 2077's own inventory icons (CD PROJEKT RED), used under
+  CD PROJEKT RED's fan content guidelines (https://cdprojektred.com/fan-content/).

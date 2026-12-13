@@ -1,0 +1,4443 @@
+{
+"made": "dev_tools\\make_enemy_copies.py",
+"copies": [
+{
+"name": "Character.2kurtz_elite3_gunner3_HMG_mb_elite",
+"base": "Character.kurtz_elite3_gunner3_HMG_mb_elite",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_elite3_gunner3_LMG_mb_elite",
+"base": "Character.kurtz_elite3_gunner3_LMG_mb_elite",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_grunt1_ranged1_handgun_ma",
+"base": "Character.kurtz_grunt1_ranged1_handgun_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_grunt1_ranged1_handgun_wa",
+"base": "Character.kurtz_grunt1_ranged1_handgun_wa",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_grunt1_ranged1_saratoga_ma",
+"base": "Character.kurtz_grunt1_ranged1_saratoga_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_grunt1_ranged1_saratoga_wa",
+"base": "Character.kurtz_grunt1_ranged1_saratoga_wa",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_martial_fmelee3_fists_ma_rare",
+"base": "Character.kurtz_martial_fmelee3_fists_ma_rare",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_martial_hmelee3_fists_mb_elite",
+"base": "Character.kurtz_martial_hmelee3_fists_mb_elite",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_netrunner2_netrunner2_lexington_ma_rare",
+"base": "Character.kurtz_netrunner2_netrunner2_lexington_ma_rare",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_recon_sniper2_achilles_ma_rare",
+"base": "Character.kurtz_recon_sniper2_achilles_ma_rare",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_rifle_flashlight2_ma",
+"base": "Character.kurtz_rifle_flashlight2_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_rifle_flashlight3_ma",
+"base": "Character.kurtz_rifle_flashlight3_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_rifle_flashlight_ma",
+"base": "Character.kurtz_rifle_flashlight_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_soldier1_generic_ranged2_rifle_wa",
+"base": "Character.kurtz_soldier1_generic_ranged2_rifle_wa",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_soldier1_ranged2_rifle_ma",
+"base": "Character.kurtz_soldier1_ranged2_rifle_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_soldier1_ranged2_rifle_wa",
+"base": "Character.kurtz_soldier1_ranged2_rifle_wa",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_soldier2_generic_ranged3_rifle_ma",
+"base": "Character.kurtz_soldier2_generic_ranged3_rifle_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_soldier2_shotgun2_shotgun_ma_rare",
+"base": "Character.kurtz_soldier2_shotgun2_shotgun_ma_rare",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_soldier2_shotgun3_shotgun_ma",
+"base": "Character.kurtz_soldier2_shotgun3_shotgun_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_strongarms_hmelee3_fists_mb_elite",
+"base": "Character.kurtz_strongarms_hmelee3_fists_mb_elite",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_tech_franged2_handgun_ma_rare",
+"base": "Character.kurtz_tech_franged2_handgun_ma_rare",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_v2_grunt1_ranged1_saratoga_ma",
+"base": "Character.kurtz_v2_grunt1_ranged1_saratoga_ma",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.2kurtz_v2_grunt1_ranged1_saratoga_wa",
+"base": "Character.kurtz_v2_grunt1_ranged1_saratoga_wa",
+"own": [
+"baseAttitudeGroup"
+]
+},
+{
+"name": "Character.CE_HasBombDrone1",
+"base": "Character.sq025_delamain_drone_bombus_fast",
+"own": [
+"abilities",
+"characterType",
+"displayName",
+"rarity",
+"scannerModulePreset",
+"tags"
+]
+},
+{
+"name": "Character.CE_HasHeBombDrone",
+"base": "Character.sq025_delamain_drone_bombus_fast",
+"own": [
+"abilities",
+"characterType",
+"displayName",
+"rarity",
+"scannerModulePreset",
+"tags"
+]
+},
+{
+"name": "Character.CE_OdaHologram",
+"base": "Character.sts_ep1_08_kgb_boss_hologram",
+"own": [
+"scannerModulePreset"
+]
+},
+{
+"name": "Character.CE_ScannerBombus",
+"base": "Character.sq025_delamain_drone_bombus_fast",
+"own": [
+"abilities",
+"displayName",
+"scannerModulePreset",
+"tags"
+]
+},
+{
+"name": "Character.CE_Scav_ButcherRobot",
+"base": "Character.high_scavenger_android_android2_pulsar_ma",
+"own": [
+"abilities",
+"appearanceName",
+"archetypeData",
+"canHaveGenericTalk",
+"characterType",
+"displayName",
+"entityTemplatePath",
+"primaryEquipment",
+"secondaryEquipment"
+]
+},
+{
+"name": "Character.CE_ShooterBombus",
+"base": "Character.maelstrom_drone_wyvern_medium",
+"own": [
+"appearanceName",
+"audioResourceName",
+"displayName",
+"dropsControlledLoot",
+"entityTemplatePath",
+"primaryEquipment",
+"rarity",
+"scannerModulePreset",
+"tags"
+]
+},
+{
+"name": "Character.CE_WyvernAWACS",
+"base": "Character.militech_drone_wyvern_hard",
+"own": [
+"abilities",
+"dropsControlledLoot",
+"scannerModulePreset",
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_elite3_gunner3_HMG_mb_elite",
+"base": "Character.2kurtz_elite3_gunner3_HMG_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_elite3_gunner3_LMG_mb_elite",
+"base": "Character.2kurtz_elite3_gunner3_LMG_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_grunt1_ranged1_handgun_ma",
+"base": "Character.2kurtz_grunt1_ranged1_handgun_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_grunt1_ranged1_handgun_wa",
+"base": "Character.2kurtz_grunt1_ranged1_handgun_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_grunt1_ranged1_saratoga_ma",
+"base": "Character.2kurtz_grunt1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_grunt1_ranged1_saratoga_wa",
+"base": "Character.2kurtz_grunt1_ranged1_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_martial_fmelee3_fists_ma_rare",
+"base": "Character.2kurtz_martial_fmelee3_fists_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_martial_hmelee3_fists_mb_elite",
+"base": "Character.2kurtz_martial_hmelee3_fists_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_netrunner2_netrunner2_lexington_ma_rare",
+"base": "Character.2kurtz_netrunner2_netrunner2_lexington_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_recon_sniper2_achilles_ma_rare",
+"base": "Character.2kurtz_recon_sniper2_achilles_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_rifle_flashlight2_ma",
+"base": "Character.2kurtz_rifle_flashlight2_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_rifle_flashlight3_ma",
+"base": "Character.2kurtz_rifle_flashlight3_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_rifle_flashlight_ma",
+"base": "Character.2kurtz_rifle_flashlight_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_soldier1_generic_ranged2_rifle_wa",
+"base": "Character.2kurtz_soldier1_generic_ranged2_rifle_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_soldier1_ranged2_rifle_ma",
+"base": "Character.2kurtz_soldier1_ranged2_rifle_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_soldier1_ranged2_rifle_wa",
+"base": "Character.2kurtz_soldier1_ranged2_rifle_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_soldier2_generic_ranged3_rifle_ma",
+"base": "Character.2kurtz_soldier2_generic_ranged3_rifle_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_soldier2_shotgun2_shotgun_ma_rare",
+"base": "Character.2kurtz_soldier2_shotgun2_shotgun_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_soldier2_shotgun3_shotgun_ma",
+"base": "Character.2kurtz_soldier2_shotgun3_shotgun_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_strongarms_hmelee3_fists_mb_elite",
+"base": "Character.2kurtz_strongarms_hmelee3_fists_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_tech_franged2_handgun_ma_rare",
+"base": "Character.2kurtz_tech_franged2_handgun_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_v2_grunt1_ranged1_saratoga_ma",
+"base": "Character.2kurtz_v2_grunt1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_2kurtz_v2_grunt1_ranged1_saratoga_wa",
+"base": "Character.2kurtz_v2_grunt1_ranged1_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_burya_skirmisher_wa",
+"base": "Character.adelcaldos_grunt1_ranged1_pulsar_wa",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_defender_gunner_ma",
+"base": "Character.adelcaldos_grunt1_ranged1_pulsar_ma",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_driver_shotgun2_tactician_ma",
+"base": "Character.adelcaldos_driver_shotgun2_tactician_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grad_sniper_wa",
+"base": "Character.adelcaldos_grunt1_ranged1_nova_wa",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grunt1_ranged1_nova_ma",
+"base": "Character.adelcaldos_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grunt1_ranged1_nova_wa",
+"base": "Character.adelcaldos_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grunt1_ranged1_pulsar_ma",
+"base": "Character.adelcaldos_grunt1_ranged1_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grunt1_ranged1_pulsar_wa",
+"base": "Character.adelcaldos_grunt1_ranged1_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grunt2_ranged2_copperhead_ma",
+"base": "Character.adelcaldos_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_grunt2_ranged2_sidewinder_ma",
+"base": "Character.adelcaldos_grunt2_ranged2_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_kolac_marksman_ma",
+"base": "Character.adelcaldos_grunt2_ranged2_copperhead_ma",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_quasar_skirmisher_ma",
+"base": "Character.adelcaldos_grunt1_ranged1_nova_ma",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_adelcaldos_satara_shotgunner_ma",
+"base": "Character.adelcaldos_driver_shotgun2_tactician_ma",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer1_ranged1_kenshin_mb",
+"base": "Character.animals_bouncer1_ranged1_kenshin_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer1_ranged1_omaha_mb",
+"base": "Character.animals_bouncer1_ranged1_omaha_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer2_hmelee2_fists_mba_rare",
+"base": "Character.animals_bouncer2_hmelee2_fists_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer2_hmelee2_hammer_mba_rare",
+"base": "Character.animals_bouncer2_hmelee2_hammer_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer2_melee2_fists_mb",
+"base": "Character.animals_bouncer2_melee2_fists_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer2_ranged2_burya_mb",
+"base": "Character.animals_bouncer2_ranged2_burya_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer2_ranged2_omaha_mb",
+"base": "Character.animals_bouncer2_ranged2_omaha_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_bouncer3_hmelee3_fists_mba_elite",
+"base": "Character.animals_bouncer3_hmelee3_fists_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite2_hmelee2_fists_mba_rare",
+"base": "Character.animals_elite2_hmelee2_fists_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite2_hmelee2_hammer_mba_rare",
+"base": "Character.animals_elite2_hmelee2_hammer_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite2_ranged3_burya_mba_rare",
+"base": "Character.animals_elite2_ranged3_burya_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite2_shotgun3_carnage_wba_elite",
+"base": "Character.animals_elite2_shotgun3_carnage_wba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite2_shotgun3_testera_wba_elite",
+"base": "Character.animals_elite2_shotgun3_testera_wba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite3_gunner3_hmg_mba_elite",
+"base": "Character.animals_elite3_gunner3_hmg_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite3_hmelee3_fists_mba_elite",
+"base": "Character.animals_elite3_hmelee3_fists_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_elite3_shotgun3_carnage_mba_elite",
+"base": "Character.animals_elite3_shotgun3_carnage_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt1_ranged1_nova_mb",
+"base": "Character.animals_grunt1_ranged1_nova_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt1_ranged1_pulsar_mb",
+"base": "Character.animals_grunt1_ranged1_pulsar_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_hmelee2_fists_wba_rare",
+"base": "Character.animals_grunt2_hmelee2_fists_wba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_hmelee2_hammer_wba_rare",
+"base": "Character.animals_grunt2_hmelee2_hammer_wba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_melee2_hammer_mb",
+"base": "Character.animals_grunt2_melee2_hammer_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_melee2_machete_mb",
+"base": "Character.animals_grunt2_melee2_machete_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_ranged2_overture_mb",
+"base": "Character.animals_grunt2_ranged2_overture_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_ranged2_pulsar_mb",
+"base": "Character.animals_grunt2_ranged2_pulsar_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt2_shotgun2_igla_wba_rare",
+"base": "Character.animals_grunt2_shotgun2_igla_wba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_animals_grunt3_gunner2_defender_mb_rare",
+"base": "Character.animals_grunt3_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_agent_fmelee2rare_katana_ma_rare",
+"base": "Character.arasaka_agent_fmelee2rare_katana_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_agent_fmelee2rare_katana_wa_rare",
+"base": "Character.arasaka_agent_fmelee2rare_katana_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_agent_franged2_yukimura_wa_rare",
+"base": "Character.arasaka_agent_franged2_yukimura_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_agent_fshotgun2_tactician_ma_rare",
+"base": "Character.arasaka_agent_fshotgun2_tactician_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_agent_fshotgun2_tactician_wa_rare",
+"base": "Character.arasaka_agent_fshotgun2_tactician_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_bodyguard_hmelee2_fists_mb_rare",
+"base": "Character.arasaka_bodyguard_hmelee2_fists_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_bodyguard_ranged3_kenshin_mb_rare",
+"base": "Character.arasaka_bodyguard_ranged3_kenshin_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_bodyguard_ranged3_masamune_mb_rare",
+"base": "Character.arasaka_bodyguard_ranged3_masamune_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_cyborg_franged3_shingen_ma_elite",
+"base": "Character.arasaka_cyborg_franged3_shingen_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_cyborg_franged3_shingen_wa_elite",
+"base": "Character.arasaka_cyborg_franged3_shingen_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_cyborg_fshotgun3_zhuo_ma_elite",
+"base": "Character.arasaka_cyborg_fshotgun3_zhuo_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_netrunner_netrunner2_yukimura_ma_rare",
+"base": "Character.arasaka_netrunner_netrunner2_yukimura_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_netrunner_netrunner2_yukimura_wa_rare",
+"base": "Character.arasaka_netrunner_netrunner2_yukimura_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_ninja_fmelee3_katana_wa_elite",
+"base": "Character.arasaka_ninja_fmelee3_katana_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_ninja_fmelee3_mantis_ma_elite",
+"base": "Character.arasaka_ninja_fmelee3_mantis_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_ninja_fmelee3_mantis_wa_elite",
+"base": "Character.arasaka_ninja_fmelee3_mantis_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_ranger1_ranged2_masamune_ma",
+"base": "Character.arasaka_ranger1_ranged2_masamune_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_ranger1_ranged2_shingen_ma",
+"base": "Character.arasaka_ranger1_ranged2_shingen_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_ranger1_ranged2_shingen_wa",
+"base": "Character.arasaka_ranger1_ranged2_shingen_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_rare2_gunner3_hmg_mm_elite",
+"base": "Character.arasaka_rare2_gunner3_hmg_mm_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_rare2_hmelee3_fists_mm_elite",
+"base": "Character.arasaka_rare2_hmelee3_fists_mm_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_sniper_sniper3_ashura_ma_elite",
+"base": "Character.arasaka_sniper_sniper3_ashura_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_sniper_sniper3_nekomata_ma_elite",
+"base": "Character.arasaka_sniper_sniper3_nekomata_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_soldier1_ranged3_masamune_mah_rare",
+"base": "Character.arasaka_soldier1_ranged3_masamune_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_soldier2_shotgun2_tactician_mah_rare",
+"base": "Character.arasaka_soldier2_shotgun2_tactician_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_tank2_gunner2_defender_mb_rare",
+"base": "Character.arasaka_tank2_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_arasaka_terminator_shotgun3_zhuo_mah_elite",
+"base": "Character.arasaka_terminator_shotgun3_zhuo_mah_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_android_android2_dian_ma",
+"base": "Character.kangtao_android_android2_dian_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_elite_shotgun3_zhuo",
+"base": "Character.kangtao_soldier2_shotgun3_zhuo_mah_elite",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_elite_sniper3_ashura",
+"base": "Character.kangtao_officer_grenadier3_mah_elite",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_normal2_ranged2_dian",
+"base": "Character.kangtao_ranger1_ranged2_dian_ma",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_normal2_shotgun2_palica",
+"base": "Character.kangtao_android_android2_dian_ma",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_officer_grenadier3_mah_elite",
+"base": "Character.kangtao_officer_grenadier3_mah_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_ranger1_ranged2_dian_ma",
+"base": "Character.kangtao_ranger1_ranged2_dian_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_rare_ranged2_dian",
+"base": "Character.kangtao_soldier2_shotgun2_zhuo_mah_rare",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_rare_ranged3_sidewinder",
+"base": "Character.kangtao_soldier2_shotgun2_zhuo_mah_rare",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_soldier2_shotgun2_zhuo_mah_rare",
+"base": "Character.kangtao_soldier2_shotgun2_zhuo_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_soldier2_shotgun3_zhuo_mah_elite",
+"base": "Character.kangtao_soldier2_shotgun3_zhuo_mah_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_weak1_ranged1_chao",
+"base": "Character.kangtao_ranger1_ranged2_dian_ma",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_kangtao_weak1_ranged1_kappa",
+"base": "Character.kangtao_ranger1_ranged2_dian_ma",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstom_strong_shotgun2_carnage_ma_rare",
+"base": "Character.maelstom_strong_shotgun2_carnage_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstom_strong_shotgun2_igla_ma",
+"base": "Character.maelstom_strong_shotgun2_igla_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_fast2_fmelee2_knife_ma_rare",
+"base": "Character.maelstrom_fast2_fmelee2_knife_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_fast_fmelee2_machete_ma_rare",
+"base": "Character.maelstrom_fast_fmelee2_machete_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_fast_fmelee3_mantis_wa_elite",
+"base": "Character.maelstrom_fast_fmelee3_mantis_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_fast_franged2_pulsar_ma_rare",
+"base": "Character.maelstrom_fast_franged2_pulsar_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_fast_sniper2_grad_ma",
+"base": "Character.maelstrom_fast_sniper2_grad_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt1_melee1_knife_ma",
+"base": "Character.maelstrom_grunt1_melee1_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt1_ranged1_copperhead_ma",
+"base": "Character.maelstrom_grunt1_ranged1_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt1_ranged1_copperhead_wa",
+"base": "Character.maelstrom_grunt1_ranged1_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt1_ranged1_lexington_wa",
+"base": "Character.maelstrom_grunt1_ranged1_lexington_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_melee2_hammer_ma",
+"base": "Character.maelstrom_grunt2_melee2_hammer_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_melee2_machete_ma",
+"base": "Character.maelstrom_grunt2_melee2_machete_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_melee2_machete_wa",
+"base": "Character.maelstrom_grunt2_melee2_machete_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_ranged2_ajax_ma",
+"base": "Character.maelstrom_grunt2_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_ranged2_ajax_wa",
+"base": "Character.maelstrom_grunt2_ranged2_ajax_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_ranged2_copperhead_ma",
+"base": "Character.maelstrom_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_grunt2_ranged2_copperhead_wa",
+"base": "Character.maelstrom_grunt2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_netrunner_netrunner2_lexington_ma",
+"base": "Character.maelstrom_netrunner_netrunner2_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_strong_gunner2_defender_mb_rare",
+"base": "Character.maelstrom_strong_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_maelstrom_techie_grenadier2_lexington_ma",
+"base": "Character.maelstrom_techie_grenadier2_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_android_android2_ajax_ma",
+"base": "Character.militech_android_android2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_android_android2_crusher_ma",
+"base": "Character.militech_android_android2_crusher_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_enforcer2_shotgun2_tactician_mah_rare",
+"base": "Character.militech_enforcer2_shotgun2_tactician_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_enforcer3_gunner3_HMG_mb_elite",
+"base": "Character.militech_enforcer3_gunner3_HMG_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_ranger1_ranged1_lexington_ma",
+"base": "Character.militech_ranger1_ranged1_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_ranger1_ranged1_saratoga_ma",
+"base": "Character.militech_ranger1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_ranger2_ranged2_ajax_ma",
+"base": "Character.militech_ranger2_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_ranger2_ranged2_omaha_ma",
+"base": "Character.militech_ranger2_ranged2_omaha_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_recon_sniper2_achilles_ma_rare",
+"base": "Character.militech_recon_sniper2_achilles_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_soldier3_shotgun3_crusher_mah_elite",
+"base": "Character.militech_soldier3_shotgun3_crusher_mah_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_tech_franged2_omaha_ma_rare",
+"base": "Character.militech_tech_franged2_omaha_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_militech_tech_grenadier2_omaha_ma_rare",
+"base": "Character.militech_tech_grenadier2_omaha_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_android_android2_ajax_ma",
+"base": "Character.ncpd_android_android2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_android_android2_lexington_ma",
+"base": "Character.ncpd_android_android2_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_biker_ranged2_omaha_ma",
+"base": "Character.ncpd_biker_ranged2_omaha_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_constable_melee1_baton_ma",
+"base": "Character.ncpd_constable_melee1_baton_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_constable_ranged1_lexington_ma",
+"base": "Character.ncpd_constable_ranged1_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_elite_ajax",
+"base": "Character.ncpd_hwp_gunner2_defender_mb_rare",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_elite_crusher",
+"base": "Character.ncpd_hwp_gunner2_defender_mb_rare",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_elite_gorilla",
+"base": "Character.ncpd_hwp_gunner2_defender_mb_rare",
+"own": [
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_elite_hmg",
+"base": "Character.ncpd_hwp_gunner2_defender_mb_rare",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_elite_kolac",
+"base": "Character.ncpd_hwp_gunner2_defender_mb_rare",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_enforcer_shotgun2_tactician_ma_rare",
+"base": "Character.ncpd_enforcer_shotgun2_tactician_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_hwp_gunner2_defender_mb_rare",
+"base": "Character.ncpd_hwp_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_inspector_ranged1_lexington_ma",
+"base": "Character.ncpd_inspector_ranged1_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_investigator_officer_omaha_ma",
+"base": "Character.ncpd_investigator_officer_omaha_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_investigator_officer_omaha_wa",
+"base": "Character.ncpd_investigator_officer_omaha_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_melee2_baton_ma",
+"base": "Character.ncpd_police_melee2_baton_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_melee2_baton_wa",
+"base": "Character.ncpd_police_melee2_baton_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_ranged2_copperhead_ma",
+"base": "Character.ncpd_police_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_ranged2_copperhead_wa",
+"base": "Character.ncpd_police_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_ranged2_lexington_ma",
+"base": "Character.ncpd_police_ranged2_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_ranged2_lexington_wa",
+"base": "Character.ncpd_police_ranged2_lexington_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_ranged2_saratoga_ma",
+"base": "Character.ncpd_police_ranged2_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_ranged2_saratoga_wa",
+"base": "Character.ncpd_police_ranged2_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_ncpd_police_shotgun3_crusher_mb_elite",
+"base": "Character.ncpd_police_shotgun3_crusher_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_butcher3_hmelee2_machete_mb_rare",
+"base": "Character.scavenger_butcher3_hmelee2_machete_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_elite2_shotgun_igla_ma",
+"base": "Character.scavenger_elite2_shotgun_igla_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_elite2_shotgun_tactician_ma",
+"base": "Character.scavenger_elite2_shotgun_tactician_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_elite3_sniper2_grad_ma",
+"base": "Character.scavenger_elite3_sniper2_grad_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_fast2_fmelee2rare_knife_ma_rare",
+"base": "Character.scavenger_fast2_fmelee2rare_knife_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_fast3_fmelee3_machete_wa_elite",
+"base": "Character.scavenger_fast3_fmelee3_machete_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_melee1_fists_ma",
+"base": "Character.scavenger_grunt1_melee1_fists_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_melee1_pipewrench_ma",
+"base": "Character.scavenger_grunt1_melee1_pipewrench_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_melee1_tireiron_ma",
+"base": "Character.scavenger_grunt1_melee1_tireiron_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_ranged1_nova_ma",
+"base": "Character.scavenger_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_ranged1_nova_wa",
+"base": "Character.scavenger_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_ranged1_pulsar_ma",
+"base": "Character.scavenger_grunt1_ranged1_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_ranged1_pulsar_wa",
+"base": "Character.scavenger_grunt1_ranged1_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_ranged1_slaughtomatic_ma",
+"base": "Character.scavenger_grunt1_ranged1_slaughtomatic_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt1_ranged1_slaughtomatic_wa",
+"base": "Character.scavenger_grunt1_ranged1_slaughtomatic_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt2_melee2_knife_ma",
+"base": "Character.scavenger_grunt2_melee2_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt2_melee2_knife_wa",
+"base": "Character.scavenger_grunt2_melee2_knife_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt2_ranged2_copperhead_ma",
+"base": "Character.scavenger_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt2_ranged2_copperhead_wa",
+"base": "Character.scavenger_grunt2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt2_ranged2_pulsar_ma",
+"base": "Character.scavenger_grunt2_ranged2_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_grunt2_ranged2_pulsar_wa",
+"base": "Character.scavenger_grunt2_ranged2_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_netrunner2_netrunner2_nova_wa_rare",
+"base": "Character.scavenger_netrunner2_netrunner2_nova_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_scavenger_strong3_gunner2_defender_mb_rare",
+"base": "Character.scavenger_strong3_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_hooligan_ranged1_nova_ma",
+"base": "Character.sixthstreet_hooligan_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_hooligan_ranged1_nova_wa",
+"base": "Character.sixthstreet_hooligan_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_hooligan_ranged1_saratoga_ma",
+"base": "Character.sixthstreet_hooligan_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_hooligan_ranged1_saratoga_wa",
+"base": "Character.sixthstreet_hooligan_ranged1_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_menace1_fmelee2_baton_wa_rare",
+"base": "Character.sixthstreet_menace1_fmelee2_baton_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_menace1_fshotgun2_tactician_wa_rare",
+"base": "Character.sixthstreet_menace1_fshotgun2_tactician_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_menace1_shotgun2_igla_ma",
+"base": "Character.sixthstreet_menace1_shotgun2_igla_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_menace1_shotgun2_tactician_ma",
+"base": "Character.sixthstreet_menace1_shotgun2_tactician_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_patrol2_melee2_baseball_wa",
+"base": "Character.sixthstreet_patrol2_melee2_baseball_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_patrol2_melee2_baton_wa",
+"base": "Character.sixthstreet_patrol2_melee2_baton_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_patrol2_ranged2_ajax_wa",
+"base": "Character.sixthstreet_patrol2_ranged2_ajax_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_patrol2_shotgun3_satara_ma_elite",
+"base": "Character.sixthstreet_patrol2_shotgun3_satara_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_prepers3_grenadier2_nova_ma_rare",
+"base": "Character.sixthstreet_prepers3_grenadier2_nova_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_prepers3_shotgun3_carnage_ma_rare",
+"base": "Character.sixthstreet_prepers3_shotgun3_carnage_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_sniper2_sniper2_grad_ma_rare",
+"base": "Character.sixthstreet_sniper2_sniper2_grad_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_sixthstreet_veteran3_ranged2_ajax_ma",
+"base": "Character.sixthstreet_veteran3_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_elite2_fmelee2_knife_wa_rare",
+"base": "Character.the_mox_elite2_fmelee2_knife_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_elite2_fmelee2_machete_wa_rare",
+"base": "Character.the_mox_elite2_fmelee2_machete_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_elite3_fmelee3_mantis_wa_elite",
+"base": "Character.the_mox_elite3_fmelee3_mantis_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_melee1_baton_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"secondaryEquipment",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_melee2_baseball_bat_rare",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"secondaryEquipment",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_melee2_baseball_wa",
+"base": "Character.the_mox_1_melee2_baseball_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_melee2_baton_kappa_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"secondaryEquipment",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_ranged1_chao_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"primaryEquipment",
+"rarity",
+"secondaryEquipment",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_ranged1_kappa_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"lootDrop",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_ranged1_lexington_wa",
+"base": "Character.the_mox_1_ranged1_lexington_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_ranged1_pulsar_wa",
+"base": "Character.the_mox_1_ranged1_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_ranged2_dian_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"lootDrop",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_shotgun2_palica_shotgunner_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"lootDrop",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_the_mox_shotgun2_pozhar_fastshotgunner_wa",
+"base": "Character.the_mox_base_wa",
+"own": [
+"abilities",
+"archetypeData",
+"lootDrop",
+"primaryEquipment",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker1_ranged1_nue_ma",
+"base": "Character.tyger_claws_biker1_ranged1_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker1_ranged1_nue_wa",
+"base": "Character.tyger_claws_biker1_ranged1_nue_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker1_ranged1_saratoga_ma",
+"base": "Character.tyger_claws_biker1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker2_melee2_baseball_ma",
+"base": "Character.tyger_claws_biker2_melee2_baseball_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker2_ranged2_copperhead_ma",
+"base": "Character.tyger_claws_biker2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker2_ranged2_copperhead_wa",
+"base": "Character.tyger_claws_biker2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker2_ranged2_shingen_ma",
+"base": "Character.tyger_claws_biker2_ranged2_shingen_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker2_ranged2_shingen_wa",
+"base": "Character.tyger_claws_biker2_ranged2_shingen_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_biker3_shotgun2_tactician_wa",
+"base": "Character.tyger_claws_biker3_shotgun2_tactician_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster1_melee1_knife_ma",
+"base": "Character.tyger_claws_gangster1_melee1_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster1_melee1_knife_wa",
+"base": "Character.tyger_claws_gangster1_melee1_knife_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster1_ranged1_copperhead_ma",
+"base": "Character.tyger_claws_gangster1_ranged1_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster1_ranged1_copperhead_wa",
+"base": "Character.tyger_claws_gangster1_ranged1_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster1_ranged1_nue_ma",
+"base": "Character.tyger_claws_gangster1_ranged1_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster2_ranged2_sidewinder_ma",
+"base": "Character.tyger_claws_gangster2_ranged2_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster2_ranged2_sidewinder_wa",
+"base": "Character.tyger_claws_gangster2_ranged2_sidewinder_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_gangster3_ranged3_sidewinder_ma",
+"base": "Character.tyger_claws_gangster3_ranged3_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_kunoichi_fmelee3_katana_wa_elite",
+"base": "Character.tyger_claws_kunoichi_fmelee3_katana_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_martial_fmelee2_fists_ma_rare",
+"base": "Character.tyger_claws_martial_fmelee2_fists_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_martial_fmelee2_katana_ma_rare",
+"base": "Character.tyger_claws_martial_fmelee2_katana_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_martial_hmelee2_StrongArms_ma",
+"base": "Character.tyger_claws_martial_hmelee2_StrongArms_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_martial_hmelee2_hammer_mb",
+"base": "Character.tyger_claws_martial_hmelee2_hammer_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_martial_hmelee3_StrongArms_mb",
+"base": "Character.tyger_claws_martial_hmelee3_StrongArms_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_ozeki_hmelee3_hammer_mb",
+"base": "Character.tyger_claws_ozeki_hmelee3_hammer_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tyger_claws_ozeki_hmelee3_kanabo_mb",
+"base": "Character.tyger_claws_ozeki_hmelee3_kanabo_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_tygerclaw_gangster3_netrunner_nue_wa_rare",
+"base": "Character.tygerclaw_gangster3_netrunner_nue_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_melee1_baseball_ma",
+"base": "Character.valentinos_grunt1_melee1_baseball_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_melee1_knife_ma",
+"base": "Character.valentinos_grunt1_melee1_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_melee1_knife_wa",
+"base": "Character.valentinos_grunt1_melee1_knife_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_ranged1_nova_ma",
+"base": "Character.valentinos_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_ranged1_nova_wa",
+"base": "Character.valentinos_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_ranged1_nue_ma",
+"base": "Character.valentinos_grunt1_ranged1_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt1_ranged1_nue_wa",
+"base": "Character.valentinos_grunt1_ranged1_nue_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_melee2_knife_ma",
+"base": "Character.valentinos_grunt2_melee2_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_melee2_machete_ma",
+"base": "Character.valentinos_grunt2_melee2_machete_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_melee2_machete_wa",
+"base": "Character.valentinos_grunt2_melee2_machete_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_ranged2_ajax_ma",
+"base": "Character.valentinos_grunt2_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_ranged2_ajax_wa",
+"base": "Character.valentinos_grunt2_ranged2_ajax_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_ranged2_nue_ma",
+"base": "Character.valentinos_grunt2_ranged2_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_ranged2_nue_wa",
+"base": "Character.valentinos_grunt2_ranged2_nue_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_ranged2_overture_ma",
+"base": "Character.valentinos_grunt2_ranged2_overture_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt2_ranged2_overture_wa",
+"base": "Character.valentinos_grunt2_ranged2_overture_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt3_fmelee2_knife_ma_rare",
+"base": "Character.valentinos_grunt3_fmelee2_knife_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt3_fmelee2_machete_ma_rare",
+"base": "Character.valentinos_grunt3_fmelee2_machete_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt4_hmelee2_fists_mb_rare",
+"base": "Character.valentinos_grunt4_hmelee2_fists_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_grunt4_hmelee2_knife_mb_rare",
+"base": "Character.valentinos_grunt4_hmelee2_knife_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_machete_hmelee3_machete_mb_elite",
+"base": "Character.valentinos_machete_hmelee3_machete_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_shotgun3_shotgun3_testera_ma_elite",
+"base": "Character.valentinos_shotgun3_shotgun3_testera_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_sniper_sniper3_grad_wa_elite",
+"base": "Character.valentinos_sniper_sniper3_grad_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_valentinos_strong2_shotgun2_igla_ma_rare",
+"base": "Character.valentinos_strong2_shotgun2_igla_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt1_fmelee2rare_baseball_ma_rare",
+"base": "Character.voodooboys_grunt1_fmelee2rare_baseball_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt1_ranged2_saratoga_ma",
+"base": "Character.voodooboys_grunt1_ranged2_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt1_ranged2_saratoga_wa",
+"base": "Character.voodooboys_grunt1_ranged2_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt1_ranged2_sidewinder_ma",
+"base": "Character.voodooboys_grunt1_ranged2_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt1_ranged2_sidewinder_wa",
+"base": "Character.voodooboys_grunt1_ranged2_sidewinder_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt1coat_shotgun2_palica_ma",
+"base": "Character.voodooboys_grunt1coat_shotgun2_palica_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt2coat_shotgun2_palica_wa",
+"base": "Character.voodooboys_grunt2coat_shotgun2_palica_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_grunt3coat_shotgun3_zhuo_ma_elite",
+"base": "Character.voodooboys_grunt3coat_shotgun3_zhuo_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_netrunner2_netrunner2_lexington_ma_rare",
+"base": "Character.voodooboys_netrunner2_netrunner2_lexington_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_netrunner2_netrunner2_lexington_wa_rare",
+"base": "Character.voodooboys_netrunner2_netrunner2_lexington_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_voodooboys_netrunner3_netrunner3_quasar_wa_elite",
+"base": "Character.voodooboys_netrunner3_netrunner3_quasar_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_ghost2_sniper2_achilles_ma_rare",
+"base": "Character.wraiths_ghost2_sniper2_achilles_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt1_ranged1_nova_ma",
+"base": "Character.wraiths_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt1_ranged1_nova_wa",
+"base": "Character.wraiths_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt1_ranged1_pulsar_ma",
+"base": "Character.wraiths_grunt1_ranged1_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt1_ranged1_pulsar_wa",
+"base": "Character.wraiths_grunt1_ranged1_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt2_ranged2_copperhead_ma",
+"base": "Character.wraiths_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt2_ranged2_copperhead_wa",
+"base": "Character.wraiths_grunt2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt2_ranged2_pulsar_ma",
+"base": "Character.wraiths_grunt2_ranged2_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_grunt2_ranged2_pulsar_wa",
+"base": "Character.wraiths_grunt2_ranged2_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_operator3_shotgun2_crusher_ma_rare",
+"base": "Character.wraiths_operator3_shotgun2_crusher_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_prisoner_fmelee3_fists_ma_elite",
+"base": "Character.wraiths_prisoner_fmelee3_fists_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_strong_gunner3_hmg_mb_elite",
+"base": "Character.wraiths_strong_gunner3_hmg_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_warrior3_melee3_hammer_wa_rare",
+"base": "Character.wraiths_warrior3_melee3_hammer_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_warrior3_ranged3_quasar_wa_rare",
+"base": "Character.wraiths_warrior3_ranged3_quasar_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_warrior3_shotgun3_palica_ma_elite",
+"base": "Character.wraiths_warrior3_shotgun3_palica_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.GR_wraiths_warrior3_shotgun3_satara_ma_elite",
+"base": "Character.wraiths_warrior3_shotgun3_satara_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.RS_FireSupportDrone",
+"base": "Character.maelstrom_drone_wyvern_medium",
+"own": [
+"appearanceName",
+"audioResourceName",
+"canHaveGenericTalk",
+"dropsControlledLoot",
+"entityTemplatePath",
+"hideUIDetection",
+"hideUIElements",
+"onSpawnGLPs",
+"primaryEquipment",
+"priority",
+"rarity",
+"tags",
+"uiNameplate"
+]
+},
+{
+"name": "Character.RS_trauma_rare_officer_chao_ma",
+"base": "Character.trauma_rare_officer_chao_ma",
+"own": [
+"affiliation",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.RS_trauma_soldier_ranged2_dian_ma",
+"base": "Character.trauma_soldier_ranged2_dian_ma",
+"own": [
+"affiliation",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.RS_trauma_soldier_shotgun2_zhuo_ma_rare",
+"base": "Character.trauma_soldier_shotgun2_zhuo_ma_rare",
+"own": [
+"affiliation",
+"rarity",
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_elite3_gunner3_HMG_mb_elite",
+"base": "Character.2kurtz_elite3_gunner3_HMG_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_elite3_gunner3_LMG_mb_elite",
+"base": "Character.2kurtz_elite3_gunner3_LMG_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_grunt1_ranged1_handgun_ma",
+"base": "Character.2kurtz_grunt1_ranged1_handgun_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_grunt1_ranged1_handgun_wa",
+"base": "Character.2kurtz_grunt1_ranged1_handgun_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_grunt1_ranged1_saratoga_ma",
+"base": "Character.2kurtz_grunt1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_grunt1_ranged1_saratoga_wa",
+"base": "Character.2kurtz_grunt1_ranged1_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_martial_fmelee3_fists_ma_rare",
+"base": "Character.2kurtz_martial_fmelee3_fists_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_martial_hmelee3_fists_mb_elite",
+"base": "Character.2kurtz_martial_hmelee3_fists_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_netrunner2_netrunner2_lexington_ma_rare",
+"base": "Character.2kurtz_netrunner2_netrunner2_lexington_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_recon_sniper2_achilles_ma_rare",
+"base": "Character.2kurtz_recon_sniper2_achilles_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_rifle_flashlight2_ma",
+"base": "Character.2kurtz_rifle_flashlight2_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_rifle_flashlight3_ma",
+"base": "Character.2kurtz_rifle_flashlight3_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_rifle_flashlight_ma",
+"base": "Character.2kurtz_rifle_flashlight_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_soldier1_generic_ranged2_rifle_wa",
+"base": "Character.2kurtz_soldier1_generic_ranged2_rifle_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_soldier1_ranged2_rifle_ma",
+"base": "Character.2kurtz_soldier1_ranged2_rifle_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_soldier1_ranged2_rifle_wa",
+"base": "Character.2kurtz_soldier1_ranged2_rifle_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_soldier2_generic_ranged3_rifle_ma",
+"base": "Character.2kurtz_soldier2_generic_ranged3_rifle_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_soldier2_shotgun2_shotgun_ma_rare",
+"base": "Character.2kurtz_soldier2_shotgun2_shotgun_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_soldier2_shotgun3_shotgun_ma",
+"base": "Character.2kurtz_soldier2_shotgun3_shotgun_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_strongarms_hmelee3_fists_mb_elite",
+"base": "Character.2kurtz_strongarms_hmelee3_fists_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_tech_franged2_handgun_ma_rare",
+"base": "Character.2kurtz_tech_franged2_handgun_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_v2_grunt1_ranged1_saratoga_ma",
+"base": "Character.2kurtz_v2_grunt1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_2kurtz_v2_grunt1_ranged1_saratoga_wa",
+"base": "Character.2kurtz_v2_grunt1_ranged1_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer1_ranged1_kenshin_mb",
+"base": "Character.animals_bouncer1_ranged1_kenshin_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer1_ranged1_omaha_mb",
+"base": "Character.animals_bouncer1_ranged1_omaha_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer2_hmelee2_fists_mba_rare",
+"base": "Character.animals_bouncer2_hmelee2_fists_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer2_hmelee2_hammer_mba_rare",
+"base": "Character.animals_bouncer2_hmelee2_hammer_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer2_melee2_fists_mb",
+"base": "Character.animals_bouncer2_melee2_fists_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer2_ranged2_burya_mb",
+"base": "Character.animals_bouncer2_ranged2_burya_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer2_ranged2_omaha_mb",
+"base": "Character.animals_bouncer2_ranged2_omaha_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_bouncer3_hmelee3_fists_mba_elite",
+"base": "Character.animals_bouncer3_hmelee3_fists_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite2_hmelee2_fists_mba_rare",
+"base": "Character.animals_elite2_hmelee2_fists_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite2_hmelee2_hammer_mba_rare",
+"base": "Character.animals_elite2_hmelee2_hammer_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite2_ranged3_burya_mba_rare",
+"base": "Character.animals_elite2_ranged3_burya_mba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite2_shotgun3_carnage_wba_elite",
+"base": "Character.animals_elite2_shotgun3_carnage_wba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite2_shotgun3_testera_wba_elite",
+"base": "Character.animals_elite2_shotgun3_testera_wba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite3_gunner3_hmg_mba_elite",
+"base": "Character.animals_elite3_gunner3_hmg_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite3_hmelee3_fists_mba_elite",
+"base": "Character.animals_elite3_hmelee3_fists_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_elite3_shotgun3_carnage_mba_elite",
+"base": "Character.animals_elite3_shotgun3_carnage_mba_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt1_ranged1_nova_mb",
+"base": "Character.animals_grunt1_ranged1_nova_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt1_ranged1_pulsar_mb",
+"base": "Character.animals_grunt1_ranged1_pulsar_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_hmelee2_fists_wba_rare",
+"base": "Character.animals_grunt2_hmelee2_fists_wba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_hmelee2_hammer_wba_rare",
+"base": "Character.animals_grunt2_hmelee2_hammer_wba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_melee2_hammer_mb",
+"base": "Character.animals_grunt2_melee2_hammer_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_melee2_machete_mb",
+"base": "Character.animals_grunt2_melee2_machete_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_ranged2_overture_mb",
+"base": "Character.animals_grunt2_ranged2_overture_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_ranged2_pulsar_mb",
+"base": "Character.animals_grunt2_ranged2_pulsar_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt2_shotgun2_igla_wba_rare",
+"base": "Character.animals_grunt2_shotgun2_igla_wba_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_animals_grunt3_gunner2_defender_mb_rare",
+"base": "Character.animals_grunt3_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_agent_fmelee2rare_katana_ma_rare",
+"base": "Character.arasaka_agent_fmelee2rare_katana_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_agent_fmelee2rare_katana_wa_rare",
+"base": "Character.arasaka_agent_fmelee2rare_katana_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_agent_franged2_yukimura_wa_rare",
+"base": "Character.arasaka_agent_franged2_yukimura_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_agent_fshotgun2_tactician_ma_rare",
+"base": "Character.arasaka_agent_fshotgun2_tactician_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_agent_fshotgun2_tactician_wa_rare",
+"base": "Character.arasaka_agent_fshotgun2_tactician_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_bodyguard_hmelee2_fists_mb_rare",
+"base": "Character.arasaka_bodyguard_hmelee2_fists_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_bodyguard_ranged3_kenshin_mb_rare",
+"base": "Character.arasaka_bodyguard_ranged3_kenshin_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_bodyguard_ranged3_masamune_mb_rare",
+"base": "Character.arasaka_bodyguard_ranged3_masamune_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_cyborg_franged3_shingen_ma_elite",
+"base": "Character.arasaka_cyborg_franged3_shingen_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_cyborg_franged3_shingen_wa_elite",
+"base": "Character.arasaka_cyborg_franged3_shingen_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_cyborg_fshotgun3_zhuo_ma_elite",
+"base": "Character.arasaka_cyborg_fshotgun3_zhuo_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_netrunner_netrunner2_yukimura_ma_rare",
+"base": "Character.arasaka_netrunner_netrunner2_yukimura_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_netrunner_netrunner2_yukimura_wa_rare",
+"base": "Character.arasaka_netrunner_netrunner2_yukimura_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_ninja_fmelee3_katana_wa_elite",
+"base": "Character.arasaka_ninja_fmelee3_katana_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_ninja_fmelee3_mantis_ma_elite",
+"base": "Character.arasaka_ninja_fmelee3_mantis_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_ninja_fmelee3_mantis_wa_elite",
+"base": "Character.arasaka_ninja_fmelee3_mantis_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_ranger1_ranged2_masamune_ma",
+"base": "Character.arasaka_ranger1_ranged2_masamune_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_ranger1_ranged2_shingen_ma",
+"base": "Character.arasaka_ranger1_ranged2_shingen_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_ranger1_ranged2_shingen_wa",
+"base": "Character.arasaka_ranger1_ranged2_shingen_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_rare2_gunner3_hmg_mm_elite",
+"base": "Character.arasaka_rare2_gunner3_hmg_mm_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_rare2_hmelee3_fists_mm_elite",
+"base": "Character.arasaka_rare2_hmelee3_fists_mm_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_sniper_sniper3_ashura_ma_elite",
+"base": "Character.arasaka_sniper_sniper3_ashura_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_sniper_sniper3_nekomata_ma_elite",
+"base": "Character.arasaka_sniper_sniper3_nekomata_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_soldier1_ranged3_masamune_mah_rare",
+"base": "Character.arasaka_soldier1_ranged3_masamune_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_soldier2_shotgun2_tactician_mah_rare",
+"base": "Character.arasaka_soldier2_shotgun2_tactician_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_tank2_gunner2_defender_mb_rare",
+"base": "Character.arasaka_tank2_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_arasaka_terminator_shotgun3_zhuo_mah_elite",
+"base": "Character.arasaka_terminator_shotgun3_zhuo_mah_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstom_strong_shotgun2_carnage_ma_rare",
+"base": "Character.maelstom_strong_shotgun2_carnage_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstom_strong_shotgun2_igla_ma",
+"base": "Character.maelstom_strong_shotgun2_igla_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_fast2_fmelee2_knife_ma_rare",
+"base": "Character.maelstrom_fast2_fmelee2_knife_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_fast_fmelee2_machete_ma_rare",
+"base": "Character.maelstrom_fast_fmelee2_machete_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_fast_fmelee3_mantis_wa_elite",
+"base": "Character.maelstrom_fast_fmelee3_mantis_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_fast_franged2_pulsar_ma_rare",
+"base": "Character.maelstrom_fast_franged2_pulsar_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_fast_sniper2_grad_ma",
+"base": "Character.maelstrom_fast_sniper2_grad_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt1_melee1_knife_ma",
+"base": "Character.maelstrom_grunt1_melee1_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt1_ranged1_copperhead_ma",
+"base": "Character.maelstrom_grunt1_ranged1_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt1_ranged1_copperhead_wa",
+"base": "Character.maelstrom_grunt1_ranged1_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt1_ranged1_lexington_wa",
+"base": "Character.maelstrom_grunt1_ranged1_lexington_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_melee2_hammer_ma",
+"base": "Character.maelstrom_grunt2_melee2_hammer_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_melee2_machete_ma",
+"base": "Character.maelstrom_grunt2_melee2_machete_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_melee2_machete_wa",
+"base": "Character.maelstrom_grunt2_melee2_machete_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_ranged2_ajax_ma",
+"base": "Character.maelstrom_grunt2_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_ranged2_ajax_wa",
+"base": "Character.maelstrom_grunt2_ranged2_ajax_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_ranged2_copperhead_ma",
+"base": "Character.maelstrom_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_grunt2_ranged2_copperhead_wa",
+"base": "Character.maelstrom_grunt2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_netrunner_netrunner2_lexington_ma",
+"base": "Character.maelstrom_netrunner_netrunner2_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_strong_gunner2_defender_mb_rare",
+"base": "Character.maelstrom_strong_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_maelstrom_techie_grenadier2_lexington_ma",
+"base": "Character.maelstrom_techie_grenadier2_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_android_android2_ajax_ma",
+"base": "Character.militech_android_android2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_android_android2_crusher_ma",
+"base": "Character.militech_android_android2_crusher_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_enforcer2_shotgun2_tactician_mah_rare",
+"base": "Character.militech_enforcer2_shotgun2_tactician_mah_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_enforcer3_gunner3_HMG_mb_elite",
+"base": "Character.militech_enforcer3_gunner3_HMG_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_ranger1_ranged1_lexington_ma",
+"base": "Character.militech_ranger1_ranged1_lexington_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_ranger1_ranged1_saratoga_ma",
+"base": "Character.militech_ranger1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_ranger2_ranged2_ajax_ma",
+"base": "Character.militech_ranger2_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_ranger2_ranged2_omaha_ma",
+"base": "Character.militech_ranger2_ranged2_omaha_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_recon_sniper2_achilles_ma_rare",
+"base": "Character.militech_recon_sniper2_achilles_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_soldier3_shotgun3_crusher_mah_elite",
+"base": "Character.militech_soldier3_shotgun3_crusher_mah_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_tech_franged2_omaha_ma_rare",
+"base": "Character.militech_tech_franged2_omaha_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_militech_tech_grenadier2_omaha_ma_rare",
+"base": "Character.militech_tech_grenadier2_omaha_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_butcher3_hmelee2_machete_mb_rare",
+"base": "Character.scavenger_butcher3_hmelee2_machete_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_elite2_shotgun_igla_ma",
+"base": "Character.scavenger_elite2_shotgun_igla_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_elite2_shotgun_tactician_ma",
+"base": "Character.scavenger_elite2_shotgun_tactician_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_elite3_sniper2_grad_ma",
+"base": "Character.scavenger_elite3_sniper2_grad_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_fast2_fmelee2rare_knife_ma_rare",
+"base": "Character.scavenger_fast2_fmelee2rare_knife_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_fast3_fmelee3_machete_wa_elite",
+"base": "Character.scavenger_fast3_fmelee3_machete_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_melee1_fists_ma",
+"base": "Character.scavenger_grunt1_melee1_fists_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_melee1_pipewrench_ma",
+"base": "Character.scavenger_grunt1_melee1_pipewrench_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_melee1_tireiron_ma",
+"base": "Character.scavenger_grunt1_melee1_tireiron_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_ranged1_nova_ma",
+"base": "Character.scavenger_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_ranged1_nova_wa",
+"base": "Character.scavenger_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_ranged1_pulsar_ma",
+"base": "Character.scavenger_grunt1_ranged1_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_ranged1_pulsar_wa",
+"base": "Character.scavenger_grunt1_ranged1_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_ranged1_slaughtomatic_ma",
+"base": "Character.scavenger_grunt1_ranged1_slaughtomatic_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt1_ranged1_slaughtomatic_wa",
+"base": "Character.scavenger_grunt1_ranged1_slaughtomatic_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt2_melee2_knife_ma",
+"base": "Character.scavenger_grunt2_melee2_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt2_melee2_knife_wa",
+"base": "Character.scavenger_grunt2_melee2_knife_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt2_ranged2_copperhead_ma",
+"base": "Character.scavenger_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt2_ranged2_copperhead_wa",
+"base": "Character.scavenger_grunt2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt2_ranged2_pulsar_ma",
+"base": "Character.scavenger_grunt2_ranged2_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_grunt2_ranged2_pulsar_wa",
+"base": "Character.scavenger_grunt2_ranged2_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_netrunner2_netrunner2_nova_wa_rare",
+"base": "Character.scavenger_netrunner2_netrunner2_nova_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_scavenger_strong3_gunner2_defender_mb_rare",
+"base": "Character.scavenger_strong3_gunner2_defender_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_hooligan_ranged1_nova_ma",
+"base": "Character.sixthstreet_hooligan_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_hooligan_ranged1_nova_wa",
+"base": "Character.sixthstreet_hooligan_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_hooligan_ranged1_saratoga_ma",
+"base": "Character.sixthstreet_hooligan_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_hooligan_ranged1_saratoga_wa",
+"base": "Character.sixthstreet_hooligan_ranged1_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_menace1_fmelee2_baton_wa_rare",
+"base": "Character.sixthstreet_menace1_fmelee2_baton_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_menace1_fshotgun2_tactician_wa_rare",
+"base": "Character.sixthstreet_menace1_fshotgun2_tactician_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_menace1_shotgun2_igla_ma",
+"base": "Character.sixthstreet_menace1_shotgun2_igla_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_menace1_shotgun2_tactician_ma",
+"base": "Character.sixthstreet_menace1_shotgun2_tactician_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_patrol2_melee2_baseball_wa",
+"base": "Character.sixthstreet_patrol2_melee2_baseball_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_patrol2_melee2_baton_wa",
+"base": "Character.sixthstreet_patrol2_melee2_baton_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_patrol2_ranged2_ajax_wa",
+"base": "Character.sixthstreet_patrol2_ranged2_ajax_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_patrol2_shotgun3_satara_ma_elite",
+"base": "Character.sixthstreet_patrol2_shotgun3_satara_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_prepers3_grenadier2_nova_ma_rare",
+"base": "Character.sixthstreet_prepers3_grenadier2_nova_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_prepers3_shotgun3_carnage_ma_rare",
+"base": "Character.sixthstreet_prepers3_shotgun3_carnage_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_sniper2_sniper2_grad_ma_rare",
+"base": "Character.sixthstreet_sniper2_sniper2_grad_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_sixthstreet_veteran3_ranged2_ajax_ma",
+"base": "Character.sixthstreet_veteran3_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker1_ranged1_nue_ma",
+"base": "Character.tyger_claws_biker1_ranged1_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker1_ranged1_nue_wa",
+"base": "Character.tyger_claws_biker1_ranged1_nue_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker1_ranged1_saratoga_ma",
+"base": "Character.tyger_claws_biker1_ranged1_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker2_melee2_baseball_ma",
+"base": "Character.tyger_claws_biker2_melee2_baseball_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker2_ranged2_copperhead_ma",
+"base": "Character.tyger_claws_biker2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker2_ranged2_copperhead_wa",
+"base": "Character.tyger_claws_biker2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker2_ranged2_shingen_ma",
+"base": "Character.tyger_claws_biker2_ranged2_shingen_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker2_ranged2_shingen_wa",
+"base": "Character.tyger_claws_biker2_ranged2_shingen_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_biker3_shotgun2_tactician_wa",
+"base": "Character.tyger_claws_biker3_shotgun2_tactician_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster1_melee1_knife_ma",
+"base": "Character.tyger_claws_gangster1_melee1_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster1_melee1_knife_wa",
+"base": "Character.tyger_claws_gangster1_melee1_knife_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster1_ranged1_copperhead_ma",
+"base": "Character.tyger_claws_gangster1_ranged1_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster1_ranged1_copperhead_wa",
+"base": "Character.tyger_claws_gangster1_ranged1_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster1_ranged1_nue_ma",
+"base": "Character.tyger_claws_gangster1_ranged1_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster2_ranged2_sidewinder_ma",
+"base": "Character.tyger_claws_gangster2_ranged2_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster2_ranged2_sidewinder_wa",
+"base": "Character.tyger_claws_gangster2_ranged2_sidewinder_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_gangster3_ranged3_sidewinder_ma",
+"base": "Character.tyger_claws_gangster3_ranged3_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_kunoichi_fmelee3_katana_wa_elite",
+"base": "Character.tyger_claws_kunoichi_fmelee3_katana_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_martial_fmelee2_fists_ma_rare",
+"base": "Character.tyger_claws_martial_fmelee2_fists_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_martial_fmelee2_katana_ma_rare",
+"base": "Character.tyger_claws_martial_fmelee2_katana_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_martial_hmelee2_StrongArms_ma",
+"base": "Character.tyger_claws_martial_hmelee2_StrongArms_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_martial_hmelee2_hammer_mb",
+"base": "Character.tyger_claws_martial_hmelee2_hammer_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_martial_hmelee3_StrongArms_mb",
+"base": "Character.tyger_claws_martial_hmelee3_StrongArms_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_ozeki_hmelee3_hammer_mb",
+"base": "Character.tyger_claws_ozeki_hmelee3_hammer_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tyger_claws_ozeki_hmelee3_kanabo_mb",
+"base": "Character.tyger_claws_ozeki_hmelee3_kanabo_mb",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_tygerclaw_gangster3_netrunner_nue_wa_rare",
+"base": "Character.tygerclaw_gangster3_netrunner_nue_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_melee1_baseball_ma",
+"base": "Character.valentinos_grunt1_melee1_baseball_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_melee1_knife_ma",
+"base": "Character.valentinos_grunt1_melee1_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_melee1_knife_wa",
+"base": "Character.valentinos_grunt1_melee1_knife_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_ranged1_nova_ma",
+"base": "Character.valentinos_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_ranged1_nova_wa",
+"base": "Character.valentinos_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_ranged1_nue_ma",
+"base": "Character.valentinos_grunt1_ranged1_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt1_ranged1_nue_wa",
+"base": "Character.valentinos_grunt1_ranged1_nue_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_melee2_knife_ma",
+"base": "Character.valentinos_grunt2_melee2_knife_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_melee2_machete_ma",
+"base": "Character.valentinos_grunt2_melee2_machete_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_melee2_machete_wa",
+"base": "Character.valentinos_grunt2_melee2_machete_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_ranged2_ajax_ma",
+"base": "Character.valentinos_grunt2_ranged2_ajax_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_ranged2_ajax_wa",
+"base": "Character.valentinos_grunt2_ranged2_ajax_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_ranged2_nue_ma",
+"base": "Character.valentinos_grunt2_ranged2_nue_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_ranged2_nue_wa",
+"base": "Character.valentinos_grunt2_ranged2_nue_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_ranged2_overture_ma",
+"base": "Character.valentinos_grunt2_ranged2_overture_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt2_ranged2_overture_wa",
+"base": "Character.valentinos_grunt2_ranged2_overture_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt3_fmelee2_knife_ma_rare",
+"base": "Character.valentinos_grunt3_fmelee2_knife_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt3_fmelee2_machete_ma_rare",
+"base": "Character.valentinos_grunt3_fmelee2_machete_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt4_hmelee2_fists_mb_rare",
+"base": "Character.valentinos_grunt4_hmelee2_fists_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_grunt4_hmelee2_knife_mb_rare",
+"base": "Character.valentinos_grunt4_hmelee2_knife_mb_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_machete_hmelee3_machete_mb_elite",
+"base": "Character.valentinos_machete_hmelee3_machete_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_shotgun3_shotgun3_testera_ma_elite",
+"base": "Character.valentinos_shotgun3_shotgun3_testera_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_sniper_sniper3_grad_wa_elite",
+"base": "Character.valentinos_sniper_sniper3_grad_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_valentinos_strong2_shotgun2_igla_ma_rare",
+"base": "Character.valentinos_strong2_shotgun2_igla_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt1_fmelee2rare_baseball_ma_rare",
+"base": "Character.voodooboys_grunt1_fmelee2rare_baseball_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt1_ranged2_saratoga_ma",
+"base": "Character.voodooboys_grunt1_ranged2_saratoga_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt1_ranged2_saratoga_wa",
+"base": "Character.voodooboys_grunt1_ranged2_saratoga_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt1_ranged2_sidewinder_ma",
+"base": "Character.voodooboys_grunt1_ranged2_sidewinder_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt1_ranged2_sidewinder_wa",
+"base": "Character.voodooboys_grunt1_ranged2_sidewinder_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt1coat_shotgun2_palica_ma",
+"base": "Character.voodooboys_grunt1coat_shotgun2_palica_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt2coat_shotgun2_palica_wa",
+"base": "Character.voodooboys_grunt2coat_shotgun2_palica_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_grunt3coat_shotgun3_zhuo_ma_elite",
+"base": "Character.voodooboys_grunt3coat_shotgun3_zhuo_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_netrunner2_netrunner2_lexington_ma_rare",
+"base": "Character.voodooboys_netrunner2_netrunner2_lexington_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_netrunner2_netrunner2_lexington_wa_rare",
+"base": "Character.voodooboys_netrunner2_netrunner2_lexington_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_voodooboys_netrunner3_netrunner3_quasar_wa_elite",
+"base": "Character.voodooboys_netrunner3_netrunner3_quasar_wa_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_ghost2_sniper2_achilles_ma_rare",
+"base": "Character.wraiths_ghost2_sniper2_achilles_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt1_ranged1_nova_ma",
+"base": "Character.wraiths_grunt1_ranged1_nova_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt1_ranged1_nova_wa",
+"base": "Character.wraiths_grunt1_ranged1_nova_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt1_ranged1_pulsar_ma",
+"base": "Character.wraiths_grunt1_ranged1_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt1_ranged1_pulsar_wa",
+"base": "Character.wraiths_grunt1_ranged1_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt2_ranged2_copperhead_ma",
+"base": "Character.wraiths_grunt2_ranged2_copperhead_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt2_ranged2_copperhead_wa",
+"base": "Character.wraiths_grunt2_ranged2_copperhead_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt2_ranged2_pulsar_ma",
+"base": "Character.wraiths_grunt2_ranged2_pulsar_ma",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_grunt2_ranged2_pulsar_wa",
+"base": "Character.wraiths_grunt2_ranged2_pulsar_wa",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_operator3_shotgun2_crusher_ma_rare",
+"base": "Character.wraiths_operator3_shotgun2_crusher_ma_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_prisoner_fmelee3_fists_ma_elite",
+"base": "Character.wraiths_prisoner_fmelee3_fists_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_strong_gunner3_hmg_mb_elite",
+"base": "Character.wraiths_strong_gunner3_hmg_mb_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_warrior3_melee3_hammer_wa_rare",
+"base": "Character.wraiths_warrior3_melee3_hammer_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_warrior3_ranged3_quasar_wa_rare",
+"base": "Character.wraiths_warrior3_ranged3_quasar_wa_rare",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_warrior3_shotgun3_palica_ma_elite",
+"base": "Character.wraiths_warrior3_shotgun3_palica_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.Reinforcement_wraiths_warrior3_shotgun3_satara_ma_elite",
+"base": "Character.wraiths_warrior3_shotgun3_satara_ma_elite",
+"own": [
+"tags"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_officer_ma",
+"base": "Character.prevention_unit_base",
+"own": [
+"abilities",
+"affiliation",
+"alertedSensesPreset",
+"appearanceName",
+"archetypeData",
+"baseAttitudeGroup",
+"combatSensesPreset",
+"displayName",
+"dropsAmmoOnDeathChance",
+"dropsMoneyOnDeath",
+"dropsWeaponOnDeath",
+"entityTemplatePath",
+"lootBagEntity",
+"primaryEquipment",
+"rarity",
+"relaxedSensesPreset",
+"secondaryEquipment",
+"sensePreset",
+"squadParamsID",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"visualTags"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_av_officer_ma",
+"base": "Character.leo_prevention_trauma_officer_ma",
+"own": [
+"abilities",
+"contentAssignment",
+"displayName",
+"quest",
+"rarity",
+"relaxedSensesPreset",
+"sensePreset",
+"skipDisplayArchetype",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"uiNameplate",
+"useForcedTBHZOffset"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_soldier_shotgun_ma",
+"base": "Character.prevention_unit_base",
+"own": [
+"abilities",
+"affiliation",
+"alertedSensesPreset",
+"appearanceName",
+"archetypeData",
+"baseAttitudeGroup",
+"combatSensesPreset",
+"displayName",
+"dropsAmmoOnDeathChance",
+"dropsMoneyOnDeath",
+"dropsWeaponOnDeath",
+"entityTemplatePath",
+"lootBagEntity",
+"primaryEquipment",
+"rarity",
+"relaxedSensesPreset",
+"secondaryEquipment",
+"sensePreset",
+"squadParamsID",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"visualTags"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_av_soldier_shotgun_ma",
+"base": "Character.leo_prevention_trauma_soldier_shotgun_ma",
+"own": [
+"abilities",
+"contentAssignment",
+"displayName",
+"quest",
+"rarity",
+"relaxedSensesPreset",
+"sensePreset",
+"skipDisplayArchetype",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"uiNameplate",
+"useForcedTBHZOffset"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_soldier_smg_ma",
+"base": "Character.prevention_unit_base",
+"own": [
+"abilities",
+"affiliation",
+"alertedSensesPreset",
+"appearanceName",
+"archetypeData",
+"baseAttitudeGroup",
+"combatSensesPreset",
+"displayName",
+"dropsAmmoOnDeathChance",
+"dropsMoneyOnDeath",
+"dropsWeaponOnDeath",
+"entityTemplatePath",
+"lootBagEntity",
+"primaryEquipment",
+"rarity",
+"relaxedSensesPreset",
+"secondaryEquipment",
+"sensePreset",
+"squadParamsID",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"visualTags"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_av_soldier_smg_ma",
+"base": "Character.leo_prevention_trauma_soldier_smg_ma",
+"own": [
+"abilities",
+"contentAssignment",
+"displayName",
+"quest",
+"rarity",
+"relaxedSensesPreset",
+"sensePreset",
+"skipDisplayArchetype",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"uiNameplate",
+"useForcedTBHZOffset"
+]
+},
+{
+"name": "Character.leo_prevention_trauma_soldier_smg_ma2",
+"base": "Character.prevention_unit_base",
+"own": [
+"abilities",
+"affiliation",
+"alertedSensesPreset",
+"appearanceName",
+"archetypeData",
+"baseAttitudeGroup",
+"combatSensesPreset",
+"displayName",
+"dropsAmmoOnDeathChance",
+"dropsMoneyOnDeath",
+"dropsWeaponOnDeath",
+"entityTemplatePath",
+"lootBagEntity",
+"primaryEquipment",
+"rarity",
+"relaxedSensesPreset",
+"secondaryEquipment",
+"sensePreset",
+"squadParamsID",
+"statModifierGroups",
+"statModifiers",
+"tags",
+"threatTrackingPreset",
+"visualTags"
+]
+},
+{
+"name": "Character.vdafterlife_netrunner_netrunner2_yukimura_ma_rare",
+"base": "Character.afterlife_netrunner_netrunner2_yukimura_ma_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_fmelee3_katana_ma_elite",
+"base": "Character.afterlife_rare_fmelee3_katana_ma_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_fmelee3_katana_wa_elite",
+"base": "Character.afterlife_rare_fmelee3_katana_wa_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_fmelee3_mantis_ma_elite",
+"base": "Character.afterlife_rare_fmelee3_mantis_ma_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_fmelee3_mantis_wa_elite",
+"base": "Character.afterlife_rare_fmelee3_mantis_wa_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_franged2_ajax_ma_rare",
+"base": "Character.afterlife_rare_franged2_ajax_ma_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_franged2_ajax_wa_rare",
+"base": "Character.afterlife_rare_franged2_ajax_wa_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_franged2_overture_wa_rare",
+"base": "Character.afterlife_rare_franged2_overture_wa_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_franged2_saratoga_ma_rare",
+"base": "Character.afterlife_rare_franged2_saratoga_ma_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_franged2_saratoga_wa_rare",
+"base": "Character.afterlife_rare_franged2_saratoga_wa_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_fshotgun3_zhuo_mb_elite",
+"base": "Character.afterlife_rare_fshotgun3_zhuo_mb_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_gunner3_hmg_mb_elite",
+"base": "Character.afterlife_rare_gunner3_hmg_mb_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdafterlife_rare_sniper3_ashura_ma_elite",
+"base": "Character.afterlife_rare_sniper3_ashura_ma_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_fast_fmelee2_knife_wa_rare",
+"base": "Character.generic_fast_fmelee2_knife_wa_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_fast_fmelee2_machete_ma_rare",
+"base": "Character.generic_fast_fmelee2_machete_ma_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_grunt_melee1_knife_ma",
+"base": "Character.generic_grunt_melee1_knife_ma",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_grunt_ranged1_pulsar_ma",
+"base": "Character.generic_grunt_ranged1_pulsar_ma",
+"own": [
+"affiliation",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_grunt_ranged1_pulsar_wa",
+"base": "Character.generic_grunt_ranged1_pulsar_wa",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_grunt_ranged1_slaughtomatic_ma",
+"base": "Character.generic_grunt_ranged1_slaughtomatic_ma",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_grunt_ranged1_slaughtomatic_wa",
+"base": "Character.generic_grunt_ranged1_slaughtomatic_wa",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_gunner_gunner3_hmg_mb_elite",
+"base": "Character.generic_gunner_gunner3_hmg_mb_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_merc_ranged2_ajax_ma",
+"base": "Character.generic_merc_ranged2_ajax_ma",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_merc_ranged2_ajax_wa",
+"base": "Character.generic_merc_ranged2_ajax_wa",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_merc_ranged2_copperhead_ma",
+"base": "Character.generic_merc_ranged2_copperhead_ma",
+"own": [
+"affiliation",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_merc_ranged2_copperhead_wa",
+"base": "Character.generic_merc_ranged2_copperhead_wa",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_netrunner_netrunner_chao_ma_rare",
+"base": "Character.generic_netrunner_netrunner_chao_ma_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_netrunner_netrunner_chao_wa_rare",
+"base": "Character.generic_netrunner_netrunner_chao_wa_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_shotgun_fshotgun2_palica_ma",
+"base": "Character.generic_shotgun_fshotgun2_palica_ma",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_shotgun_shotgun3_carnage_mb_elite",
+"base": "Character.generic_shotgun_shotgun3_carnage_mb_elite",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+},
+{
+"name": "Character.vdgeneric_sniper_sniper2_grad_ma_rare",
+"base": "Character.generic_sniper_sniper2_grad_ma_rare",
+"own": [
+"affiliation",
+"baseAttitudeGroup",
+"tags"
+]
+}
+]
+}

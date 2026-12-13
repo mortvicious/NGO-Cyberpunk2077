@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CE Transition Progress</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b1f24;--mute:#66707a;--line:#e2e6ea;--ok:#1f8a4c;--okbg:#e5f5ec;--wait:#b26b00;--waitbg:#fff3df;--todo:#6b7480;--todobg:#eef0f3;--bad:#c0392b;--badbg:#fdecea;--acc:#2f6fdb}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f25;--ink:#e6e9ed;--mute:#9aa4ae;--line:#2b323a;--ok:#4cc27e;--okbg:#14301f;--wait:#f0a63a;--waitbg:#33270f;--todo:#9aa4ae;--todobg:#222831;--bad:#ff6b5b;--badbg:#3a1a17;--acc:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--mute);font-size:13px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kpi b{font-size:20px;display:block}.kpi span{color:var(--mute);font-size:12px}
+.bar{height:8px;background:var(--todobg);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+ul.chk{list-style:none;margin:0;padding:0}ul.chk li{display:flex;gap:8px;padding:4px 0;border-top:1px solid var(--line)}ul.chk li:first-child{border-top:0}
+.st{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.done .st{background:var(--okbg);color:var(--ok)}.wait .st{background:var(--waitbg);color:var(--wait)}.todo .st{background:var(--todobg);color:var(--todo)}.bad .st{background:var(--badbg);color:var(--bad)}
+.note{color:var(--mute);font-size:12px;display:block}
+.phase{margin-top:12px}.phase h3{font-size:14px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:1px 7px;border-radius:9px;background:var(--todobg);color:var(--todo);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.wait{background:var(--waitbg);color:var(--wait)}
+ol.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}ol.tl li{position:relative;padding:0 0 10px 10px}
+ol.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+ol.tl time{color:var(--mute);font-size:12px;display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.empty{color:var(--mute)}
+.dec td:first-child{white-space:nowrap;color:var(--mute)}
+footer{color:var(--mute);font-size:12px;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<div id="app"></div>
+</main>
+<script>
+// ======================================================================================================
+// DATA - Claude updates this block after every step and every "check logs". Reload the page to see it.
+// status: "done" | "wait" (waiting on the player / play) | "todo" | "bad" (broken / failed)
+// ======================================================================================================
+const DATA = {
+  updated: "2026-12-06 20:40 (you still saw no effects: now the glitch plays on the enemy's own body, Sandevistan Addons draws its ghost copies on every fast enemy and every blink, and the test names each of its 17 steps on screen - not played)",
+  goal: "Enemies that are really challenging, thinking, aware and lore-accurate - on top of Combat Evolved, in the Vortex profile 'Combat Evolved test'. Default profile stays untouched as the reference.",
+  targets: [
+    ["Enemies leave the squad game near V and fight one on one with our techniques (contact phase)", "Phase 2"],
+    ["Nearby teammates come to help an enemy in contact; count follows Combat Evolved's own rings", "Phase 2"],
+    ["Oda's movement for everyone: dash out of sights, short bursts then move, vanish & reappear, commit dash, heal out of sight", "Phase 3"],
+    ["Guns as deadly as the main profile, modded guns balanced on Gunsensical", "Phase 0"],
+    ["No clashes: our orders and Combat Evolved's never fight over one enemy; its Sandevistan never cut", "Phase 1"],
+    ["Cost of our checks stays under ~1 ms per squad check", "every session"],
+  ],
+  phases: [
+    { name: "Phase 0 - damage with Gunsensical", items: [
+      ["done", "Decision: enemy guns x3.5 (was x7 = ~x15 vanilla with Gunsensical)", "set in CombatEvolved.json + dev_tools copy, game closed; old file in CP2077_mod_backups"],
+      ["done", "Weapon Balance offline model leaves Gunsensical out of the vanilla base (like HARDCORE22)", "tweak_model.py; balance.json: 62 guns, no character moved; tests 52 + 42 pass"],
+      ["done", "After a load: balance_log.txt read - 62 guns set on the live base (32 per bullet up, 38 fire rate back); Enemy Arsenal: 813 loadouts carry modded guns", "Sabbath patch (Nexus 29203): not needed for now"],
+    ]},
+    { name: "Phase 1 - clash fixes, then the one-enemy techniques on", items: [
+      ["done", "Our orders wait while Combat Evolved has the enemy on its own order (move, covering fire, flight, walk back, scavenge, lore anim)", "LFForeign.OwnFight -> LFCe.Busy; counted: 'Combat Evolved's order N' on the gait line"],
+      ["done", "Our time bursts skip Combat Evolved's enemy Sandevistan and never clear it", "its Sandevistan now also counts as 'Sandevistan running' for hit and run, behind V, dash and fire, in-place avoid"],
+      ["done", "Wrap overlaps reviewed (6 pairs) - all chain; reload discipline left off (needs the Much Better AI bridge)", "see Decisions"],
+      ["done", "Standalone 'Local Fixes - Combat Evolved patch' (your request): CE link, CE crash fix, silencer fix, Enemy Tactics switch policy", "core copy no longer carries CE files"],
+      ["done", "Switch policy stage 1: 21 one-enemy switches on, squad layer off", "applied once on next start; your later menu changes stay"],
+      ["done", "Compiled offline with both mods; real Combat Evolved branches proven compiled (planted-error test)", "check_ce_profile.py: OK"],
+      ["done", "Vortex: patch installed, core copy replaced, patch after Combat Evolved, deployed", "00:53 · verify_ce_deploy: ALL EQUAL · installed scripts compile"],
+      ["done", "Played 01:05-01:10; logs read", "no crash; Combat Evolved held enemies 245 times; micro-strafing 15 bouts; implant techniques had no candidates"],
+    ]},
+    { name: "Phase 1b - enemy implants like Enemies of NC", items: [
+      ["done", "Heavy guns: sprint, dodge, air dodge back (Gunsensical took them away); slower walk stays", "CE patch: gunsensical_heavy_moves.yaml · in the game, not played"],
+      ["done", "Enemy Implants: ENC's hand-picked cyberware on Combat Evolved's enemies (449 archetypes + 101 characters; Sandevistan 235, Kerenzikov 113, Berserk 47, camo 20, dash, sight, armour, grenades ...)", "CE patch, menu 'Enemy Implants' (11 kinds) · test 40/40 · deployed, not played"],
+      ["done", "Played S2: 1900 implants on 507 records; behind V 3 sent / 2 arrived (were 0); hit and run 2 started (were 0) but neither got out to shoot", "next: find why the dash out ends early (log the reason)"],
+    ]},
+    { name: "Phase 2 - contact phase ('duel')", items: [
+      ["done", "Settle the design with the player: trigger, duel brain, help orders, exit, logs", "settled 12-05 18:31"],
+      ["done", "Build: Duel.reds, fields in Breach.reds, Duel menu, tests", "on in both profiles since 12-05 22:00"],
+      ["todo", "Hold Combat Evolved off an enemy in contact with its own 'LoreAnim' hold (status tag) - covers the stand-still phases of our moves", "idea found in Phase 1"],
+    ]},
+    { name: "Phase 3 - Oda's movement in the duel menu", items: [
+      ["done", "1 never still in V's sights (dash L/R/back when aimed at)", "duel dodges by rank, snap dodges on her shot / a hit"],
+      ["done", "2 short bursts from a spot with a line, then move", "fires before its next dodge; strafe timers x0.4"],
+      ["todo", "3 break line of sight, come back from another angle (camo if it has one)", "Phase 4 item 5"],
+      ["wait", "4 committed dash / leap when V reloads, heals or pops her Sandevistan", "Phase 4 item 6 - deployed 12-06 01:00, not played"],
+      ["todo", "5 pull back to heal out of sight, then return", "Phase 4 item 7"],
+      ["done", "6 variety by per-move rests", "chain + gap by rank"],
+    ]},
+    { name: "Phase 4 - the duel as a system (harder to catch, not more bullets)", items: [
+      ["done", "1 per-duel log + summary section 3c", "played: duels 2.5 s vs gunmen, idle 9-19 %"],
+      ["done", "2 shoot while moving: strafe timers x0.4, strafe legs facing V", "legs stopped their fire - fixed 23:50 (fire window, legs with a line only after 2.4 s)"],
+      ["done", "3 snap dodges on her shot / a hit by rank", "seen firing"],
+      ["todo", "4 hold an angle when V breaks line of sight", "skipped by you 12-06 - not built"],
+      ["todo", "5 break line of sight, re-enter from another angle (camo users cloak)", "next build, with 7"],
+      ["done", "6 commit-rush for gunmen on V's reload / heal / Sandevistan", "played 12-06 01:19: 0.4 per duel, some fired within 1.5 s"],
+      ["todo", "7 pull back to heal out of sight, then return", "next build, with 5"],
+      ["done", "10a pursuit log + duels kept through your move + fire at the mover (P0-P2)", "played 12-06 02:37"],
+      ["done", "10b tails (Sandevistan / Kerenzikov run at your lead point in bursts) + one cut-off runs into your path (P8, P5)", "built 02:55; played with the blink"],
+      ["done", "Blink + chains (P9): Sandevistan / Kerenzikov chasers teleport beside you or your aim point, 3-4 / 5-10 / 20-40 in a row, then give up", "played 15:22-16:36: works; fire after landing fixed 16:14, landing lead 16:27"],
+      ["wait", "Blink on roofs: land on the street below with a line up at you; 1.5 s to fire after each landing", "16:40, not played (16:36 had 78 no-spot on roofs)"],
+      ["done", "Every teleport inside your view (35 deg; blinks re-aimed if you turned, else dropped; Cyber Enemies flash step moved into view or undone)", "played 19:14: blinks 3-31 deg off your view, 6 flash steps behind you moved into view"],
+      ["wait", "Teleports you can see happen: vanish 0.7 s (glitch, cloak shimmer, flash), the way it came drawn (up the wall to a roof / down / from the side), a sprint in from 7 m aside with a trail, appear 0.5 s; pickers and times in the menu", "19:50, your request - not played"],
+      ["wait", "One trail on every enemy in fast time (game, Enemies of NC, Combat Evolved, ours): Oda's Sandevistan trail + glitch afterimages", "19:50, your request - not played"],
+      ["done", "Effects fix: world effects kept alive, a Test the effects button", "20:14 test: nothing showed - the world effects draw nothing"],
+      ["wait", "Visible effects, second try: hack glitch on the enemy's body, Blackwall impact in the world, Sandevistan Addons' ghost copies on every fast enemy and every blink; a 17-step test named on screen", "20:40 - not played"],
+      ["todo", "Chasers that land below you on a roof never fired (0 of 42 at 19:14; 2 of 5 at 19:50 on level ground) - find why", "next"],
+      ["todo", "10c P6: up to 3 far enemies without a line bound 6-10 m toward where you will land, behind walls; cancelled when you stop or look at them", "next build"],
+      ["todo", "10c P7: faster push where you land (breach hold x0.4 drilled / aggressive, x0.6 street); grenade to your landing point if the order takes a position", "next build, with P6"],
+      ["todo", "8 melee: back off her swing, stop short + sidestep, fake lunge", "after 10 (needs V's melee state researched)"],
+      ["todo", "11 research: enemies jumping and changing surfaces to follow you onto roofs", "your request 12-06 02:20: research only, then decide"],
+      ["wait", "9 two-on-one timing: teammates fire sooner when her aim settles on a duellist", "deployed 12-06 01:00, not played - a burst of their own time, not a held shot (no script can hold an enemy's fire)"],
+      ["wait", "Wider reach: enemies firing at you duel, near 25 m, aim 6 deg / 1 m, a duel lasts 8 s out of sight", "deployed 12-06 01:10, not played (was 8-20 % of fight time in a duel)"],
+      ["todo", "Tuning by rank / faction / temperament / named characters", "after 5-9 are played"],
+    ]},
+    { name: "Side work 12-06 - every street enemy, Cyber Enemies", items: [
+      ["wait", "585 enemies other mods add as copies follow their original (Enemies of NC tier / brain / loadout)", "18:30, not played - arsenal_log copies: line"],
+      ["wait", "Streets of Night City squads take our orders; tough: log line for enemies that will not go down; Cyberbane fair volley off", "18:30, not played"],
+      ["wait", "Cyber Enemies radar / threat detector / AWACS on; flash step for every Sandevistan owner, radar / AWACS for netrunners and corp officers, threat detector for hostile officers", "19:20, not played - chrome: lines"],
+      ["wait", "Brigitte, the 5 Voodoo elders, 3 security guards: Enemies of NC boss brain kept + Cyber Enemies abilities back; Brigitte high health", "19:20, not played (the other 13 of the 22 values kept as Enemies of NC set them: harder)"],
+      ["wait", "Our modules learn: camo users count as unseen for behind-V runs; flash-step landings snap; radar keeps the chase going", "19:20, not played"],
+      ["todo", "Watch: neutral gang members with Cyber Enemies own threat detector may start a fight when you stare at them (its design)", "your call after a session"],
+    ]},
+    { name: "Later", items: [
+      ["todo", "Phase 2 leftover: hold Combat Evolved off an enemy in contact (LoreAnim tag)", "CE profile only"],
+      ["todo", "W: enemy sight by daylight, weather, light", "designed in the next-round doc"],
+      ["todo", "Presets (Lore / Hard / Brutal)", ""],
+      ["todo", "HUD lines for tactics", ""],
+    ]},
+  ],
+  timeline: [
+    ["2026-12-04", "Combat Evolved test profile made; CE crash fix (dropped-item list from job threads); enemy damage raised"],
+    ["2026-12-05 00:30", "Your decisions: move to the CE profile, contact phase for all, techniques first, Oda's movement, Gunsensical"],
+    ["2026-12-05 00:40", "Plan written"],
+    ["2026-12-05", "Phase 0: Gunsensical left out of the balance base; damage x3.5"],
+    ["2026-12-05", "Phase 1: two clash fixes, wrap review, standalone CE patch, switch policy stage 1, compiled"],
+    ["2026-12-05 00:53", "Deployed in Vortex (done by Claude on the desktop); all files equal, compiles"],
+    ["2026-12-05 01:05", "S1 played (5 min, rain, indoors / outdoors): no crash; close-range moves barely started"],
+    ["2026-12-05 01:17", "Crash mid-fight: engine animation job hit a freed object - no mod frame on the stack"],
+    ["2026-12-05 01:40", "Heavy guns (SOR-22, snipers, LMGs): Gunsensical's no-sprint / no-dodge removed (CE patch yaml)"],
+    ["2026-12-05 02:30", "Enemy Implants deployed (ENC's cyberware choices, read from its own file)"],
+    ["2026-12-05 01:52", "S2: implants applied; behind V and hit and run start for the first time in this profile"],
+    ["2026-12-05 01:57", "Freeze (watchdog): status-effect flood on V refreshing the hotkey bar - same as 12-04; not CE / implants"],
+    ["2026-12-05 02:20", "Freeze guard deployed (hotkey refresh max 8 per frame + status_flood.log names the flooding effect)"],
+    ["2026-12-05 17:55", "Stutter: Shoot with Human Shields logged ~40 errors a second - our copy fixed"],
+    ["2026-12-05 18:00", "Slow to shoot: enemies may now fire while sprinting (Combat Revolution did this in the old pack)"],
+    ["2026-12-05 18:07", "Micro-strafing off in both profiles (orders with no purpose while V is unseen kept them from shooting)"],
+    ["2026-12-05 18:31", "Phases 2 + 3: duel mode - Oda footwork in close combat for every enemy (designed with you, built, deploys when the game closes)"],
+    ["2026-12-05 18:42", "Game closed at the main menu on the first start: a 21-value settings call from Lua - split in four, redeployed"],
+    ["2026-12-05 19:10", "Duel: they dodged on your steady aim before they could shoot - now each fires at you before its next dodge (or 1.5 s)"],
+    ["2026-12-05 19:36", "Harder baseline: Combat Evolved accuracy 150, difficulty 150, enemy gun damage 4.0, shorter burst pauses; duellists stand 0.8 s to aim after a move"],
+    ["2026-12-05 21:11", "Melee rework: enemies with no gun sprint at you (zig-zag under your aim, Animals a bit faster), melee duellists stop dodging at arm's reach, Combat Revolution's melee rules carried into the CE patch; main profile: Charge Jump + Berserk on"],
+    ["2026-12-05 23:00", "Duel as a system: per-duel log, shoot while moving, snap dodges (you: \"felt harder, snappier\")"],
+    ["2026-12-05 23:24", "Freeze: the game looped the Deadeye perk's two effects on V inside one frame (3 dumps) - guard deployed 00:10"],
+    ["2026-12-05 23:50", "Strafe legs held enemy fire - fixed; focus whoosh muted; log for gonks that ignore you"],
+    ["2026-12-06 00:55", "Gonks that ignore you: Scavengers set neutral by Streets of Night City / reputation mods, not ours; log sharpened"],
+    ["2026-12-06 01:00", "Phase 4 items 6 + 9: gunmen rush in on your reload / heal / hack / Sandevistan; teammates fire sooner when your aim settles on one enemy"],
+    ["2026-12-06 01:10", "Duel reach widened: enemies that fire at you duel too; a duel survives 8 s out of sight"],
+    ["2026-12-06 01:30", "Tyger Claws, 13-17 at once: you died in 4 of 5 fights; duels 5.8 s; enemies firing at you behind low cover were not counted - fixed"],
+    ["2026-12-06 02:01", "20 at once: enemies firing at you now start duels (10 of 31); commit rushes never fired after arriving - same line test, fixed"],
+    ["2026-12-06 02:30", "Pursuit, first part: your moves between covers logged; duels kept while you relocate; enemies with a line keep firing at you"],
+    ["2026-12-06 02:39", "First pursuit data: you move about 10 m/s and almost never stop; enemies already know where you are within 2 m; most roofs you reach have no way up for them. Crash: the old engine heap one, not ours"],
+    ["2026-12-06 02:55", "Pursuit 10b: Sandevistan and Kerenzikov enemies chase you in short bursts aimed just ahead of you, stopping to shoot between them; one enemy that cannot see you runs into your path"],
+    ["2026-12-06 03:10", "The blink: when you flee, Sandevistan and Kerenzikov enemies flash out with their effect and reappear beside you or where you aim - also on roofs where they can stand; they give up after a while"],
+    ["2026-12-06 03:20", "Blink chains: chasers blink again every time you get away - 3-4 times for Kerenzikov regulars, up to 20-40 for Sandevistan officers; when you stop and fight they fight and keep their blinks for when you run again"],
+    ["2026-12-06 16:14", "Blink chasers now stop to shoot after every landing (up to about a second) and only blink again once you are out of their gun's reach; landings on your level, in sight of you, closer than before"],
+    ["2026-12-06 16:27", "Blinks land where you will be about a second later, not where you were; sword users land closer and keep chasing while they rush you; your slide works again"],
+    ["2026-12-06 16:40", "On roofs chasers blink to the street below you where they can see you and shoot up, instead of standing and waiting; more time to fire after each landing"],
+    ["2026-12-06 18:30", "Enemies other mods add as copies now get Enemies of NC's tiers, brains and loadouts; Streets of Night City's squads take our tactics too; an enemy that will not die gets a log line saying why; Cyberbane's people no longer miss their first shots on purpose"],
+    ["2026-12-06 19:20", "Cyber Enemies' radar, threat detector and AWACS on; every Sandevistan owner can flash step, netrunners and corp officers carry radar, officers a threat detector; Brigitte and the Voodoo elders keep Enemies of NC's boss brains and get Cyber Enemies' abilities back; blinks and flash steps land only inside your view"],
+    ["2026-12-06 19:30", "Status review: pursuit built and played up to the blink; three builds wait for a session (roof blinks, street enemies, Cyber Enemies + teleports in view)"],
+    ["2026-12-06 19:50", "Teleports in view work; now they vanish, come in from the side with a trail and appear, and every fast enemy leaves a trail"],
+    ["2026-12-06 20:00", "You saw no difference in the teleport look; the effects were most likely thrown away as soon as they were made - fixed, with a test button"],
+    ["2026-12-06 20:40", "Effects you can see, second try: glitches on the enemy's own body and Sandevistan Addons' ghost copies (your pick over ESDE)"],
+    ["2026-12-06 21:20", "You see Sandevistan Addons' ghosts; our blinks did not get them yet (the call failed) - fixed, not played"],
+    ["2026-12-06 21:40", "Ghost copies for our blinks, second route: the mod's own Sandevistan entry (its switch could not be reached) - not played"],
+    ["2026-12-07 00:30", "Teleports land nearer the middle of your view; every quick move of a Sandevistan owner gets the Sandevistan look - not played"],
+    ["2026-12-07 00:40", "Blink chains no longer give up at 90 m; no blinks after your death, none that land farther away - not played"],
+    ["2026-12-07 00:50", "Pursuit 10c: far enemies move up behind walls while you run; the squad pushes your landing spot sooner - not played"],
+    ["next", "You: the parade and Oda - say check. Then items 5 + 7 (break line of sight and come back from another angle; pull back to heal), then 8"],
+  ],
+  decisions: [
+    ["12-05 00:30", "Work moves to the CE profile; Default untouched as reference"],
+    ["12-05 00:30", "Contact phase for ALL enemies; count dynamic, as many as Combat Evolved engages; teammates help"],
+    ["12-05 00:30", "Copy Oda's movement and tactics, not his phases or items"],
+    ["12-05", "Enemy gun damage x3.5 on top of Gunsensical"],
+    ["12-05", "Everything Combat Evolved-specific in its own standalone mod (the CE patch)"],
+    ["12-05", "Kept off in CE: breach, breach grenade, flank, officers, doctrine, punish, commit / fall back, playstyle, temperaments (Combat Evolved does these); reload discipline (needs the bridge)"],
+    ["12-05", "In-place avoid gate in CE at your 1.5 s / 50 % (Combat Evolved's own evasion odds come on top)"],
+    ["12-05", "Wraps: move policy (CE spacing vs our pace) compatible; bullet dodge chained; V's reload / dodge / status events chained; enemy reload start chained"],
+  ],
+  // what is read from the logs after each session. One column per session: add { name, values: { key: value } }.
+  stats: {
+    rows: [
+      ["crash", "Crashes / freezes", "crash queue, redgraph log", "0"],
+      ["load", "Starts cleanly (bridge-free: Enemy Tactics 'patch stage 1 applied')", "tactics_log 'setting' line", "yes"],
+      ["ceHeld", "Orders held back: Combat Evolved's order", "gait line", "> 0, not all"],
+      ["strike", "Hit and run: started / out / back / cut short / no spot", "gait line", "started > 0, cut short low"],
+      ["peeks", "Peeks: feint / cross / two at once / flash first", "gait line", "each > 0"],
+      ["blind", "Behind V: sent / arrived", "gait line", "arrived >= half"],
+      ["expose", "Out of her line: ordered / reached / no cover near", "gait line", "reached > 0"],
+      ["exposed", "Exposed under fire (enemy-seconds)", "status line", "falls"],
+      ["weave", "Dash and fire started", "gait line", "> 0 in the open"],
+      ["jiggle", "Micro-strafing bouts / ended as V came into view", "gait line", "bouts > 0"],
+      ["hops", "Sidesteps under the crosshair; standing dives moved / not", "gait line", "most moved"],
+      ["avoid", "In-place avoids: Sandevistan / Kerenzikov / held back", "gait line", "Sandevistan > 0 (CE's Sandy now counts)"],
+      ["share", "Squad share on our orders", "gait line 'orders'", "<= 40 %"],
+      ["implants", "Enemy Implants applied (records / implants)", "EnemyImplants\\implants_log.txt", "~550 records"],
+      ["cost", "Squad check cost (ms)", "status line end", "< 1 ms"],
+      ["spotted", "Spotted after N s from first notice", "sight events", "~1-2 s"],
+      ["ceSandy", "Combat Evolved Sandevistan windows", "CombatEvolved__*.log (debug on)", "seen"],
+      ["balance", "Modded guns vs Gunsensical base (V / enemy side)", "balance_log.txt", "all measured"],
+      ["damage", "Hits to kill V (your feel)", "you", "deadly, not 2-hit pistols"],
+      ["feel", "Your words", "you", ""],
+    ],
+    sessions: [
+      { name: "S1 12-05 01:05-01:17", values: { crash: "1 at 01:17 - engine animation job, freed object (not ours, not named)", load: "yes (stage 1 applied)", ceHeld: "245", strike: "0/0/0/0/0 (no enemy with a running implant 8-25 m behind a wall)", peeks: "0 (need hit and run)", blind: "0 sent; 25x no spot behind her (indoors)", expose: "0", exposed: "0", weave: "0", jiggle: "15 bouts, 44 steps / 6", hops: "1; standing 0/0", avoid: "0 / 0 / 0", share: "n/a (nothing started)", cost: "1.0 avg, 2.4 max", spotted: "no event", ceSandy: "not logged (CE debug off)", balance: "62 measured on live base", damage: "-", feel: "felt good; misses our close-combat moves; fights too short" } },
+      { name: "12-06 pursuit plays 15:22-18:03 (main profile)", values: { crash: "0 reported", load: "yes", ceHeld: "n/a (main profile)", strike: "-", peeks: "-", blind: "-", expose: "-", exposed: "-", weave: "-", jiggle: "off", hops: "-", avoid: "-", share: "-", implants: "n/a", cost: "-", spotted: "-", ceSandy: "n/a", balance: "-", damage: "18:02: you died in 59 s - 77 rounds at you, 62 % on target, 20 hits (Cyberbane Rivals near: x15 health)", feel: "blink works; chasers did not fire at first (fixed 16:14); roofs left them standing (fixed 16:40)" } },
+      { name: "S2 12-05 01:40-01:52", values: { crash: "0 (game still running)", load: "yes", implants: "507 records, 1900 implants (Sandevistan 192, Kerenzikov 50, Berserk 42)", ceHeld: "73", strike: "2 started (both Sandevistan) / 0 out / 0 back / 1 cut short / 14 no spot", peeks: "flash first 1 ordered, not thrown", blind: "3 sent (Sandevistan) / 2 arrived", expose: "1 ordered / 0 reached / 1 no cover", exposed: "9", weave: "1 started, 1 dash", jiggle: "39 bouts, 115 steps / 15", hops: "3; standing 0/0", avoid: "Sandevistan 1 / Kerenzikov 0 / held back 5", share: "-", cost: "0.88 avg, 1.9 max", spotted: "no event", ceSandy: "not logged", balance: "-", damage: "-", feel: "implants seem to work" } },
+    ],
+  },
+  notProven: [
+    "Three builds since 16:40 are not played: roof blinks + 1.5 s fire window, every street enemy processed (18:30), Cyber Enemies chrome + teleports in view (19:20).",
+    "Whether TweakXL copies of enemies kept their own archetype records (the copies: line will say how many took the original brain).",
+    "Cyber Enemies threat detector on neutral gangs may start fights when you look at them - its design, now switched on.",
+    "The in-view rule may leave fewer places to blink (dropped / no spot counts will tell); 35 deg is a guess for your field of view.",
+    "Combat Evolved profile: compiles with all of this, not played there since 12-05.",
+  ],
+};
+// ======================================================================================================
+
+const S = {done:"✓", wait:"…", todo:"", bad:"✕"};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function render(d){
+  const all = d.phases.flatMap(p => p.items), done = all.filter(i => i[0]==="done").length, wait = all.filter(i => i[0]==="wait").length;
+  const p01 = d.phases.slice(0,2).flatMap(p=>p.items), p01d = p01.filter(i=>i[0]==="done").length;
+  let h = `<h1>Combat Evolved transition</h1><div class="sub">Updated ${esc(d.updated)} · reload to refresh · source: Transition to Combat Evolved - plan.md</div>`;
+  h += `<div class="kpis">
+    <div class="kpi"><b>${done}/${all.length}</b><span>points done</span><div class="bar"><i style="width:${Math.round(100*done/all.length)}%"></i></div></div>
+    <div class="kpi"><b>${p01d}/${p01.length}</b><span>Phase 0 + 1</span><div class="bar"><i style="width:${Math.round(100*p01d/p01.length)}%"></i></div></div>
+    <div class="kpi"><b>${wait}</b><span>waiting on you / play</span></div>
+    <div class="kpi"><b>${d.stats.sessions.length}</b><span>play sessions read</span></div></div>`;
+  h += `<div class="card"><h2>Goal</h2>${esc(d.goal)}<ul class="chk" style="margin-top:8px">${d.targets.map(t=>`<li class="todo"><span class="st">◎</span><span>${esc(t[0])}<span class="note">${esc(t[1])}</span></span></li>`).join("")}</ul></div>`;
+  h += `<div class="grid g2" style="margin-top:14px"><div class="card"><h2>Plan</h2>`;
+  for (const p of d.phases){
+    const n = p.items.filter(i=>i[0]==="done").length, w = p.items.some(i=>i[0]==="wait");
+    const tag = n===p.items.length ? `<span class="tag ok">done</span>` : w ? `<span class="tag wait">${n}/${p.items.length} · waiting</span>` : `<span class="tag">${n}/${p.items.length}</span>`;
+    h += `<div class="phase"><h3><span>${esc(p.name)}</span>${tag}</h3><ul class="chk">${p.items.map(i=>`<li class="${i[0]}"><span class="st">${S[i[0]]}</span><span>${esc(i[1])}${i[2]?`<span class="note">${esc(i[2])}</span>`:""}</span></li>`).join("")}</ul></div>`;
+  }
+  h += `</div><div class="grid"><div class="card"><h2>Timeline</h2><ol class="tl">${d.timeline.map(t=>`<li><time>${esc(t[0])}</time>${esc(t[1])}</li>`).join("")}</ol></div>`;
+  h += `<div class="card"><h2>Decisions</h2><table class="dec">${d.decisions.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("")}</table></div>`;
+  h += `<div class="card"><h2>Not proven yet</h2><ul class="chk">${d.notProven.map(x=>`<li class="wait"><span class="st">?</span><span>${esc(x)}</span></li>`).join("")}</ul></div></div></div>`;
+  const ss = d.stats.sessions;
+  h += `<div class="card" style="margin-top:14px"><h2>Stats per play session</h2><div class="sub" style="margin-bottom:8px">Filled when you play and say "check logs". Target = what we want to see.</div><div class="scroll"><table><tr><th>What</th><th>Where from</th><th>Target</th>${ss.length?ss.map(s=>`<th>${esc(s.name)}</th>`).join(""):`<th class="empty">no session yet</th>`}</tr>`;
+  for (const r of d.stats.rows){
+    h += `<tr><td>${esc(r[1])}</td><td class="sub">${esc(r[2])}</td><td class="sub">${esc(r[3])}</td>${ss.length?ss.map(s=>`<td class="n">${esc((s.values||{})[r[0]] ?? "–")}</td>`).join(""):`<td class="empty">–</td>`}</tr>`;
+  }
+  h += `</table></div></div><footer>Local file · Claude edits the DATA block at the top after each step.</footer>`;
+  document.getElementById("app").innerHTML = h;
+}
+render(DATA);
+</script>
+</body>
+</html>

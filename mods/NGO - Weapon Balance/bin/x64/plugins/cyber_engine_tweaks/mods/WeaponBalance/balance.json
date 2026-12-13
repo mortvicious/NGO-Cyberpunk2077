@@ -1,0 +1,873 @@
+{
+ "made": "2026-12-05 00:29",
+ "weapons": [
+  {
+   "record": "Items.Chukavin_SVCh",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "marksman",
+   "family": "Copperhead",
+   "character": 5.42,
+   "cycle": 0.17,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 69.3,
+    "cycle": 0.155,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.SR25_Pale_Death",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "marksman",
+   "family": "Copperhead",
+   "character": 5.42,
+   "cycle": 0.17,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 69.3,
+    "cycle": 0.155,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.B23R",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.85,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 16.5,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Beretta93r_Firebrand",
+   "ref": "Items.Preset_Lexington_Default",
+   "class": "pistol",
+   "family": "Lexington",
+   "character": 1.212,
+   "cycle": 0.105,
+   "expect": {
+    "ref_dph": 10.8,
+    "dph": 10.5,
+    "cycle": 0.0345,
+    "ref_cycle": 0.0545
+   }
+  },
+  {
+   "record": "Items.Beretta_92x",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.051,
+   "cycle": 0.18,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 10.5,
+    "cycle": -0.02,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Beretta_93R",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.779,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 13.7,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.CZ75_Automatic",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.91,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 20.2,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.CZ75_Automatic_Extended",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.779,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 13.7,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.CZ_75",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.057,
+   "cycle": 0.15,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 11.2,
+    "cycle": -0.05,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Colt_M45A1",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.204,
+   "cycle": 0.15,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 27.9,
+    "cycle": -0.05,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Desert_Eagle_CTRLZ",
+   "ref": "Items.Preset_Nue_Default",
+   "class": "pistol",
+   "family": "Nue",
+   "character": 1.281,
+   "cycle": 0.33,
+   "expect": {
+    "ref_dph": 23.4,
+    "dph": 23.1,
+    "cycle": 0.08,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Desert_Eagle_Monochromatic",
+   "ref": "Items.Preset_Nue_Default",
+   "class": "pistol",
+   "family": "Nue",
+   "character": 1.566,
+   "cycle": 0.33,
+   "expect": {
+    "ref_dph": 23.4,
+    "dph": 37.2,
+    "cycle": 0.08,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Desolator",
+   "ref": "Items.Preset_Nue_Default",
+   "class": "pistol",
+   "family": "Nue",
+   "character": 1.352,
+   "cycle": 0.32,
+   "expect": {
+    "ref_dph": 23.4,
+    "dph": 26.7,
+    "cycle": 0.07,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.FN_FiveSeven",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.037,
+   "cycle": 0.15,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 9.2,
+    "cycle": -0.05,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Glock_17_Golden_Flame",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 0.893,
+   "cycle": 0.12,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 10.5,
+    "cycle": -0.08,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.MK23_Socom",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.189,
+   "cycle": 0.18,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 14.3,
+    "cycle": -0.02,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.MR6",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 0.872,
+   "cycle": 0.12,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 8.7,
+    "cycle": -0.08,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Makarov_PM",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.093,
+   "cycle": 0.2,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 19.1,
+    "cycle": 0.0,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Malorian_Arms_FireX",
+   "ref": "Items.Preset_Silverhand_3516",
+   "class": "pistol",
+   "family": "Silverhand",
+   "character": 0.766,
+   "cycle": 0.3,
+   "expect": {
+    "ref_dph": 50.4,
+    "dph": 41.4,
+    "cycle": 0.3,
+    "ref_cycle": 0.3
+   }
+  },
+  {
+   "record": "Items.Malorian_Arms_StunX",
+   "ref": "Items.Preset_Silverhand_3516",
+   "class": "pistol",
+   "family": "Silverhand",
+   "character": 0.766,
+   "cycle": 0.3,
+   "expect": {
+    "ref_dph": 50.4,
+    "dph": 41.4,
+    "cycle": 0.3,
+    "ref_cycle": 0.3
+   }
+  },
+  {
+   "record": "Items.Malorian_Arms_X",
+   "ref": "Items.Preset_Silverhand_3516",
+   "class": "pistol",
+   "family": "Silverhand",
+   "character": 0.922,
+   "cycle": 0.3,
+   "expect": {
+    "ref_dph": 50.4,
+    "dph": 47.4,
+    "cycle": 0.3,
+    "ref_cycle": 0.3
+   }
+  },
+  {
+   "record": "Items.Prokolot",
+   "ref": "Items.Preset_Lexington_Default",
+   "class": "pistol",
+   "family": "Lexington",
+   "character": 1.221,
+   "cycle": 0.085,
+   "expect": {
+    "ref_dph": 10.8,
+    "dph": 10.3,
+    "cycle": 0.0145,
+    "ref_cycle": 0.0545
+   }
+  },
+  {
+   "record": "Items.RK5",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.949,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 21.0,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.RK5_Extended_Mag",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.908,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 15.6,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Ruger_Mark_IV",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 0.791,
+   "cycle": 0.2,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 11.4,
+    "cycle": 0.0,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Sig_Sauer_P320_Black",
+   "ref": "Items.Preset_Nue_Default",
+   "class": "pistol",
+   "family": "Nue",
+   "character": 1.314,
+   "cycle": 0.17,
+   "expect": {
+    "ref_dph": 23.4,
+    "dph": 26.1,
+    "cycle": -0.08,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Sig_Sauer_P320_Tan",
+   "ref": "Items.Preset_Nue_Default",
+   "class": "pistol",
+   "family": "Nue",
+   "character": 1.314,
+   "cycle": 0.17,
+   "expect": {
+    "ref_dph": 23.4,
+    "dph": 26.1,
+    "cycle": -0.08,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.StaccatoP_Mach5",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.365,
+   "cycle": 0.15,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 11.8,
+    "cycle": -0.05,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.StaccatoP_Zombies_Bane",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.331,
+   "cycle": 0.15,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 13.1,
+    "cycle": -0.05,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Strife_Mk2",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 0.74,
+   "cycle": 0.0,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 20.6,
+    "cycle": -0.2,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Strife_Mk2_Extended_Mag",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 0.68,
+   "cycle": 0.0,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 16.7,
+    "cycle": -0.2,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Vektor_CP1",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.074,
+   "cycle": 0.2,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 14.7,
+    "cycle": 0.0,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Walther_P99",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.021,
+   "cycle": 0.16,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 11.0,
+    "cycle": -0.04,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Zenith_CA40",
+   "ref": "Items.Preset_Liberty_Default",
+   "class": "pistol",
+   "family": "Liberty",
+   "character": 0.836,
+   "cycle": 0.055,
+   "expect": {
+    "ref_dph": 17.9,
+    "dph": 17.8,
+    "cycle": -0.12,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.combat_master",
+   "ref": "Items.Preset_Unity_Default",
+   "class": "pistol",
+   "family": "Unity",
+   "character": 1.428,
+   "cycle": 0.05,
+   "expect": {
+    "ref_dph": 15.1,
+    "dph": 22.6,
+    "cycle": -0.15,
+    "ref_cycle": 0.1
+   }
+  },
+  {
+   "record": "Items.Rasetsu_Silenced",
+   "ref": "Items.Preset_Rasetsu_Prototype",
+   "class": "precision",
+   "family": "Rasetsu",
+   "character": 0.707,
+   "cycle": 2.4,
+   "expect": {
+    "ref_dph": 107.3,
+    "dph": 75.9,
+    "cycle": 2.4,
+    "ref_cycle": 1.2
+   }
+  },
+  {
+   "record": "Items.Rasetsu_XMOD2",
+   "ref": "Items.Preset_Rasetsu_Prototype",
+   "class": "precision",
+   "family": "Rasetsu",
+   "character": 0.707,
+   "cycle": 2.4,
+   "expect": {
+    "ref_dph": 107.3,
+    "dph": 75.9,
+    "cycle": 2.4,
+    "ref_cycle": 1.2
+   }
+  },
+  {
+   "record": "Items.Vykhlop",
+   "ref": "Items.Preset_Kolac_Default",
+   "class": "precision",
+   "family": "Kolac",
+   "character": 0.741,
+   "cycle": 0.5,
+   "expect": {
+    "ref_dph": 166.5,
+    "dph": 123.4,
+    "cycle": 0.5,
+    "ref_cycle": 0.5
+   }
+  },
+  {
+   "record": "Items.Magnum_GoodCop_BadCop",
+   "ref": "Items.Preset_Overture_Default",
+   "class": "revolver",
+   "family": "Overture",
+   "character": 1.325,
+   "cycle": 0.4,
+   "expect": {
+    "ref_dph": 34.2,
+    "dph": 43.9,
+    "cycle": 0.4,
+    "ref_cycle": 0.4
+   }
+  },
+  {
+   "record": "Items.Mozu_Revolver",
+   "ref": "Items.Preset_Overture_Default",
+   "class": "revolver",
+   "family": "Overture",
+   "character": 1.325,
+   "cycle": 0.4,
+   "expect": {
+    "ref_dph": 34.2,
+    "dph": 43.9,
+    "cycle": 0.4,
+    "ref_cycle": 0.4
+   }
+  },
+  {
+   "record": "Items.ACR_Requiem_Blackcell",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 1.755,
+   "cycle": 0.09,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 27.6,
+    "cycle": 0.075,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.APC556_Good_Ol_Days",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 1.738,
+   "cycle": 0.08,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 26.5,
+    "cycle": 0.065,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.APC556_New_Blood",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 1.738,
+   "cycle": 0.08,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 26.5,
+    "cycle": 0.065,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.G3_Corcovado",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 2.39,
+   "cycle": 0.09,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 36.4,
+    "cycle": 0.075,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.G3_Electrowave",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 2.415,
+   "cycle": 0.09,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 32.9,
+    "cycle": 0.075,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.SIG_MCX_Spear_Black",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 2.029,
+   "cycle": 0.07,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 25.1,
+    "cycle": 0.055,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.SIG_MCX_Spear_Tan",
+   "ref": "Items.Preset_Copperhead_Default",
+   "class": "rifle",
+   "family": "Copperhead",
+   "character": 2.029,
+   "cycle": 0.07,
+   "expect": {
+    "ref_dph": 21.5,
+    "dph": 25.1,
+    "cycle": 0.055,
+    "ref_cycle": 0.075
+   }
+  },
+  {
+   "record": "Items.AK_Prototype",
+   "ref": "Items.Preset_Pozhar_Default",
+   "class": "shotgun",
+   "family": "Pozhar",
+   "character": 1.517,
+   "cycle": 0.13,
+   "expect": {
+    "ref_dph": 10.3,
+    "dph": 6.5,
+    "cycle": 0.05,
+    "ref_cycle": 0.2
+   }
+  },
+  {
+   "record": "Items.Citori_725_Deep_Sleep",
+   "ref": "Items.Preset_Igla_Default",
+   "class": "shotgun",
+   "family": "Igla",
+   "character": 1.0,
+   "cycle": 0.2,
+   "expect": {
+    "ref_dph": 4.2,
+    "dph": 4.2,
+    "cycle": 0.2,
+    "ref_cycle": 0.2
+   }
+  },
+  {
+   "record": "Items.Vepr_12_Contempt",
+   "ref": "Items.Preset_Crusher_Default",
+   "class": "shotgun",
+   "family": "Crusher",
+   "character": 1.7,
+   "cycle": 0.3,
+   "expect": {
+    "ref_dph": 16.5,
+    "dph": 22.5,
+    "cycle": 0.2,
+    "ref_cycle": 0.3
+   }
+  },
+  {
+   "record": "Items.Vepr_12_Oroku",
+   "ref": "Items.Preset_Crusher_Default",
+   "class": "shotgun",
+   "family": "Crusher",
+   "character": 1.7,
+   "cycle": 0.3,
+   "expect": {
+    "ref_dph": 16.5,
+    "dph": 22.5,
+    "cycle": 0.2,
+    "ref_cycle": 0.3
+   }
+  },
+  {
+   "record": "Items.CZ805BREN_Neon_Filament",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.893,
+   "cycle": 0.066,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 24.4,
+    "cycle": 0.0667,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.CZ805BREN_Venomous",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.893,
+   "cycle": 0.066,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 24.4,
+    "cycle": 0.0667,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.CZ_BREN2_BR_Clank",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.893,
+   "cycle": 0.066,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 24.4,
+    "cycle": 0.0667,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.CZ_ScorpionEvo3_Putrid",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.632,
+   "cycle": 0.046,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 21.8,
+    "cycle": 0.0467,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.Honey_Badger_Quiet_Rage",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.832,
+   "cycle": 0.056,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 20.2,
+    "cycle": 0.0567,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.MP5SD_Spawnfire",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.617,
+   "cycle": 0.066,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 21.7,
+    "cycle": 0.0667,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.MP5_Buzzkiller",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.549,
+   "cycle": 0.066,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 17.7,
+    "cycle": 0.0667,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.MP5_Razorwire",
+   "ref": "Items.Preset_Saratoga_Default",
+   "class": "smg",
+   "family": "Saratoga",
+   "character": 1.549,
+   "cycle": 0.066,
+   "expect": {
+    "ref_dph": 13.4,
+    "dph": 17.7,
+    "cycle": 0.0667,
+    "ref_cycle": 0.0667
+   }
+  },
+  {
+   "record": "Items.Barrett_M107A1_Titan",
+   "ref": "Items.Preset_Nekomata_Default",
+   "class": "sniper",
+   "family": "Nekomata",
+   "character": 1.821,
+   "cycle": 0.6,
+   "expect": {
+    "ref_dph": 72.8,
+    "dph": 175.5,
+    "cycle": 0.6,
+    "ref_cycle": 0.6
+   }
+  },
+  {
+   "record": "Items.Barrett_M82",
+   "ref": "Items.Preset_Grad_Default",
+   "class": "sniper",
+   "family": "Grad",
+   "character": 1.5,
+   "cycle": 1.0,
+   "expect": {
+    "ref_dph": 221.0,
+    "dph": 348.6,
+    "cycle": 1.0,
+    "ref_cycle": 2.7
+   }
+  },
+  {
+   "record": "Items.XPR_50",
+   "ref": "Items.Preset_Nekomata_Breakthrough_Legendary",
+   "class": "sniper",
+   "family": "Nekomata",
+   "character": 7.916,
+   "cycle": 2.7,
+   "expect": {
+    "ref_dph": 72.8,
+    "dph": 480.0,
+    "cycle": 2.7,
+    "ref_cycle": 0.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+NGO - Night Vision - credits
+
+Own work of the NGO series: scripts, overlay and the effect files (written from scratch; built with WolvenKit).
+Uses the game's own resources (hacking glitch effects, UI sounds) by reference only - nothing of CD PROJEKT RED's is
+shipped in this mod.
+Inspired by the idea of Preem Night Vision and Kiroshi Optics Night Vision; no file, code or text of either is used.
+
+Requires: Cyber Engine Tweaks, redscript, RED4ext, Codeware, Mod Settings.

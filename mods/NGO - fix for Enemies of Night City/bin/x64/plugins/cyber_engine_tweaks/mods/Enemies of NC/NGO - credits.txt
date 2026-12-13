@@ -1,0 +1,12 @@
+NGO - fix for Enemies of Night City (game 2.5 loader)
+=====================================================
+
+This package contains a modified copy of a file from "Enemies of Night City" by viperc48
+(https://www.nexusmods.com/cyberpunk2077/mods/8467).
+Original work: viperc48. The author's permissions on Nexus: modify with credit, forks ask first.
+
+What was changed: the loader (init.lua) rewritten for game 2.5 / CET 1.38.
+
+Install the original mod first; this file must load after it (Vortex: rule "load after Enemies of Night City").
+
+Enemies of Night City also credits Scissors and SDO; so does this fix.

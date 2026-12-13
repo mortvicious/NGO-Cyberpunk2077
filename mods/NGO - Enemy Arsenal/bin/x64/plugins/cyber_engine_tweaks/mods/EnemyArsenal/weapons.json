@@ -1,0 +1,252 @@
+{
+ "weapons": [
+  {
+   "record": "Items.ACR_Requiem_Blackcell",
+   "source": "ACR_Requiem_Blackcell.yaml"
+  },
+  {
+   "record": "Items.AK_Prototype",
+   "source": "AK_Prototype.yaml"
+  },
+  {
+   "record": "Items.APC556_Good_Ol_Days",
+   "source": "APC556_Good_Ol_Days.yaml"
+  },
+  {
+   "record": "Items.APC556_New_Blood",
+   "source": "APC556_New_Blood.yaml"
+  },
+  {
+   "record": "Items.B23R",
+   "source": "B23R.yaml"
+  },
+  {
+   "record": "Items.Barrett_M107A1_Titan",
+   "source": "Barrett_M107A1_Titan.yaml"
+  },
+  {
+   "record": "Items.Barrett_M82",
+   "source": "Barrett.yaml"
+  },
+  {
+   "record": "Items.Beretta93r_Firebrand",
+   "source": "Beretta93r_Firebrand.yaml"
+  },
+  {
+   "record": "Items.Beretta_92x",
+   "source": "Beretta_92x.yaml"
+  },
+  {
+   "record": "Items.Beretta_93R",
+   "source": "Beretta_93R.yaml"
+  },
+  {
+   "record": "Items.CZ75_Automatic",
+   "source": "CZ75_Automatic.yaml"
+  },
+  {
+   "record": "Items.CZ75_Automatic_Extended",
+   "source": "CZ75_Automatic_Extended.yaml"
+  },
+  {
+   "record": "Items.CZ805BREN_Neon_Filament",
+   "source": "CZ805BREN_Neon_Filament.yaml"
+  },
+  {
+   "record": "Items.CZ805BREN_Venomous",
+   "source": "CZ805BREN_Venomous.yaml"
+  },
+  {
+   "record": "Items.CZ_75",
+   "source": "CZ_75.yaml"
+  },
+  {
+   "record": "Items.CZ_BREN2_BR_Clank",
+   "source": "CZ_BREN2_BR_Clank.yaml"
+  },
+  {
+   "record": "Items.CZ_ScorpionEvo3_Putrid",
+   "source": "CZ_ScorpionEvo3_Putrid.yaml"
+  },
+  {
+   "record": "Items.Chukavin_SVCh",
+   "source": "Chukavin_SVCh.yaml"
+  },
+  {
+   "record": "Items.Citori_725_Deep_Sleep",
+   "source": "Citori_725_Deep_Sleep.yaml"
+  },
+  {
+   "record": "Items.Colt_M45A1",
+   "source": "Colt_M45A1.yaml"
+  },
+  {
+   "record": "Items.Desert_Eagle_CTRLZ",
+   "source": "Desert_Eagle_CTRLZ.yaml"
+  },
+  {
+   "record": "Items.Desert_Eagle_Monochromatic",
+   "source": "Desert_Eagle_Monochromatic.yaml"
+  },
+  {
+   "record": "Items.Desolator",
+   "source": "Desolator.yaml"
+  },
+  {
+   "record": "Items.FN_FiveSeven",
+   "source": "FN_FiveSeven.yaml"
+  },
+  {
+   "record": "Items.G3_Corcovado",
+   "source": "G3_Corcovado.yaml"
+  },
+  {
+   "record": "Items.G3_Electrowave",
+   "source": "G3_Electrowave.yaml"
+  },
+  {
+   "record": "Items.Glock_17_Golden_Flame",
+   "source": "Glock_17_Golden_Flame.yaml"
+  },
+  {
+   "record": "Items.Honey_Badger_Quiet_Rage",
+   "source": "Honey_Badger_Quiet_Rage.yaml"
+  },
+  {
+   "record": "Items.MK23_Socom",
+   "source": "MK23_Socom.yaml"
+  },
+  {
+   "record": "Items.MP5SD_Spawnfire",
+   "source": "MP5SD_Spawnfire.yaml"
+  },
+  {
+   "record": "Items.MP5_Buzzkiller",
+   "source": "MP5_Buzzkiller.yaml"
+  },
+  {
+   "record": "Items.MP5_Razorwire",
+   "source": "MP5_Razorwire.yaml"
+  },
+  {
+   "record": "Items.MR6",
+   "source": "MR6.yaml"
+  },
+  {
+   "record": "Items.Magnum_GoodCop_BadCop",
+   "source": "Magnum_GoodCop_BadCop.yaml"
+  },
+  {
+   "record": "Items.Makarov_PM",
+   "source": "Makarov_PM.yaml"
+  },
+  {
+   "record": "Items.Malorian_Arms_FireX",
+   "source": "Malorian_Arms_FireX.yaml"
+  },
+  {
+   "record": "Items.Malorian_Arms_StunX",
+   "source": "Malorian_Arms_StunX.yaml"
+  },
+  {
+   "record": "Items.Malorian_Arms_X",
+   "source": "Malorian_Arms_X.yaml"
+  },
+  {
+   "record": "Items.Mozu_Revolver",
+   "source": "Mozu_Revolver.yaml"
+  },
+  {
+   "record": "Items.Prokolot",
+   "source": "Prokolot.yaml"
+  },
+  {
+   "record": "Items.RK5",
+   "source": "RK5.yaml"
+  },
+  {
+   "record": "Items.RK5_Extended_Mag",
+   "source": "RK5_Extended_Mag.yaml"
+  },
+  {
+   "record": "Items.Rasetsu_Silenced",
+   "source": "Rasetsu_Variants"
+  },
+  {
+   "record": "Items.Rasetsu_XMOD2",
+   "source": "Rasetsu_Variants"
+  },
+  {
+   "record": "Items.Ruger_Mark_IV",
+   "source": "Ruger_Mark_IV.yaml"
+  },
+  {
+   "record": "Items.SIG_MCX_Spear_Black",
+   "source": "SIG_MCX_Spear_Black.yaml"
+  },
+  {
+   "record": "Items.SIG_MCX_Spear_Tan",
+   "source": "SIG_MCX_Spear_Tan.yaml"
+  },
+  {
+   "record": "Items.SR25_Pale_Death",
+   "source": "SR25_Pale_Death.yaml"
+  },
+  {
+   "record": "Items.Sig_Sauer_P320_Black",
+   "source": "Sig_Sauer_P320_Black.yaml"
+  },
+  {
+   "record": "Items.Sig_Sauer_P320_Tan",
+   "source": "Sig_Sauer_P320_Tan.yaml"
+  },
+  {
+   "record": "Items.StaccatoP_Mach5",
+   "source": "StaccatoP_Mach5.yaml"
+  },
+  {
+   "record": "Items.StaccatoP_Zombies_Bane",
+   "source": "StaccatoP_Zombies_Bane.yaml"
+  },
+  {
+   "record": "Items.Strife_Mk2",
+   "source": "Strife_Mk2.yaml"
+  },
+  {
+   "record": "Items.Strife_Mk2_Extended_Mag",
+   "source": "Strife_Mk2_Extended_Mag.yaml"
+  },
+  {
+   "record": "Items.Vektor_CP1",
+   "source": "Vektor_CP1.yaml"
+  },
+  {
+   "record": "Items.Vepr_12_Contempt",
+   "source": "Vepr_12_Contempt.yaml"
+  },
+  {
+   "record": "Items.Vepr_12_Oroku",
+   "source": "Vepr_12_Oroku.yaml"
+  },
+  {
+   "record": "Items.Vykhlop",
+   "source": "Vykhlop.yaml"
+  },
+  {
+   "record": "Items.Walther_P99",
+   "source": "Walther_P99.yaml"
+  },
+  {
+   "record": "Items.XPR_50",
+   "source": "XPR_50.yaml"
+  },
+  {
+   "record": "Items.Zenith_CA40",
+   "source": "Zenith_CA40.yaml"
+  },
+  {
+   "record": "Items.combat_master",
+   "source": "combat_master.yaml"
+  }
+ ]
+}

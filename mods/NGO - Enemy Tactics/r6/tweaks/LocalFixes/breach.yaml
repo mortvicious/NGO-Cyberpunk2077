@@ -1,0 +1,209 @@
+# Breach marker (2026-11-30). Part of "Local Fixes - Game 2.5 compatibility".
+# r6\scripts\LocalFixes_Game25\Breach.reds puts this on the few enemies it releases together when V holds one
+# spot unseen, or is blinded. While it lasts they can sprint and count as reckless (Much Better AI then stops
+# sending them to cover, and Enemies of NC lets reckless enemies push the moment V is out of sight);
+# MBAIBridge\init.lua also builds an AI condition on it. No icon, no effect on screen, never saved.
+# Its length is how long a breach keeps pushing: MaxDuration below, in seconds.
+BaseStatusEffect.LF_BreachPush:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  duration:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxDuration
+        value: 9.0
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+  packages:
+    - $type: GameplayLogicPackage
+      stackable: false
+      stats:
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsReckless
+          value: 1
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.CanSprint
+          value: 1
+
+# Wary marker (kill-zone memory, r6\scripts\LocalFixes_Game25\KillZone.reds): on an enemy whose straight way to V
+# runs through the spot where its people just died. Renewed every second while that lasts; MBAIBridge\init.lua
+# makes the game's catch-up and Enemies of NC's push out of cover wait while an enemy carries it.
+BaseStatusEffect.LF_Wary:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  duration:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxDuration
+        value: 3.0
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+
+# Reload marker (reload discipline, r6\scripts\LocalFixes_Game25\Reload.reds): on the one enemy of a squad that
+# should top up its magazine now, out of V's sight. MBAIBridge\init.lua adds "carries this" to the game's
+# "magazine under half" check; the script takes it off the moment the reload starts.
+BaseStatusEffect.LF_ReloadNow:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  duration:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxDuration
+        value: 2.5
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+
+# Faction temperaments (r6\scripts\LocalFixes_Game25\Temperament.reds): put once on an enemy the game left
+# "balanced" (or without a type) whose faction fights another way. Each carries the faction's flag and takes the
+# balanced flag back out. No duration: it stays until the enemy is gone; never saved; no icon.
+
+BaseStatusEffect.LF_TemperAggressive:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+  packages:
+    - $type: GameplayLogicPackage
+      stackable: false
+      stats:
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsAggressive
+          value: 1
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsBalanced
+          value: -1
+
+BaseStatusEffect.LF_TemperDefensive:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+  packages:
+    - $type: GameplayLogicPackage
+      stackable: false
+      stats:
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsDefensive
+          value: 1
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsBalanced
+          value: -1
+
+BaseStatusEffect.LF_TemperCautious:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+  packages:
+    - $type: GameplayLogicPackage
+      stackable: false
+      stats:
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsCautious
+          value: 1
+        - $type: ConstantStatModifier
+          modifierType: Additive
+          statType: BaseStats.IsBalanced
+          value: -1
+
+# Blink shimmer (2026-12-06 19:50). r6\scripts\LocalFixes_Game25\Look.reds puts this on an enemy while it vanishes for a
+# blink (and, if the appear picker says so, until it lands): the game's own camo shader and its sound (the effectors
+# Cyber Enemies' and MaxTac's camo use), nothing else - no "Cloak" tag, no targeting change, no exit EMP. Look.reds
+# takes it off at the landing; the 4 s below only catch a load in between. Never saved.
+BaseStatusEffect.LF_BlinkShimmer:
+  $type: StatusEffect
+  statusEffectType: BaseStatusEffectTypes.Misc
+  gameplayTags: []
+  savable: false
+  duration:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxDuration
+        value: 4.0
+  maxStacks:
+    $type: StatModifierGroup
+    statModsLimit: -1
+    statModifiers:
+      - $type: ConstantStatModifier
+        modifierType: Additive
+        statType: BaseStats.MaxStacks
+        value: 1
+  packages:
+    - $type: GameplayLogicPackage
+      stackable: false
+      effectors:
+        - BaseStatusEffect.CamoEffector
+        - BaseStatusEffect.CamoSFXEffector
+
+# (2026-12-06 21:40) Sandevistan Addons draws its ghost copies on an enemy while a Sandevistan effect record of this name is
+# counted as running on it. Look.reds hands it this record (by reflection) for our blinks and fast enemies; nothing plays it.
+LFLook.GhostFx:
+  $type: AISubActionSpawnFX
+  name: fx_sandevistan_loop

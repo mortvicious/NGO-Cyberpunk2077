@@ -1,0 +1,4 @@
+NGO - Weapon Balance
+====================
+
+balance.json lists record names of weapons added by other weapon mods; none of their files are included. The three HARDCORE22 fixes apply only where HARDCORE22 (its author's mod) is installed.
