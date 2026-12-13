@@ -38,6 +38,15 @@ Ui getters, strings only), overlay `NGO_NightVision\*.lua`, effects `NGO_NightVi
 `dev_tools\make_night_vision_effects.py`. Contract, design and test list in `Night Vision - design\`. The HUD's
 `nightVisionOn()` asks ours first, Preem as fallback.
 
+**Public repo (2026-12-13): https://github.com/mortvicious/NGO-Cyberpunk2077** - a filtered MIRROR of this project, never
+edited by hand. `python -I dev_tools\publish.py push "<message>"` copies the publishable part into `_public\` (its own
+git repo), scans it (e-mails, keys, tokens, the words in the gitignored `.publish_block`), commits and pushes; what stays
+private is decided only by `publish.py`'s EXCLUDE list and `"public": false` in `modules.json` (held: the Combat
+Revolution fix - credit check, the HUD Painter preset - permission, NGO - personal). **Versions:** semver per module in
+`modules.json` (0.x = in development); bump it in the change that ships, add a line to `docs\<slug>\CHANGELOG.md`, then
+`publish.py push` + `publish.py release <slug>` (pre-release `<slug>-v<version>` with the zip). Module pages:
+`docs\<slug>\README.md`; the repo's front page is `PUBLIC_README.md`. Licence: not chosen yet (all rights reserved).
+
 ## Sandevistan Protocol (new mod, 2026-12-09)
 
 A second mod beside the package: V's Sandevistan reworked as deep, learnable dark craft (Overdrive / Phase /
